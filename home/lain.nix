@@ -1,0 +1,75 @@
+{ config, pkgs, ... }:
+
+{
+  home.username = "lain";
+  home.homeDirectory = "/home/lain";
+
+  home.stateVersion = "26.05";
+
+  programs.home-manager.enable = true;
+
+  programs.git = {
+    enable = true;
+
+    settings = {
+      user = {
+        name = "lyoshkw";
+        email = "209249477+lyoshkw@users.noreply.github.com";
+      };
+
+      credential.helper = "store";
+    };
+  };
+
+  home.file.".config/kitty/kitty.conf".source = ./kitty/kitty.conf;
+  home.file.".config/kitty/hyprlain.conf".source = ./kitty/hyprlain.conf;
+
+  programs.fish = {
+    enable = true;
+
+    interactiveShellInit = ''
+      fastfetch
+
+      set_color d4758c
+      shuf -n 1 ~/.config/lain_quotes
+      set_color normal
+
+      set -U fish_greeting ""
+    '';
+
+    shellInit = ''
+      fish_add_path /usr/local/bin
+      fish_add_path ~/.local/bin
+    '';
+
+    functions = {
+      nixclean = {
+        description = "Nettoyage des anciennes générations Nix";
+        body = ''
+          sudo nix-env --profile /nix/var/nix/profiles/system --delete-generations +2
+          sudo nix-collect-garbage
+        '';
+      };
+
+      nixupdate = {
+        description = "Mise à jour de NixOS";
+        body = ''
+          sudo nix flake update --flake /etc/nixos
+          sudo nixos-rebuild switch --flake /etc/nixos#desktop
+        '';
+      };
+
+      nrs = {
+        description = "Rebuild NixOS";
+        body = ''
+          sudo nixos-rebuild switch --flake /etc/nixos#desktop
+        '';
+      };
+    };
+  };
+
+  programs.starship = {
+    enable = true;
+    enableFishIntegration = true;
+  };
+}
