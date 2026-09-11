@@ -7,19 +7,24 @@
   nixpkgs.config.allowUnfree = true;
 
   # --- SSD ---
-  services.fstrim.enable = true;
+services.fstrim.enable = true;
 
   # --- Swap compressé ---
- zramSwap = {
+zramSwap = {
   enable = true;
   memoryPercent = 50;
   algorithm = "zstd";
 };
 
-  # --- Stabilité mémoire ---
-  systemd.oomd.enable = true;
-  systemd.oomd.enableRootSlice = true;
+ # --- Stabilité mémoire ---
+boot.kernel.sysctl = {
+  "vm.swappiness" = 10;
+  "vm.vfs_cache_pressure" = 50;
+  "vm.max_map_count" = 16777216;
+};
 
+systemd.oomd.enable = true;
+systemd.oomd.enableRootSlice = true;
   # --- Logs ---
   services.journald.settings.Journal = {
     SystemMaxUse = "200M";

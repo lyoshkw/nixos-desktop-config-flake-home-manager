@@ -8,11 +8,17 @@
   services.xserver.enable = true;
 
   services.desktopManager.plasma6.enable = true;
-    environment.plasma6.excludePackages = with pkgs.kdePackages; [
-      kate
-      okular
-      konsole
-    ];
+
+  environment.plasma6.excludePackages = with pkgs.kdePackages; [
+    kate
+    okular
+    konsole
+  ];
+
+  environment.systemPackages = with pkgs.kdePackages; [
+    kio-extras
+    kio-fuse
+  ];
 
   services.flatpak.enable = true;
 

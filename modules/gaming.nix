@@ -13,7 +13,6 @@
     mangohud
     protontricks
     goverlay
-    cudaPackages.cudatoolkit 
   ];
 
 }

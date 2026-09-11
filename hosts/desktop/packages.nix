@@ -32,7 +32,6 @@
     nvtopPackages.nvidia # for gpu
     config.boot.kernelPackages.cpupower # for cpu
     onlyoffice-desktopeditors # free microslop 365
-    lutris # global game launcher 
     ripgrep # better grep
     kdePackages.kdeconnect-kde # for phone
     haruna # play video 
