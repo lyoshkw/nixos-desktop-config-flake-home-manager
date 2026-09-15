@@ -10,7 +10,12 @@
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, ... }:
+  outputs = {
+    self,
+    nixpkgs,
+    home-manager,
+    ...
+  }:
     let
       system = "x86_64-linux";
     in
@@ -24,13 +29,22 @@
           inherit system;
 
           modules = [
-            # Configuration commune
+            # ========================================
+            # CONFIGURATION COMMUNE
+            # ========================================
+
             ./configuration.nix
 
-            # Configuration matérielle Desktop
+            # ========================================
+            # CONFIGURATION MATÉRIELLE DESKTOP
+            # ========================================
+
             ./hosts/desktop/hardware-configuration.nix
 
-            # Modules spécifiques Desktop
+            # ========================================
+            # MODULES SPÉCIFIQUES DESKTOP
+            # ========================================
+
             ./hosts/desktop/boot.nix
             ./hosts/desktop/desktop.nix
             ./hosts/desktop/hardware.nix
@@ -43,7 +57,10 @@
             ./hosts/desktop/remote-access.nix
             ./hosts/desktop/users.nix
 
-            # Modules communs
+            # ========================================
+            # MODULES COMMUNS
+            # ========================================
+
             ./modules/appimage.nix
             ./modules/audio.nix
             ./modules/bluetooth.nix

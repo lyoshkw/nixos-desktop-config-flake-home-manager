@@ -22,7 +22,7 @@
     rkvm # virtual kvm 
     vesktop # client discord
     proton-vpn # vpn
-    proton-pass # password
+    bitwarden-desktop # password manager
     bleachbit # clean unused files etc
     kdePackages.partitionmanager # drive partition manager
     protonplus # proton for steam
@@ -36,6 +36,8 @@
     kdePackages.kdeconnect-kde # for phone
     haruna # play video 
     localsend # send files to nearby devices
+    fuzzel # app launcher
+    appimage-run # for appimage
     # --- Wine ---
     wineWow64Packages.stable
     winetricks

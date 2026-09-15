@@ -72,4 +72,37 @@
     enable = true;
     enableFishIntegration = true;
   };
+
+  programs.fuzzel = {
+    enable = true;
+
+    settings = {
+      main = {
+        font = "JetBrainsMono Nerd Font:size=11";
+        prompt = "❯ ";
+        icon-theme = "Papirus-Dark";
+        terminal = "kitty";
+        layer = "overlay";
+        width = 45;
+        horizontal-pad = 20;
+        vertical-pad = 14;
+        inner-pad = 10;
+      };
+
+      colors = {
+        background = "000000ee";
+        text = "c1b48eff";
+        match = "ce7688ff";
+        selection = "1a1a1aff";
+        selection-text = "c1b48eff";
+        selection-match = "ce7688ff";
+        border = "804654ff";
+      };
+
+      border = {
+        width = 2;
+        radius = 4;
+      };
+    };
+  };
 }
