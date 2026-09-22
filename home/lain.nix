@@ -78,16 +78,16 @@
 
     settings = {
       main = {
-        font = "JetBrainsMono Nerd Font:size=11";
-        prompt = "❯ ";
-        icon-theme = "Papirus-Dark";
-        terminal = "kitty";
-        layer = "overlay";
-        width = 45;
-        horizontal-pad = 20;
-        vertical-pad = 14;
-        inner-pad = 10;
-      };
+  font = "JetBrainsMono Nerd Font:size=11";
+  prompt = "❯ ";
+  icons-enabled = false;
+  terminal = "kitty";
+  layer = "overlay";
+  width = 45;
+  horizontal-pad = 20;
+  vertical-pad = 14;
+  inner-pad = 10;
+};
 
       colors = {
         background = "000000ee";

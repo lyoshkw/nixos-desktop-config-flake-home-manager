@@ -3,7 +3,6 @@
 {
   boot.blacklistedKernelModules = [ "nouveau" ];
 
-  
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
   boot.kernelParams = [
@@ -21,7 +20,7 @@
 
   hardware.graphics = {
     enable = true;
-    enable32Bit = true; # nécessaire pour Steam/Proton
+    enable32Bit = true;
   };
 
   hardware.nvidia = {
@@ -40,5 +39,7 @@
 
   environment.systemPackages = [
     pkgs.nvidia-vaapi-driver
+    pkgs.vulkan-tools
+    pkgs.mesa-demos
   ];
 }

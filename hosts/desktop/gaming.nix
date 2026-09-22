@@ -7,7 +7,6 @@
     dedicatedServer.openFirewall = false;
   };
 
-  programs.gamemode.enable = true;
 
   environment.systemPackages = with pkgs; [
     # ==============================
@@ -18,12 +17,14 @@
     mangohud
     protontricks
     goverlay
+    protonplus 
 
     # ==============================
     # Émulation Nintendo
     # ==============================
 
     dolphin-emu    # GameCube / Wii
+    cemu           # Wii U
     azahar         # Nintendo 3DS
     melonds        # Nintendo DS
     eden           # Nintedo Switch 

@@ -1,5 +1,5 @@
 { config, pkgs, ... }:
 
 {
-  powerManagement.cpuFreqGovernor = "performance";
+  services.power-profiles-daemon.enable = false;
 }

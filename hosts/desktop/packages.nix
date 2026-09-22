@@ -17,15 +17,22 @@
     yazi # file explorer in terminal
     cava # music animation
     sshfs # ssh
-    kara # virtual desktop widget for kde plasma
-    kde-rounded-corners # plugins for rounded corner 
     rkvm # virtual kvm 
     vesktop # client discord
     proton-vpn # vpn
     bitwarden-desktop # password manager
     bleachbit # clean unused files etc
+
+
+    # --- KDE ---
+    kde-rounded-corners # plugins for rounded corner 
     kdePackages.partitionmanager # drive partition manager
-    protonplus # proton for steam
+    polonium # tilling window 
+    plasma-panel-colorizer # bar customizer
+    plasmusic-toolbar # music widget
+    kara # virtual desk widget 
+
+
     adwsteamgtk # steam theme
     lm_sensors # temp
     pciutils # various useful tools
@@ -38,6 +45,9 @@
     localsend # send files to nearby devices
     fuzzel # app launcher
     appimage-run # for appimage
+    tldr # better man 
+    firefoxpwa # extension for librewolf
+    python3 # python3
     # --- Wine ---
     wineWow64Packages.stable
     winetricks

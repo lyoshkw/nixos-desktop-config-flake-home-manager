@@ -47,11 +47,13 @@
 
             ./hosts/desktop/boot.nix
             ./hosts/desktop/desktop.nix
+            ./hosts/desktop/gamemode.nix
             ./hosts/desktop/hardware.nix
             ./hosts/desktop/networking.nix
             ./hosts/desktop/packages.nix
             ./hosts/desktop/power.nix
             ./hosts/desktop/nvidia.nix
+            ./hosts/desktop/gaming.nix
             ./hosts/desktop/services.nix
             ./hosts/desktop/extra-disks.nix
             ./hosts/desktop/remote-access.nix
@@ -65,7 +67,6 @@
             ./modules/audio.nix
             ./modules/bluetooth.nix
             ./modules/fonts.nix
-            ./modules/gaming.nix
             ./modules/locale.nix
             ./modules/optimization.nix
             ./modules/sddm.nix
