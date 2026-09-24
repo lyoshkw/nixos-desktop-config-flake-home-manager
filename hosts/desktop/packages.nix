@@ -31,11 +31,13 @@
     plasma-panel-colorizer # bar customizer
     plasmusic-toolbar # music widget
     kara # virtual desk widget 
+    matugen # color
 
 
     adwsteamgtk # steam theme
     lm_sensors # temp
     pciutils # various useful tools
+    coreutils # GNU Core Utilities
     nvtopPackages.nvidia # for gpu
     config.boot.kernelPackages.cpupower # for cpu
     onlyoffice-desktopeditors # free microslop 365
@@ -43,7 +45,6 @@
     kdePackages.kdeconnect-kde # for phone
     haruna # play video 
     localsend # send files to nearby devices
-    fuzzel # app launcher
     appimage-run # for appimage
     tldr # better man 
     firefoxpwa # extension for librewolf
