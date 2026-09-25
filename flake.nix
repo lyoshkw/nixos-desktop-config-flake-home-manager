@@ -67,6 +67,7 @@
             ./modules/audio.nix
             ./modules/bluetooth.nix
             ./modules/fonts.nix
+            ./modules/librewolf.nix
             ./modules/locale.nix
             ./modules/optimization.nix
             ./modules/sddm.nix

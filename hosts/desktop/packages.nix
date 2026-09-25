@@ -32,7 +32,7 @@
     plasmusic-toolbar # music widget
     kara # virtual desk widget 
     matugen # color
-
+    pkgs.kdePackages.qtstyleplugin-kvantum #theme
 
     adwsteamgtk # steam theme
     lm_sensors # temp
@@ -49,6 +49,7 @@
     tldr # better man 
     firefoxpwa # extension for librewolf
     python3 # python3
+    gcc
     # --- Wine ---
     wineWow64Packages.stable
     winetricks

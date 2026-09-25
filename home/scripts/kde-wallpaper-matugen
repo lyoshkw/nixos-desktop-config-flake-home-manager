@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+
+CONFIG="$HOME/.config/plasma-org.kde.plasma.desktop-appletsrc"
+GENERATOR="$HOME/.local/bin/matugen-generate.sh"
+
+last=""
+
+while true; do
+    wallpaper=$(grep '^Image=file://' "$CONFIG" 2>/dev/null | head -1 | sed 's/^Image=file:\/\///')
+
+    if [[ -n "$wallpaper" && "$wallpaper" != "$last" && -f "$wallpaper" ]]; then
+        last="$wallpaper"
+
+        echo "Wallpaper détecté : $wallpaper"
+
+        "$GENERATOR" dark "$wallpaper"
+    fi
+
+    sleep 2
+done
+
