@@ -52,52 +52,56 @@
   home.file.".config/kitty/kitty.conf".source = ./kitty/kitty.conf;
   home.file.".config/kitty/hyprlain.conf".source = ./kitty/hyprlain.conf;
 
-  # ============================================================
+    # ============================================================
   # Fish
   # ============================================================
 
   programs.fish = {
     enable = true;
 
-   interactiveShellInit = ''
-  fastfetch
+    interactiveShellInit = ''
+      fastfetch
 
-  set_color d4758c
-  set_color normal
+      set_color d4758c
+      set_color normal
 
-  set -U fish_greeting ""
-'';
+      set -U fish_greeting ""
+    '';
 
     shellInit = ''
       fish_add_path /usr/local/bin
       fish_add_path ~/.local/bin
     '';
 
-    functions = {
-      nixclean = {
-        description = "Nettoyage des anciennes générations Nix";
-
-        body = ''
-          sudo nix-env --profile /nix/var/nix/profiles/system --delete-generations +2
-          sudo nix-collect-garbage
-        '';
-      };
-
-      nixupdate = {
-        description = "Mise à jour de NixOS";
-
-        body = ''
-          sudo nix flake update --flake /etc/nixos
-          sudo nixos-rebuild switch --flake /etc/nixos#desktop
-        '';
-      };
-
+        functions = {
       nrs = {
         description = "Rebuild NixOS";
+        body = "nh os switch /etc/nixos#desktop";
+      };
 
-        body = ''
-          sudo nixos-rebuild switch --flake /etc/nixos#desktop
-        '';
+      "nrs-home" = {
+        description = "Rebuild Home Manager";
+        body = "nh home switch";
+      };
+
+      "nrs-update" = {
+        description = "Update flake et rebuild NixOS";
+        body = "nh os switch --update /etc/nixos#desktop";
+      };
+
+      "nrs-clean" = {
+        description = "Nettoyer les générations Nix";
+        body = "nh clean all";
+      };
+
+      "nrs-test" = {
+        description = "Tester NixOS";
+        body = "nh os test /etc/nixos#desktop";
+      };
+
+      "nrs-boot" = {
+        description = "Préparer la prochaine génération NixOS";
+        body = "nh os boot /etc/nixos#desktop";
       };
     };
   };
@@ -145,40 +149,59 @@
     radius=4
   '';
 
-   # ============================================================
-  # Matugen / Katugen
   # ============================================================
+# Matugen / Katugen
+# ============================================================
 
-  home.file.".local/bin/matugen-generate.sh" = {
-    source = ./scripts/matugen-generate.sh;
-    executable = true;
+# Configuration + templates Matugen
+xdg.configFile."matugen" = {
+  source = ./matugen;
+  force = true;
+};
+
+# Helper Katugen utilisé par les post_hooks de Matugen
+home.file.".local/share/katugen/template-apply.sh" = {
+  source = ./scripts/template-apply.sh;
+  executable = true;
+  force = true;
+};
+
+# Génération du thème depuis le wallpaper
+home.file.".local/bin/matugen-generate.sh" = {
+  source = ./scripts/matugen-generate.sh;
+  executable = true;
+  force = true;
+};
+
+# Mise à jour de la palette Starship
+home.file.".local/bin/starship-matugen" = {
+  source = ./scripts/starship-matugen;
+  executable = true;
+  force = true;
+};
+
+# Surveillance du wallpaper KDE
+home.file.".local/bin/kde-wallpaper-matugen" = {
+  source = ./scripts/kde-wallpaper-matugen;
+  executable = true;
+  force = true;
+};
+
+systemd.user.services.kde-wallpaper-matugen = {
+  Unit = {
+    Description = "Matugen wallpaper watcher";
+    After = [ "graphical-session.target" ];
+    PartOf = [ "graphical-session.target" ];
   };
 
-  home.file.".local/bin/starship-matugen" = {
-    source = ./scripts/starship-matugen;
-    executable = true;
+  Service = {
+    ExecStart = "%h/.local/bin/kde-wallpaper-matugen";
+    Restart = "always";
+    RestartSec = 2;
   };
 
-  home.file.".local/bin/kde-wallpaper-matugen" = {
-    source = ./scripts/kde-wallpaper-matugen;
-    executable = true;
+  Install = {
+    WantedBy = [ "graphical-session.target" ];
   };
-
-  systemd.user.services.kde-wallpaper-matugen = {
-    Unit = {
-      Description = "Matugen wallpaper watcher";
-      After = [ "graphical-session.target" ];
-      PartOf = [ "graphical-session.target" ];
-    };
-
-    Service = {
-      ExecStart = "%h/.local/bin/kde-wallpaper-matugen";
-      Restart = "always";
-      RestartSec = 2;
-    };
-
-    Install = {
-      WantedBy = [ "graphical-session.target" ];
-    };
-  };
+};
 }

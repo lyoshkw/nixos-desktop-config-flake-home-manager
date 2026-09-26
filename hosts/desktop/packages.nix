@@ -2,14 +2,10 @@
 
 {
   environment.systemPackages = with pkgs; [
-    librewolf # web browser
     fastfetch # show info in terminal
     kitty # terminal 
     neovim # Vim-based text editor
     vscode # text editor
-    fish # shell 
-    starship # prompt
-    git # github
     thunderbird # email
     unzip # zip
     unrar-free # for .rar
