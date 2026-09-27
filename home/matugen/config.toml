@@ -84,3 +84,8 @@ output_path = '~/.config/Kvantum/matugen/matugen.kvconfig'
 [templates.kvantum_svg]
 input_path = '/home/lain/.config/matugen/templates/kvantum-colors.svg'
 output_path = '~/.config/Kvantum/matugen/matugen.svg'
+
+[templates.mako]
+input_path  = '/home/lain/.config/matugen/templates/mako.conf'
+output_path = '~/.config/mako/themes/matugen'
+post_hook   = '/home/lain/.local/share/katugen/template-apply.sh mako'

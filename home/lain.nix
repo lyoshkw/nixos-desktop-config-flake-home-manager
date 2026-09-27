@@ -38,6 +38,26 @@
   };
 
   # ============================================================
+  # Mako
+  # ============================================================
+  services.mako = {
+    enable = true;
+
+    settings = {
+      font = "Libertinus Mono 11";
+      padding = "14,20";
+      width = 350;
+      height = 120;
+      default-timeout = 5000;
+      layer = "overlay";
+      anchor = "top-right";
+      border-size = 2;
+      border-radius = 4;
+      include = "~/.config/mako/themes/matugen";
+    };
+  };
+
+  # ============================================================
   # Git
   # ============================================================
 
@@ -130,9 +150,19 @@
   # Fuzzel
   # ============================================================
 
-  home.packages = [
-    pkgs.fuzzel
+  home.packages = with pkgs; [
+    fuzzel
+    libnotify
   ];
+
+  home.file.".local/bin/screenshot-area" = {
+    text = ''
+      #!/usr/bin/env bash
+      mkdir -p "$HOME/Images/Screenshots"
+      spectacle -r -b -o "$HOME/Images/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png" -c
+    '';
+    executable = true;
+  };
 
   xdg.configFile."fuzzel/fuzzel.ini".text = ''
     include=~/.config/fuzzel/themes/matugen

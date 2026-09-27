@@ -357,6 +357,11 @@ pywalfox)
   # Update the theme
   pywalfox update
   ;;
+mako)
+  if systemctl --user is-active --quiet mako.service; then
+    systemctl --user restart mako.service
+  fi
+  ;;
 
 cava)
   CONFIG_FILE="$HOME/.config/cava/config"

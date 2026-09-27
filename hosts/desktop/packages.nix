@@ -20,7 +20,6 @@
     bleachbit # clean unused files etc
     nomacs # images
 
-
     # --- KDE ---
     kdePackages.kdeconnect-kde # for phone
     kde-rounded-corners # plugins for rounded corner 
