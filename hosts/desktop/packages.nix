@@ -18,15 +18,16 @@
     proton-vpn # vpn
     bitwarden-desktop # password manager
     bleachbit # clean unused files etc
+    nomacs # images
 
 
     # --- KDE ---
+    kdePackages.kdeconnect-kde # for phone
     kde-rounded-corners # plugins for rounded corner 
     kdePackages.partitionmanager # drive partition manager
     polonium # tilling window 
     plasma-panel-colorizer # bar customizer
     plasmusic-toolbar # music widget
-    kara # virtual desk widget 
     matugen # color
     pkgs.kdePackages.qtstyleplugin-kvantum #theme
 
@@ -38,7 +39,6 @@
     config.boot.kernelPackages.cpupower # for cpu
     onlyoffice-desktopeditors # free microslop 365
     ripgrep # better grep
-    kdePackages.kdeconnect-kde # for phone
     haruna # play video 
     localsend # send files to nearby devices
     appimage-run # for appimage

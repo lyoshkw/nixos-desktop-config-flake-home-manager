@@ -1,7 +1,7 @@
 // ~/.config/fastfetch/config.jsonc
 {
   "logo": {
-    "source": "auto",
+    "source": "/etc/nixos/home/fastfetch/aisaka.png",
     "type": "kitty",
     "height": 17,
     "padding": {
@@ -38,7 +38,6 @@
       "type": "wm",
       "key": "  󰨇",
       "keyColor": "default",
-      "format": "Kwin (Polonium)"
     },
     {
       "type": "terminal",

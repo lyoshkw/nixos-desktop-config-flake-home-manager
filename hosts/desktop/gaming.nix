@@ -29,21 +29,5 @@
     azahar         # Nintendo 3DS
     melonds        # Nintendo DS
     eden           # Nintedo Switch 
-
-    # ==============================
-    # Émulation Sony
-    # ==============================
-
-    pcsx2           # PlayStation 2
-    ppsspp          # PSP
-    rpcs3           # PlayStation 3
-
-    # ==============================
-    # Émulation rétro / multi-systèmes
-    # ==============================
-
-    retroarch
-    mame
-    flycast         # Dreamcast
   ];
 }

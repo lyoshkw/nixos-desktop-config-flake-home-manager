@@ -13,6 +13,8 @@
     kate
     okular
     konsole
+    akonadi
+    gwenview
   ];
 
   environment.systemPackages = with pkgs.kdePackages; [

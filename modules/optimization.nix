@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+ { config, pkgs, ... }:
 {
 
 
@@ -22,8 +22,8 @@ boot.kernel.sysctl = {
   "vm.vfs_cache_pressure" = 50;
 };
 
-systemd.oomd.enable = true;
-systemd.oomd.enableRootSlice = true;
+ systemd.oomd.enable = true;
+ systemd.oomd.enableRootSlice = true;
   # --- Logs ---
   services.journald.settings.Journal = {
     SystemMaxUse = "200M";

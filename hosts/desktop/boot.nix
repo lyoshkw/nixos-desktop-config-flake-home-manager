@@ -24,4 +24,6 @@
     pkgs.nixos-bgrt-plymouth
   ];
 
+  boot.kernelPackages = pkgs.linuxPackages_latest;
+
 }

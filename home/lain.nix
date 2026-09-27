@@ -9,6 +9,15 @@
   programs.home-manager.enable = true;
 
   # ============================================================
+  # Baloo (désactiver l'indexation de fichiers)
+  # ============================================================
+
+  xdg.configFile."baloofilerc".text = ''
+    [Basic Settings]
+    Indexing-Enabled=false
+  '';
+
+  # ============================================================
   # LibreWolf
   # ============================================================
 
@@ -79,11 +88,6 @@
         body = "nh os switch /etc/nixos#desktop";
       };
 
-      "nrs-home" = {
-        description = "Rebuild Home Manager";
-        body = "nh home switch";
-      };
-
       "nrs-update" = {
         description = "Update flake et rebuild NixOS";
         body = "nh os switch --update /etc/nixos#desktop";
@@ -149,7 +153,7 @@
     radius=4
   '';
 
-  # ============================================================
+# ============================================================
 # Matugen / Katugen
 # ============================================================
 

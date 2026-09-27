@@ -3,8 +3,6 @@
 {
   boot.blacklistedKernelModules = [ "nouveau" ];
 
-  boot.kernelPackages = pkgs.linuxPackages_latest;
-
   boot.kernelParams = [
     "nvidia_drm.fbdev=1"
   ];
