@@ -15,6 +15,10 @@
     konsole
     akonadi
     gwenview
+    elisa
+    khelpcenter
+    kinfocenter
+    discover
   ];
 
   environment.systemPackages = with pkgs.kdePackages; [

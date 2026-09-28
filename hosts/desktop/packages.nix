@@ -2,6 +2,7 @@
 
 {
   environment.systemPackages = with pkgs; [
+    bat # better cat
     fastfetch # show info in terminal
     kitty # terminal 
     neovim # Vim-based text editor
@@ -10,7 +11,7 @@
     unzip # zip
     unrar-free # for .rar
     htop # info about task and processus
-    yazi # file explorer in terminal
+    fff # fucking fast termninal file manager 
     cava # music animation
     sshfs # ssh
     rkvm # virtual kvm 
@@ -19,6 +20,8 @@
     bitwarden-desktop # password manager
     bleachbit # clean unused files etc
     nomacs # images
+    qutebrowser # keyboard browser
+    mpv # media player
 
     # --- KDE ---
     kdePackages.kdeconnect-kde # for phone
@@ -29,6 +32,7 @@
     plasmusic-toolbar # music widget
     matugen # color
     pkgs.kdePackages.qtstyleplugin-kvantum #theme
+    volantes-cursors # cursors
 
     adwsteamgtk # steam theme
     lm_sensors # temp
@@ -38,13 +42,13 @@
     config.boot.kernelPackages.cpupower # for cpu
     onlyoffice-desktopeditors # free microslop 365
     ripgrep # better grep
-    haruna # play video 
     localsend # send files to nearby devices
     appimage-run # for appimage
     tldr # better man 
     firefoxpwa # extension for librewolf
     python3 # python3
-    gcc
+    gcc # GNU compiler
+    
     # --- Wine ---
     wineWow64Packages.stable
     winetricks

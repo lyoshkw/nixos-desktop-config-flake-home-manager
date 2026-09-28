@@ -1,8 +1,8 @@
 // ~/.config/fastfetch/config.jsonc
 {
   "logo": {
-    "source": "/etc/nixos/home/fastfetch/aisaka.png",
-    "type": "kitty",
+    "source": "/etc/nixos/home/fastfetch/ascii.txt",
+    "type": "auto",
     "height": 17,
     "padding": {
       "top": 1,
@@ -16,7 +16,7 @@
   "modules": [
     {
       "type": "custom",
-      "format": "┌────────────𐌔Ꝋ𐌅𐌕Ꮤ𐌀𐌓𐌄 𐌉𐌍𐌅Ꝋ𐌓𐌌𐌀𐌕𐌉Ꝋ𐌍────────────┐"
+      "format": "┌──────────────────────────────────────────────┐"
     },
     "break",
     {
@@ -63,7 +63,7 @@
     "break",
     {
       "type": "custom",
-      "format": "├──────────── ⓗ𝐚я𝓭𝔀𝐚я𝑒 Ꭵ𝐍ⓕØям𝐚𝐓ƗØ𝐍────────────┤"
+      "format": "├──────────────────────────────────────────────┤"
     },
     "break",
     {
