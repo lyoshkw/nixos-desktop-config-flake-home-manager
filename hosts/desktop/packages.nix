@@ -5,7 +5,6 @@
     bat # better cat
     fastfetch # show info in terminal
     kitty # terminal 
-    neovim # Vim-based text editor
     vscode # text editor
     thunderbird # email
     unzip # zip

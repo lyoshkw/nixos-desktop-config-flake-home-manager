@@ -89,3 +89,7 @@ output_path = '~/.config/Kvantum/matugen/matugen.svg'
 input_path  = '/home/lain/.config/matugen/templates/mako.conf'
 output_path = '~/.config/mako/themes/matugen'
 post_hook   = '/home/lain/.local/share/katugen/template-apply.sh mako'
+
+[templates.qutebrowser]
+input_path = '/home/lain/.config/matugen/templates/qutebrowser/colors.py'
+output_path = '~/.config/qutebrowser/matugen.py'
