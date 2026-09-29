@@ -70,7 +70,7 @@
             ./modules/librewolf.nix
             ./modules/locale.nix
             ./modules/optimization.nix
-            ./modules/sddm.nix
+            ./modules/ly.nix
 
             # ========================================
             # HOME MANAGER

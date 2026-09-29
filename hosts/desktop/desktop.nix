@@ -2,7 +2,7 @@
 
 {
   imports = [
-    ../../modules/sddm.nix
+    ../../modules/ly.nix
   ];
 
   services.xserver.enable = true;
