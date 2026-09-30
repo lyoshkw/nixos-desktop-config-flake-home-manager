@@ -147,6 +147,14 @@ xdg.configFile."foot/foot.ini".text = ''
         description = "Préparer la prochaine génération NixOS";
         body = "nh os boot /etc/nixos#desktop";
       };
+      "rkvm-start" = {
+        description = "launch rkvm";
+        body = "sudo systemctl start rkvm-client.service";
+      };
+      "rkvm-stop" = {
+        description = "stop rkvm";
+        body = "sudo systemctl stop rkvm-client.service";
+      };
     };
   };
 
