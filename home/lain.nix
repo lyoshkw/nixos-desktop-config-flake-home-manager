@@ -74,12 +74,32 @@
     };
   };
 
-  # ============================================================
-  # Kitty
-  # ============================================================
+# ============================================================
+# Foot
+# ============================================================
 
-  home.file.".config/kitty/kitty.conf".source = ./kitty/kitty.conf;
-  home.file.".config/kitty/hyprlain.conf".source = ./kitty/hyprlain.conf;
+xdg.configFile."foot/foot.ini".text = ''
+  [main]
+  font=Libertinus Mono:size=10
+  pad=7x7
+  include=~/.config/foot/themes/matugen.ini
+
+  [cursor]
+  blink=yes
+  blink-rate=500
+
+  [bell]
+  urgent=no
+
+  [key-bindings]
+  clipboard-copy=Control+Shift+c
+  clipboard-paste=Control+Shift+v
+
+  scrollback-up-line=Control+Shift+Up
+  scrollback-down-line=Control+Shift+Down
+  scrollback-up-page=Control+Shift+Page_Up
+  scrollback-down-page=Control+Shift+Page_Down
+'';
 
     # ============================================================
   # Fish
@@ -139,7 +159,7 @@
     enableFishIntegration = true;
   };
 
-    # ============================================================
+  # ============================================================
   # Fastfetch
   # ============================================================
 
@@ -155,15 +175,6 @@
     libnotify
   ];
 
-  home.file.".local/bin/screenshot-area" = {
-    text = ''
-      #!/usr/bin/env bash
-      mkdir -p "$HOME/Images/Screenshots"
-      spectacle -r -b -o "$HOME/Images/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png" -c
-    '';
-    executable = true;
-  };
-
   xdg.configFile."fuzzel/fuzzel.ini".text = ''
     include=~/.config/fuzzel/themes/matugen
 
@@ -171,7 +182,7 @@
     font=Libertinus Mono:size=11
     prompt=❯ 
     icons-enabled=false
-    terminal=kitty
+    terminal=foot
     layer=overlay
     width=45
     horizontal-pad=20
@@ -182,6 +193,18 @@
     width=2
     radius=4
   '';
+  #============================================================
+  # Mako & Grim
+  #============================================================
+  
+  home.file.".local/bin/screenshot-area" = {
+  text = ''
+    #!/usr/bin/env bash
+    mkdir -p "$HOME/Images/Screenshots"
+    grim -g "$(slurp)" "$HOME/Images/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png"
+  '';
+  executable = true;
+};
 
 # ============================================================
 # Matugen / Katugen

@@ -16,7 +16,6 @@
     lutris
     mangohud
     protontricks
-    goverlay
     gamescope
     protonplus 
 

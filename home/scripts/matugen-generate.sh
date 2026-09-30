@@ -63,7 +63,11 @@ PARALLEL="${KATUGEN_PARALLEL:-$(command -v nproc >/dev/null 2>&1 && nproc || ech
 
     # Generate. --prefer saturation picks the most dominant color (by area)
     # and is non-interactive (no "multiple source colors" prompt).
-    matugen image --mode "$MODE" --prefer saturation "$WALLPAPER_PATH"
+    matugen image \
+    --mode "$MODE" \
+    --type scheme-fidelity \
+    --source-color-index 0 \
+    "$WALLPAPER_PATH"
 
     # Flush the queued per-app applies in parallel. Each line is "<app>\t<mode>".
     if [ -s "$KATUGEN_QUEUE" ] && [ -x "$APPLY_DST" ]; then

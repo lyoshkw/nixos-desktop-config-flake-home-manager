@@ -21,10 +21,9 @@ input_path  = '/home/lain/.config/matugen/templates/gtk4.css'
 output_path = '~/.config/gtk-4.0/matugen.css'
 post_hook   = '/home/lain/.local/share/katugen/template-apply.sh gtk "$KATUGEN_MODE"'
 
-[templates.kitty]
-input_path  = '/home/lain/.config/matugen/templates/terminal/kitty.conf'
-output_path = '~/.config/kitty/themes/matugen.conf'
-post_hook   = '/home/lain/.local/share/katugen/template-apply.sh kitty'
+[templates.foot]
+input_path  = '/home/lain/.config/matugen/templates/terminal/foot.ini'
+output_path = '~/.config/foot/themes/matugen.ini'
 
 [templates.btop]
 input_path  = '/home/lain/.config/matugen/templates/btop.theme'
