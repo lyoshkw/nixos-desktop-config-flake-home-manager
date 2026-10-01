@@ -19,7 +19,6 @@
     khelpcenter
     kinfocenter
     discover
-    spectacle
   ];
 
   environment.systemPackages = with pkgs.kdePackages; [

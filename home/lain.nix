@@ -9,6 +9,19 @@
   programs.home-manager.enable = true;
 
   # ============================================================
+  # Applications utilisateur
+  # ============================================================
+
+  home.packages = with pkgs; [
+    fastfetch
+    foot
+    fuzzel
+    libnotify
+    slurp
+    wl-clipboard
+  ];
+
+  # ============================================================
   # Baloo (désactiver l'indexation de fichiers)
   # ============================================================
 
@@ -60,7 +73,6 @@
   # ============================================================
   # Git
   # ============================================================
-
   programs.git = {
     enable = true;
 
@@ -74,39 +86,42 @@
     };
   };
 
-# ============================================================
-# Foot
-# ============================================================
+  # ============================================================
+  # Foot
+  # ============================================================
+  xdg.configFile."foot/foot.ini".text = ''
+   [main]
+   font=Libertinus Mono:size=10
+   pad=7x7
+   include=~/.config/foot/themes/matugen.ini
 
-xdg.configFile."foot/foot.ini".text = ''
-  [main]
-  font=Libertinus Mono:size=10
-  pad=7x7
-  include=~/.config/foot/themes/matugen.ini
+   [cursor]
+   blink=no
+   blink-rate=500
 
-  [cursor]
-  blink=yes
-  blink-rate=500
+   [bell]
+   urgent=no
+   
+   [csd]
+   preferred=none
+   border-width=0
+   
+   [key-bindings]
+   clipboard-copy=Control+Shift+c
+   clipboard-paste=Control+Shift+v
 
-  [bell]
-  urgent=no
+   scrollback-up-line=Control+Shift+Up
+   scrollback-down-line=Control+Shift+Down
+   scrollback-up-page=Control+Shift+Page_Up
+   scrollback-down-page=Control+Shift+Page_Down
+  '';
 
-  [key-bindings]
-  clipboard-copy=Control+Shift+c
-  clipboard-paste=Control+Shift+v
-
-  scrollback-up-line=Control+Shift+Up
-  scrollback-down-line=Control+Shift+Down
-  scrollback-up-page=Control+Shift+Page_Up
-  scrollback-down-page=Control+Shift+Page_Down
-'';
-
-    # ============================================================
+  # ============================================================
   # Fish
   # ============================================================
 
   programs.fish = {
-    enable = true;
+   enable = true;
 
     interactiveShellInit = ''
       fastfetch
@@ -158,32 +173,24 @@ xdg.configFile."foot/foot.ini".text = ''
     };
   };
 
-  # ============================================================
-  # Starship
-  # ============================================================
-
-  programs.starship = {
+   # ============================================================
+   # Starship
+   # ============================================================
+   programs.starship = {
     enable = true;
     enableFishIntegration = true;
-  };
+   };
 
-  # ============================================================
-  # Fastfetch
-  # ============================================================
+   # ============================================================
+   # Fastfetch
+   # ============================================================
+   xdg.configFile."fastfetch/config.jsonc".source =
+     ./fastfetch/config.jsonc;
 
-  xdg.configFile."fastfetch/config.jsonc".source =
-    ./fastfetch/config.jsonc;
-
-  # ============================================================
-  # Fuzzel
-  # ============================================================
-
-  home.packages = with pkgs; [
-    fuzzel
-    libnotify
-  ];
-
-  xdg.configFile."fuzzel/fuzzel.ini".text = ''
+   # ============================================================
+   # Fuzzel
+   # ============================================================
+   xdg.configFile."fuzzel/fuzzel.ini".text = ''
     include=~/.config/fuzzel/themes/matugen
 
     [main]
@@ -201,58 +208,55 @@ xdg.configFile."foot/foot.ini".text = ''
     width=2
     radius=4
   '';
-  #============================================================
-  # Mako & Grim
-  #============================================================
-  
-  home.file.".local/bin/screenshot-area" = {
-  text = ''
-    #!/usr/bin/env bash
-    mkdir -p "$HOME/Images/Screenshots"
-    grim -g "$(slurp)" "$HOME/Images/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png"
-  '';
-  executable = true;
-};
+   #============================================================
+   # Mako & Grim
+   #============================================================
+     # Screenshot
+   home.file.".local/bin/screenshot-area" = {
+     text = ''
+       spectacle --region --background
+     '';
+     executable = true;
+   };
+  # ============================================================
+  # Matugen / Katugen
+  # ============================================================
 
-# ============================================================
-# Matugen / Katugen
-# ============================================================
-
-# Configuration + templates Matugen
-xdg.configFile."matugen" = {
+  # Configuration + templates Matugen
+  xdg.configFile."matugen" = {
   source = ./matugen;
   force = true;
-};
+  };
 
-# Helper Katugen utilisé par les post_hooks de Matugen
-home.file.".local/share/katugen/template-apply.sh" = {
+  # Helper Katugen utilisé par les post_hooks de Matugen
+  home.file.".local/share/katugen/template-apply.sh" = {
   source = ./scripts/template-apply.sh;
   executable = true;
   force = true;
-};
+  };
 
-# Génération du thème depuis le wallpaper
-home.file.".local/bin/matugen-generate.sh" = {
+  # Génération du thème depuis le wallpaper
+  home.file.".local/bin/matugen-generate.sh" = {
   source = ./scripts/matugen-generate.sh;
   executable = true;
   force = true;
-};
+  };
 
-# Mise à jour de la palette Starship
-home.file.".local/bin/starship-matugen" = {
+  # Mise à jour de la palette Starship
+  home.file.".local/bin/starship-matugen" = {
   source = ./scripts/starship-matugen;
   executable = true;
   force = true;
-};
+  };
 
-# Surveillance du wallpaper KDE
-home.file.".local/bin/kde-wallpaper-matugen" = {
+  # Surveillance du wallpaper KDE
+  home.file.".local/bin/kde-wallpaper-matugen" = {
   source = ./scripts/kde-wallpaper-matugen;
   executable = true;
   force = true;
-};
+  };
 
-systemd.user.services.kde-wallpaper-matugen = {
+  systemd.user.services.kde-wallpaper-matugen = {
   Unit = {
     Description = "Matugen wallpaper watcher";
     After = [ "graphical-session.target" ];
@@ -268,5 +272,5 @@ systemd.user.services.kde-wallpaper-matugen = {
   Install = {
     WantedBy = [ "graphical-session.target" ];
   };
-};
+ };
 }
