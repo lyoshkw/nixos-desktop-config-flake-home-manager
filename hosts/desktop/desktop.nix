@@ -1,10 +1,6 @@
 { config, pkgs, ... }:
 
 {
-  imports = [
-    ../../modules/ly.nix
-  ];
-
   services.xserver.enable = true;
 
   services.desktopManager.plasma6.enable = true;

@@ -40,6 +40,11 @@ input_path  = '/home/lain/.config/matugen/templates/yazi.toml'
 output_path = '~/.config/yazi/flavors/matugen.yazi/flavor.toml'
 post_hook   = '/home/lain/.local/share/katugen/template-apply.sh yazi'
 
+[templates.zathura]
+input_path  = '/home/lain/.config/matugen/templates/zathurarc'
+output_path = '~/.config/zathura/matugenrc'
+post_hook   = '/home/lain/.local/share/katugen/template-apply.sh zathura'
+
 [templates.discord-material-vesktop]
 input_path  = '/home/lain/.config/matugen/templates/discord-material.css'
 output_path = '~/.config/vesktop/themes/matugen-material.theme.css'
