@@ -2,11 +2,9 @@
 
 {
   environment.systemPackages = with pkgs; [
-    bat # better cat
     thunderbird # email
     unzip # zip
     unrar-free # for .rar
-    fff # fucking fast termninal file manager 
     sshfs # ssh
     rkvm # virtual kvm 
     proton-vpn # vpn
@@ -30,10 +28,8 @@
     pciutils # various useful tools
     nvtopPackages.nvidia # for gpu
     config.boot.kernelPackages.cpupower # for cpu
-    ripgrep # better grep
     localsend # send files to nearby devices
     appimage-run # for appimage
-    tldr # better man 
     python3 # python3
     gcc # GNU compiler
     

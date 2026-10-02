@@ -26,6 +26,7 @@
     ./programs/cava.nix
     ./programs/vesktop.nix
     ./programs/vscode.nix
+    ./programs/cli-tools.nix
 
     # DESKTOP
 
@@ -39,6 +40,7 @@
   
   home.packages = with pkgs; [
   libnotify
+  firefoxpwa
 ];
 
   home.file.".local/bin/screenshot-area" = {
