@@ -53,6 +53,14 @@ except Exception:
       };
 
 
+      
+      
+      dolphin = {
+        description = "Dolphin avec le thème KDE correct";
+        body = ''
+          env QT_QPA_PLATFORMTHEME=kde dolphin $argv
+        '';
+      };
 
 
 

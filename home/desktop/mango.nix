@@ -122,7 +122,7 @@ PY
         "SUPER,a,spawn,qutebrowser"
         "SUPER,z,spawn,steam"
         "SUPER,v,spawn,code"
-        "SUPER,e,spawn,dolphin"
+        "SUPER,e,spawn,env QT_QPA_PLATFORMTHEME=kde dolphin"
         "SUPER,s,spawn,/home/lain/Documents/app/YouTube-Music-3.12.0.appimage"
         "SUPER,l,spawn,wlogout"
         "SUPER+CTRL,l,spawn,/home/lain/.local/bin/swaylock-matugen"

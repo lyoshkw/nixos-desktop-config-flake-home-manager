@@ -6,7 +6,7 @@
     package = pkgs.qutebrowser;
 
     searchEngines = {
-      DEFAULT = "https://duckduckgo.com/?q={}";
+      DEFAULT = "https://noai.duckduckgo.com/?q={}";
       yt = "https://www.youtube.com/results?search_query={}";
       gh = "https://github.com/search?q={}";
       ns = "https://search.nixos.org/packages?query={}";
