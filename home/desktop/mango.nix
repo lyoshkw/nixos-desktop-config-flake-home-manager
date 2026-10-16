@@ -1,0 +1,265 @@
+
+{ config, pkgs, ... }:
+
+{
+  home.packages = with pkgs; [
+    grim
+    slurp
+    swaybg
+    wlsunset
+    wlogout
+    waypaper
+    wallutils
+    swayidle
+  ];
+
+
+  programs.swaylock = {
+  enable = true;
+  package = pkgs.swaylock-effects;
+
+  settings = {
+      color = "1e1e2e";
+      inside-color = "313244";
+      ring-color = "89b4fa";
+      key-hl-color = "a6e3a1";
+      line-color = "313244";
+      separator-color = "45475a";
+      text-color = "cdd6f4";
+      inside-clear-color = "f9e2af";
+      inside-ver-color = "89b4fa";
+      inside-wrong-color = "f38ba8";
+      show-failed-attempts = true;
+      indicator-radius = 100;
+      indicator-thickness = 10;
+    };
+  };
+
+  home.file.".local/bin/swaylock-matugen" = {
+  executable = true;
+
+  text = ''
+    #!/usr/bin/env bash
+    set -euo pipefail
+
+    THEME="$HOME/.config/swaylock/matugen.conf"
+    WAYPAPER="$HOME/.config/waypaper/config.ini"
+
+    WALLPAPER="$(${pkgs.python3}/bin/python3 - "$WAYPAPER" <<'PY'
+import configparser
+import os
+import sys
+
+config = configparser.ConfigParser()
+config.read(sys.argv[1])
+
+wallpaper = config.get("Settings", "wallpaper", fallback="")
+print(os.path.expanduser(wallpaper) if wallpaper else "")
+PY
+    )"
+
+    if [[ ! -f "$THEME" ]]; then
+      echo "Thème Matugen introuvable : $THEME" >&2
+      exit 1
+    fi
+
+    if [[ ! -f "$WALLPAPER" ]]; then
+      echo "Fond Waypaper introuvable : $WALLPAPER" >&2
+      exit 1
+    fi
+
+    exec ${pkgs.swaylock-effects}/bin/swaylock \
+      -f \
+      -C "$THEME" \
+      --image "$WALLPAPER"
+  '';
+};
+
+  services.swayidle = {
+    enable = true;
+
+    timeouts = [
+      {
+        timeout = 300;
+        command = "/home/lain/.local/bin/swaylock-matugen";
+       }
+      {
+        timeout = 900;
+        command = "${pkgs.systemd}/bin/systemctl suspend";
+      }
+    ];
+
+    events = {
+  before-sleep = "/home/lain/.local/bin/swaylock-matugen";
+};
+  };
+
+
+  wayland.windowManager.mango = {
+    enable = true;
+
+    settings = {
+      source = [
+        "/home/lain/.config/mango/matugen.conf"
+      ];
+
+      # Effets de fenêtre
+      blur = 1;
+      blur_layer = 1;
+      blur_optimized = 1;
+      blur_params_num_passes = 2;
+      blur_params_radius = 5;
+      blur_params_noise = 0.02;
+      blur_params_brightness = 0.9;
+      blur_params_contrast = 0.9;
+      blur_params_saturation = 1.2;
+
+      bind = [
+        # Applications
+        "SUPER,t,spawn,foot"
+        "SUPER,d,spawn,vesktop"
+        "SUPER,w,spawn,librewolf"
+        "SUPER,a,spawn,qutebrowser"
+        "SUPER,z,spawn,steam"
+        "SUPER,v,spawn,code"
+        "SUPER,e,spawn,dolphin"
+        "SUPER,s,spawn,/home/lain/Documents/app/YouTube-Music-3.12.0.appimage"
+        "SUPER,l,spawn,wlogout"
+        "SUPER+CTRL,l,spawn,/home/lain/.local/bin/swaylock-matugen"
+
+        # Fond d'écran
+        "SUPER+SHIFT,a,spawn,waypaper"
+
+        # Captures d'écran
+        "SUPER+SHIFT,s,spawn_shell,mkdir -p \"$HOME/Images/Screenshots\" && grim -g \"$(slurp)\" \"$HOME/Images/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png\""
+
+        # Fenêtres
+        "SUPER,q,killclient"
+        "SUPER,f,togglefullscreen"
+        "SUPER+SHIFT,SPACE,togglefloating"
+        "SUPER,n,switch_layout"
+        "SUPER,g,toggleoverview"
+        "SUPER,r,reload_config"
+
+        # Déplacer les fenêtres
+        "SUPER+SHIFT,h,move_client,left"
+        "SUPER+SHIFT,j,move_client,down"
+        "SUPER+SHIFT,k,move_client,up"
+        "SUPER+SHIFT,l,move_client,right"
+
+        # switch window focus
+        "SUPER,Tab,focusstack,next"
+        "ALT,Left,focusdir,left"
+        "ALT,Right,focusdir,right"
+        "ALT,Up,focusdir,up"
+        "ALT,Down,focusdir,down"
+
+        # move window
+        "SUPER+SHIFT,Up,move_client,up"
+        "SUPER+SHIFT,Down,move_client,down"
+        "SUPER+SHIFT,Left,move_client,left"
+        "SUPER+SHIFT,Right,move_client,right"
+
+        # resizewin
+        "CTRL+SHIFT,Up,resizewin,+0,-50"
+        "CTRL+SHIFT,Down,resizewin,+0,+50"
+        "CTRL+SHIFT,Left,resizewin,-50,+0"
+        "CTRL+SHIFT,Right,resizewin,+50,+0"
+
+        # Changer d'espace
+        "SUPER+CTRL,left,viewtoleft"
+        "SUPER+CTRL,right,viewtoright"
+        "SUPER+CTRL+SHIFT,left,tagtoleft"
+        "SUPER+CTRL+SHIFT,right,tagtoright"
+
+        "SUPER,1,view,1"
+        "SUPER,2,view,2"
+        "SUPER,3,view,3"
+        "SUPER,4,view,4"
+        "SUPER,5,view,5"
+        "SUPER,6,view,6"
+        "SUPER,7,view,7"
+        "SUPER,8,view,8"
+        "SUPER,9,view,9"
+
+        # Volume
+        "NONE,XF86AudioRaiseVolume,spawn,wpctl set-volume @DEFAULT_SINK@ 5%+"
+        "NONE,XF86AudioLowerVolume,spawn,wpctl set-volume @DEFAULT_SINK@ 5%-"
+        "NONE,XF86AudioMute,spawn,wpctl set-mute @DEFAULT_SINK@ toggle"
+
+        # Multimédia
+        "NONE,XF86AudioPlay,spawn,playerctl play-pause"
+        "NONE,XF86AudioNext,spawn,playerctl next"
+        "NONE,XF86AudioPrev,spawn,playerctl previous"
+      ];
+
+      
+      bindr = [
+        "SUPER,Super_L,spawn,fuzzel"
+      ];
+
+      
+      # Mouse Button Bindings
+      mousebind = [
+        "SUPER,btn_left,moveresize,curmove"
+        "NONE,btn_middle,togglemaximizescreen,0"
+        "SUPER,btn_right,moveresize,curresize"
+      ];
+
+      # Layout Master-Stack
+      new_is_master = 1;
+      default_master_factor = 0.55;
+      default_master_count = 1;
+      tag_num = 9;
+      smart_gaps = 0;
+
+      # Layout Dwindle
+      dwindle_smart_split = 0;
+      dwindle_drop_simple_split = 1;
+      dwindle_manual_split = 0;
+      dwindle_horizontal_split = 1;
+      dwindle_vertical_split = 1;
+      dwindle_preserve_split = 0;
+
+      # Layout Monocle
+      monocle_tab_mode = 1;
+      monocle_no_border = 0;
+      monocle_no_gap = 0;
+
+      # Layout Deck
+      deck_tab_mode = 1;
+
+      # Overview
+      hotarea_size = 10;
+      enable_hotarea = 0;
+      hotarea_disable_on_fullscreen = 1;
+      overview_gap_inner = 5;
+      overview_gap_outer = 30;
+      overcircle_center_ratio = 0.5;
+
+      # Divers
+      no_border_when_single = 0;
+      axis_bind_apply_timeout = 100;
+      focus_on_activate = 1;
+      idle_inhibit_ignore_visible = 0;
+      idle_inhibit_when_fullscreen = 0;
+      sloppy_focus = 1;
+      warp_cursor = 1;
+      focus_cross_monitor = 0;
+      focus_direction_only_zone_overlap = 1;
+      focus_cross_tag = 0;
+      enable_floating_snap = 0;
+      snap_distance = 30;
+      float_full_to_top = 0;
+      cursor_size = 24;
+      drag_tile_to_tile = 1;
+      drag_tile_small = 1;
+    };
+
+    autostart_sh = ''
+      waypaper --restore &
+      mako &
+    '';
+  };
+}
+

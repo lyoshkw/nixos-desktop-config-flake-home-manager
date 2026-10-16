@@ -28,5 +28,19 @@
     azahar         # Nintendo 3DS
     melonds        # Nintendo DS
     eden           # Nintedo Switch 
+  
+
+    # ==============================
+    # Game & other stuff
+    # ==============================
+   
+    prismlauncher
+    osu-lazer
+
+
+   # --- Wine ---
+    wineWow64Packages.stable
+    winetricks
+
   ];
 }

@@ -30,6 +30,13 @@
     force = true;
   };
 
+  home.activation.prepareMangobarStyle = ''
+    mkdir -p "$HOME/.config/mangobar"
+    if [ -L "$HOME/.config/mangobar/style.css" ]; then
+      rm "$HOME/.config/mangobar/style.css"
+    fi
+  '';
+
   systemd.user.services.kde-wallpaper-matugen = {
     Unit = {
       Description = "Matugen wallpaper watcher";

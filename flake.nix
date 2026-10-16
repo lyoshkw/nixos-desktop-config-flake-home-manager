@@ -8,14 +8,27 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    mangowm = {
+      url = "github:mangowm/mango";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    mangobar = {
+      url = "github:mangowm/mangobar";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = {
     self,
     nixpkgs,
     home-manager,
-    ...
-  }:
+    mangowm,
+    mangobar,
+  
+  }@inputs:
+
     let
       system = "x86_64-linux";
     in
@@ -32,6 +45,8 @@
             # ========================================
             # CONFIGURATION COMMUNE
             # ========================================
+               
+             mangowm.nixosModules.mango
 
             ./configuration.nix
 
@@ -80,11 +95,15 @@
             home-manager.nixosModules.home-manager
 
             {
-              home-manager.useGlobalPkgs = true;
-              home-manager.useUserPackages = true;
+  home-manager.useGlobalPkgs = true;
+  home-manager.useUserPackages = true;
 
-              home-manager.users.lain = import ./home/lain.nix;
-            }
+  home-manager.extraSpecialArgs = {
+    inherit inputs;
+  };
+
+  home-manager.users.lain = import ./home/lain.nix;
+}
           ];
         };
     };

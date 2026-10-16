@@ -32,10 +32,6 @@
     appimage-run # for appimage
     python3 # python3
     gcc # GNU compiler
-    
-    # --- Wine ---
-    wineWow64Packages.stable
-    winetricks
 
   ];
 }

@@ -65,11 +65,13 @@ PARALLEL="${KATUGEN_PARALLEL:-$(command -v nproc >/dev/null 2>&1 && nproc || ech
 
   # Generate. --prefer saturation picks the most dominant color (by area)
   # and is non-interactive (no "multiple source colors" prompt).
-  matugen image \
+   matugen image \
     --mode "$MODE" \
     --type scheme-fidelity \
     --source-color-index 0 \
     "$WALLPAPER_PATH"
+
+  systemctl --user try-restart mangobar.service || true
 
   # Flush the queued per-app applies in parallel. Each line is "<app>\t<mode>".
   if [ -s "$KATUGEN_QUEUE" ] && [ -x "$APPLY_DST" ]; then
@@ -85,14 +87,14 @@ PARALLEL="${KATUGEN_PARALLEL:-$(command -v nproc >/dev/null 2>&1 && nproc || ech
     unset KATUGEN_QUEUE_FLUSHING
   fi
 
-  # KDE: force Plasma to re-read the regenerated matugen.colors file.
-  # plasma-apply-colorscheme refuses to re-apply the "current" scheme, so
-  # we clear the scheme name in kdeglobals first, then re-apply.
-  if command -v plasma-apply-colorscheme >/dev/null 2>&1 &&
-    command -v kwriteconfig6 >/dev/null 2>&1; then
-    kwriteconfig6 --file kdeglobals --group General --key ColorScheme ""
-    plasma-apply-colorscheme matugen || true
-  fi
+  # KDE : appliquer le thème uniquement dans une session Plasma.
+if [[ "${XDG_CURRENT_DESKTOP:-}" == *KDE* ]] &&
+  [[ -n "${KDE_FULL_SESSION:-}" ]] &&
+  command -v plasma-apply-colorscheme >/dev/null 2>&1 &&
+  command -v kwriteconfig6 >/dev/null 2>&1; then
+  kwriteconfig6 --file kdeglobals --group General --key ColorScheme ""
+  plasma-apply-colorscheme matugen || true
+fi
 
   # GTK light/dark preference.
   if command -v gsettings >/dev/null 2>&1; then

@@ -1,4 +1,4 @@
-{pkgs, ... }:
+{ pkgs, inputs, ... }:
 
 {
   home.username = "lain";
@@ -9,7 +9,9 @@
   programs.home-manager.enable = true;
   
   imports = [
-
+      
+     inputs.mangowm.hmModules.mango
+           
     # PROGRAMS
 
     ./programs/librewolf.nix
@@ -27,10 +29,12 @@
     ./programs/vesktop.nix
     ./programs/vscode.nix
     ./programs/cli-tools.nix
+    ./programs/mangobar.nix
 
     # DESKTOP
 
     ./desktop/kde.nix
+    ./desktop/mango.nix
 
     # THEME
 
@@ -43,10 +47,20 @@
   firefoxpwa
 ];
 
-  home.file.".local/bin/screenshot-area" = {
-    text = ''
-      spectacle --region --background
-    '';
-    executable = true;
-   };
+home.file.".local/bin/screenshot-area" = {
+  text = ''
+    #!/usr/bin/env bash
+    set -euo pipefail
+
+    dir="$HOME/Images/Screenshots"
+    mkdir -p "$dir"
+
+    geometry="$(slurp)" || exit 0
+    [[ -n "$geometry" ]] || exit 0
+
+    grim -g "$geometry" \
+      "$dir/$(date +%Y-%m-%d_%H-%M-%S).png"
+  '';
+  executable = true;
+};
 }
