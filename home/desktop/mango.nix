@@ -124,7 +124,7 @@ PY
         "SUPER,v,spawn,code"
         "SUPER,e,spawn,env QT_QPA_PLATFORMTHEME=kde dolphin"
         "SUPER,s,spawn,/home/lain/Documents/app/YouTube-Music-3.12.0.appimage"
-        "SUPER,l,spawn,wlogout"
+        "SUPER,l,spawn,wlogout -b 5"
         "SUPER+CTRL,l,spawn,/home/lain/.local/bin/swaylock-matugen"
 
         # Fond d'écran

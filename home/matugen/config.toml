@@ -106,10 +106,6 @@ output_path = '/home/lain/.config/mango/matugen.conf'
 input_path = '/etc/nixos/home/matugen/templates/mangobar.css'
 output_path = '~/.config/mangobar/style.css'
 
-[templates.wlogout]
-input_path = '/etc/nixos/home/matugen/templates/wlogout.css'
-output_path = '~/.config/wlogout/style.css'
-
 [templates.fastfetch]
 input_path = '/home/lain/.config/matugen/templates/fastfetch-colors.jsonc'
 output_path = '~/.config/fastfetch/matugen-colors.jsonc'
@@ -117,3 +113,28 @@ output_path = '~/.config/fastfetch/matugen-colors.jsonc'
 [templates.swaylock]
 input_path = '/etc/nixos/home/matugen/templates/swaylock.conf'
 output_path = '~/.config/swaylock/matugen.conf'
+
+[templates.wlogout]
+input_path  = '/etc/nixos/home/matugen/templates/wlogout.css'
+output_path = '~/.config/wlogout/style.css'
+
+[templates.wlogout-lock-icon]
+input_path = '/etc/nixos/home/matugen/templates/wlogout-icons/lock.svg'
+output_path = '~/.config/wlogout/icons/lock.svg'
+
+[templates.wlogout-logout-icon]
+input_path = '/etc/nixos/home/matugen/templates/wlogout-icons/logout.svg'
+output_path = '~/.config/wlogout/icons/logout.svg'
+
+[templates.wlogout-suspend-icon]
+input_path = '/etc/nixos/home/matugen/templates/wlogout-icons/suspend.svg'
+output_path = '~/.config/wlogout/icons/suspend.svg'
+
+[templates.wlogout-reboot-icon]
+input_path = '/etc/nixos/home/matugen/templates/wlogout-icons/reboot.svg'
+output_path = '~/.config/wlogout/icons/reboot.svg'
+
+[templates.wlogout-shutdown-icon]
+input_path = '/etc/nixos/home/matugen/templates/wlogout-icons/shutdown.svg'
+output_path = '~/.config/wlogout/icons/shutdown.svg'
+

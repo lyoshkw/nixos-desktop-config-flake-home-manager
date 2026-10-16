@@ -30,6 +30,7 @@
     ./programs/vscode.nix
     ./programs/cli-tools.nix
     ./programs/mangobar.nix
+    ./programs/wlogout.nix
 
     # DESKTOP
 
