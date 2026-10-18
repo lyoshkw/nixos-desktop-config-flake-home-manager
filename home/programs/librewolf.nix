@@ -1,8 +1,12 @@
-{ ... }:
+
+{ pkgs, ... }:
 
 {
   programs.librewolf = {
     enable = true;
+
+    # Connecteur natif FirefoxPWA
+    nativeMessagingHosts = [ pkgs.firefoxpwa ];
 
     languagePacks = [ "fr" ];
 

@@ -130,6 +130,9 @@ PY
       blur_params_contrast = 0.9;
       blur_params_saturation = 1.2;
 
+      focused_opacity=1.0;
+      unfocused_opacity=1.0;
+
       bind = [
         # Applications
         "SUPER,t,spawn,foot"
@@ -155,7 +158,7 @@ PY
         "SUPER+SHIFT,SPACE,togglefloating"
         "SUPER,n,switch_layout"
         "SUPER,g,toggleoverview"
-        "SUPER,r,reload_config"
+        "SUPER+SHIFT,r,reload_config"
 
         # Déplacer les fenêtres
         "SUPER+SHIFT,h,move_client,left"
@@ -230,7 +233,6 @@ PY
       new_is_master = 1;
       default_master_factor = 0.55;
       default_master_count = 1;
-      tag_num = 9;
       smart_gaps = 0;
 
       # Layout Dwindle
@@ -240,6 +242,15 @@ PY
       dwindle_horizontal_split = 1;
       dwindle_vertical_split = 1;
       dwindle_preserve_split = 0;
+
+      # Scroller Layout Setting
+      scroller_structs=10;
+      scroller_default_proportion=0.95;
+      scroller_focus_center=1;
+      scroller_prefer_center=1;
+      edge_scroller_pointer_focus=1;
+      scroller_default_proportion_single=1.0;
+      scroller_proportion_preset = "0.5,0.8,1.0";
 
       # Layout Monocle
       monocle_tab_mode = 1;
@@ -252,10 +263,13 @@ PY
       # Overview
       hotarea_size = 10;
       enable_hotarea = 0;
-      hotarea_disable_on_fullscreen = 1;
       overview_gap_inner = 5;
       overview_gap_outer = 30;
       overcircle_center_ratio = 0.5;
+
+      # mouse
+      # need relogin to make it apply
+      mouse_natural_scrolling=0;
 
       # Divers
       no_border_when_single = 0;

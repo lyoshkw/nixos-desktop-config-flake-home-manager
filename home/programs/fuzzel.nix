@@ -9,7 +9,7 @@
     include=~/.config/fuzzel/themes/matugen
 
     [main]
-    font=Libertinus Mono:size=11
+    font=Libertinus Mono:size=12
     prompt=❯
     icons-enabled=false
     terminal=foot
