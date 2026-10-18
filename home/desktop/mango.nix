@@ -80,11 +80,11 @@ PY
 
     timeouts = [
       {
-        timeout = 300;
+        timeout = 3600;
         command = "/home/lain/.local/bin/swaylock-matugen";
        }
       {
-        timeout = 900;
+        timeout = 7200;
         command = "${pkgs.systemd}/bin/systemctl suspend";
       }
     ];
@@ -101,6 +101,22 @@ PY
     settings = {
       source = [
         "/home/lain/.config/mango/matugen.conf"
+      ];
+
+      # Layouts
+      circle_layout = "dwindle,tile,monocle,scroller";
+   
+      # Dwindle par défaut sur tous les tags
+      tag_rule = [
+       "id:*,layout_name:dwindle"
+      ];
+        
+      # Fenêtres flottantes
+      window_rule = [
+        "is_floating:1,app_id:waypaper"
+        "is_floating:1,app_id:blueman-manager"
+        "is_floating:1,app_id:nm-connection-editor"
+        "is_floating:1,app_id:pavucontrol"
       ];
 
       # Effets de fenêtre
@@ -205,6 +221,10 @@ PY
         "NONE,btn_middle,togglemaximizescreen,0"
         "SUPER,btn_right,moveresize,curresize"
       ];
+     
+      # Cursor Theme
+      cursor_size = 24;
+      cursor_theme = "volantes_cursors";
 
       # Layout Master-Stack
       new_is_master = 1;
@@ -251,15 +271,16 @@ PY
       enable_floating_snap = 0;
       snap_distance = 30;
       float_full_to_top = 0;
-      cursor_size = 24;
       drag_tile_to_tile = 1;
       drag_tile_small = 1;
     };
 
     autostart_sh = ''
-      waypaper --restore &
-      mako &
-    '';
+  systemctl --user import-environment MANGO_INSTANCE_SIGNATURE
+  systemctl --user restart kde-wallpaper-matugen.service
+  waypaper --restore &
+  mako &
+'';
   };
 }
 

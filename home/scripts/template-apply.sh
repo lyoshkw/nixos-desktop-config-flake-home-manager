@@ -358,7 +358,9 @@ pywalfox)
   pywalfox update
   ;;
 mako)
-  if systemctl --user is-active --quiet mako.service; then
+  if command -v makoctl >/dev/null 2>&1 && makoctl reload; then
+    echo "Mako reloaded"
+  else
     systemctl --user restart mako.service
   fi
   ;;

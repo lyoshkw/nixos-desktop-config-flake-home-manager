@@ -13,6 +13,7 @@
     };
 
     settings = {
+      "colors.webpage.darkmode.enabled" = true;
       "colors.webpage.preferred_color_scheme" = "dark";
 
       "fonts.default_family" = "Libertinus Mono";
@@ -34,6 +35,7 @@
     };
 
     extraConfig = ''
+      config.load_autoconfig()
       config.source("matugen.py")
     '';
   };

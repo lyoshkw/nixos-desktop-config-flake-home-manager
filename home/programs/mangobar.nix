@@ -80,26 +80,18 @@ in
         "on-click-right" = "toggle";
       };
 
-      network = {
+network = {
   format = "{icon}";
   "format-wifi" = "{icon}";
   "format-disconnected" = "{icon}";
-  "on-click" = "nm-connection-editor";
-};
-
-pulseaudio = {
-  format = "{icon} {volume}%";
-  "format-muted" = "󰝟";
-  "on-click" = "pavucontrol";
-  "on-scroll-up" = "wpctl set-volume @DEFAULT_SINK@ 2%+";
-  "on-scroll-down" = "wpctl set-volume @DEFAULT_SINK@ 2%-";
+ "on-click" = "env XDG_CONFIG_HOME=/home/lain/.config/gtk-matugen-apps GTK_THEME=Breeze-Dark-Matugen nm-connection-editor";
 };
 
 "custom/bluetooth" = {
   exec = "bash -lc 'bluetoothctl show | grep -q \"Powered: yes\" && printf \"󰂯\" || printf \"󰂲\"'";
   interval = 5;
   format = "{}";
-  "on-click" = "blueman-manager";
+  "on-click" = "env XDG_CONFIG_HOME=/home/lain/.config/gtk-matugen-apps GTK_THEME=Breeze-Dark-Matugen blueman-manager";
 };
 
 
