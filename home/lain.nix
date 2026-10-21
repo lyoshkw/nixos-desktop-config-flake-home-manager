@@ -7,13 +7,14 @@
   home.stateVersion = "26.05";
 
   programs.home-manager.enable = true;
-  
+
   imports = [
-      
+
      inputs.mangowm.hmModules.mango
-           
+
     # PROGRAMS
 
+    ./programs/dolphin.nix
     ./programs/librewolf.nix
     ./programs/mako.nix
     ./programs/git.nix
@@ -28,13 +29,13 @@
     ./programs/cava.nix
     ./programs/vesktop.nix
     ./programs/vscode.nix
+    ./programs/zed.nix
     ./programs/cli-tools.nix
     ./programs/mangobar.nix
     ./programs/wlogout.nix
 
     # DESKTOP
 
-    ./desktop/kde.nix
     ./desktop/mango.nix
 
     # THEME
@@ -42,7 +43,7 @@
     ./matugen.nix
 
   ];
-  
+
   home.packages = with pkgs; [
   libnotify
   firefoxpwa

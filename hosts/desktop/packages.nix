@@ -6,22 +6,21 @@
     unzip # zip
     unrar-free # for .rar
     sshfs # ssh
-    rkvm # virtual kvm 
+    rkvm # virtual kvm
     proton-vpn # vpn
     bitwarden-desktop # password manager
     nomacs # images
     mpv # media player
+    matugen # color
+    volantes-cursors # cursors
+    zed-editor
 
     # --- KDE ---
     kdePackages.kdeconnect-kde # for phone
-    kde-rounded-corners # plugins for rounded corner 
-    kdePackages.partitionmanager # drive partition manager
-    polonium # tilling window 
-    plasma-panel-colorizer # bar customizer
-    plasmusic-toolbar # music widget
-    matugen # color
-    pkgs.kdePackages.qtstyleplugin-kvantum #theme
-    volantes-cursors # cursors
+    pkgs.kdePackages.dolphin # file manager
+    pkgs.kdePackages.plasma-integration
+    pkgs.kdePackages.kio-extras
+    pkgs.kdePackages.kio-fuse
 
     adwsteamgtk # steam theme
     lm_sensors # temp

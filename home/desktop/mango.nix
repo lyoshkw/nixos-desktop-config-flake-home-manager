@@ -105,12 +105,12 @@ PY
 
       # Layouts
       circle_layout = "dwindle,tile,monocle,scroller";
-   
+
       # Dwindle par défaut sur tous les tags
       tag_rule = [
        "id:*,layout_name:dwindle"
       ];
-        
+
       # Fenêtres flottantes
       window_rule = [
         "is_floating:1,app_id:waypaper"
@@ -134,7 +134,7 @@ PY
       unfocused_opacity=1.0;
 
 
-            # Animation Configuration (support type: zoom, slide)
+      # Animation Configuration (support type: zoom, slide)
       # tag_animation_direction: 1-horizontal, 0-vertical
       animations = 1;
       layer_animations = 1;
@@ -155,7 +155,7 @@ PY
       animation_duration_move = 500;
       animation_duration_open = 400;
       animation_duration_tag = 350;
-      animation_duration_close = 800;
+      animation_duration_close = 200;
       animation_duration_focus = 0;
 
       animation_curve_open = "0.46,1.0,0.29,1";
@@ -175,7 +175,7 @@ PY
         "SUPER,w,spawn,librewolf"
         "SUPER,a,spawn,qutebrowser"
         "SUPER,z,spawn,steam"
-        "SUPER,v,spawn,code"
+        "SUPER,v,spawn,zeditor"
         "SUPER,e,spawn,env QT_QPA_PLATFORMTHEME=kde dolphin"
         "SUPER,s,spawn,/home/lain/Documents/app/YouTube-Music-3.12.0.appimage"
         "SUPER,l,spawn,wlogout -b 5"
@@ -194,12 +194,6 @@ PY
         "SUPER,n,switch_layout"
         "SUPER,g,toggleoverview"
         "SUPER+SHIFT,r,reload_config"
-
-        # Déplacer les fenêtres
-        "SUPER+SHIFT,h,move_client,left"
-        "SUPER+SHIFT,j,move_client,down"
-        "SUPER+SHIFT,k,move_client,up"
-        "SUPER+SHIFT,l,move_client,right"
 
         # switch window focus
         "SUPER,Tab,focusstack,next"
@@ -247,19 +241,19 @@ PY
         "NONE,XF86AudioPrev,spawn,playerctl previous"
       ];
 
-      
+
       bindr = [
         "SUPER,Super_L,spawn,fuzzel"
       ];
 
-      
+
       # Mouse Button Bindings
       mousebind = [
         "SUPER,btn_left,moveresize,curmove"
         "NONE,btn_middle,togglemaximizescreen,0"
         "SUPER,btn_right,moveresize,curresize"
       ];
-     
+
       # Cursor Theme
       cursor_size = 24;
       cursor_theme = "volantes_cursors";
@@ -326,10 +320,8 @@ PY
 
     autostart_sh = ''
   systemctl --user import-environment MANGO_INSTANCE_SIGNATURE
-  systemctl --user restart kde-wallpaper-matugen.service
   waypaper --restore &
   mako &
 '';
   };
 }
-

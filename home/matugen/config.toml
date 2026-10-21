@@ -4,142 +4,146 @@
 [config]
 
 [templates.kcolorscheme]
-input_path  = '/home/lain/.config/matugen/templates/kcolorscheme.colors'
+input_path  = '@TEMPLATES@/kcolorscheme.colors'
 output_path = '~/.local/share/color-schemes/matugen.colors'
 
 [templates.kwin-glass]
-input_path  = '/home/lain/.config/matugen/templates/kwin-glass.conf'
+input_path  = '@TEMPLATES@/kwin-glass.conf'
 output_path = '~/.cache/matugen/kwin-glass.conf'
-post_hook   = '/home/lain/.local/share/katugen/template-apply.sh kwin-glass'
+post_hook   = '@HOME@/.local/share/katugen/template-apply.sh kwin-glass'
 
 [templates.gtk3]
-input_path  = '/home/lain/.config/matugen/templates/gtk3.css'
+input_path  = '@TEMPLATES@/gtk3.css'
 output_path = '~/.config/gtk-3.0/matugen.css'
 
 [templates.gtk4]
-input_path  = '/home/lain/.config/matugen/templates/gtk4.css'
+input_path  = '@TEMPLATES@/gtk4.css'
 output_path = '~/.config/gtk-4.0/matugen.css'
-post_hook   = '/home/lain/.local/share/katugen/template-apply.sh gtk "$KATUGEN_MODE"'
+post_hook   = '@HOME@/.local/share/katugen/template-apply.sh gtk "$KATUGEN_MODE"'
 
 [templates.foot]
-input_path  = '/home/lain/.config/matugen/templates/terminal/foot.ini'
+input_path  = '@TEMPLATES@/terminal/foot.ini'
 output_path = '~/.config/foot/themes/matugen.ini'
 
 [templates.btop]
-input_path  = '/home/lain/.config/matugen/templates/btop.theme'
+input_path  = '@TEMPLATES@/btop.theme'
 output_path = '~/.config/btop/themes/matugen.theme'
-post_hook   = '/home/lain/.local/share/katugen/template-apply.sh btop'
+post_hook   = '@HOME@/.local/share/katugen/template-apply.sh btop'
 
 [templates.cava]
-input_path  = '/home/lain/.config/matugen/templates/cava.ini'
+input_path  = '@TEMPLATES@/cava.ini'
 output_path = '~/.config/cava/themes/matugen'
-post_hook   = '/home/lain/.local/share/katugen/template-apply.sh cava'
+post_hook   = '@HOME@/.local/share/katugen/template-apply.sh cava'
 
 [templates.yazi]
-input_path  = '/home/lain/.config/matugen/templates/yazi.toml'
+input_path  = '@TEMPLATES@/yazi.toml'
 output_path = '~/.config/yazi/flavors/matugen.yazi/flavor.toml'
-post_hook   = '/home/lain/.local/share/katugen/template-apply.sh yazi'
+post_hook   = '@HOME@/.local/share/katugen/template-apply.sh yazi'
 
 [templates.zathura]
-input_path  = '/home/lain/.config/matugen/templates/zathurarc'
+input_path  = '@TEMPLATES@/zathurarc'
 output_path = '~/.config/zathura/matugenrc'
-post_hook   = '/home/lain/.local/share/katugen/template-apply.sh zathura'
+post_hook   = '@HOME@/.local/share/katugen/template-apply.sh zathura'
 
 [templates.discord-material-vesktop]
-input_path  = '/home/lain/.config/matugen/templates/discord-material.css'
+input_path  = '@TEMPLATES@/discord-material.css'
 output_path = '~/.config/vesktop/themes/matugen-material.theme.css'
 
 [templates.discord-midnight-vesktop]
-input_path  = '/home/lain/.config/matugen/templates/discord-midnight.css'
+input_path  = '@TEMPLATES@/discord-midnight.css'
 output_path = '~/.config/vesktop/themes/matugen-midnight.theme.css'
 
 [templates.steam]
-input_path  = '/home/lain/.config/matugen/templates/steam.css'
+input_path  = '@TEMPLATES@/steam.css'
 output_path = '~/.steam/steam/steamui/skins/Material-Theme/css/main/colors/matugen.css'
 
 [templates.fuzzel]
-input_path = '/home/lain/.config/matugen/templates/fuzzel.conf'
+input_path = '@TEMPLATES@/fuzzel.conf'
 output_path = '~/.config/fuzzel/themes/matugen'
 
 [templates.starship]
-input_path  = '/home/lain/.config/matugen/templates/starship-palette.toml'
+input_path  = '@TEMPLATES@/starship-palette.toml'
 output_path = '~/.config/starship/matugen-palette.toml'
-post_hook   = '/home/lain/.local/bin/starship-matugen'
+post_hook   = '@HOME@/.local/bin/starship-matugen'
 
 [templates.adwsteamgtk]
-input_path = '/home/lain/.config/matugen/templates/adwsteamgtk.css'
+input_path = '@TEMPLATES@/adwsteamgtk.css'
 output_path = '~/.config/AdwSteamGtk/custom.css'
 post_hook = 'adwaita-steam-gtk -i'
 
 [templates.vscode]
-input_path = '/home/lain/.config/matugen/templates/vscode.json'
-output_path = '/home/lain/.config/vscode/matugen.json'
-post_hook = '/home/lain/.local/share/katugen/template-apply.sh vscode'
+input_path = '@TEMPLATES@/vscode.json'
+output_path = '@HOME@/.config/vscode/matugen.json'
+post_hook = '@HOME@/.local/share/katugen/template-apply.sh vscode'
 
 [templates.nvim]
-input_path  = '/home/lain/.config/matugen/templates/nvim/hyprlain.lua'
+input_path  = '@TEMPLATES@/nvim/hyprlain.lua'
 output_path = '~/.config/nvim/lua/themes/matugen-colors.lua'
 post_hook   = 'pkill -USR1 -x nvim || true'
 
 [templates.kvantum_kvconfig]
-input_path = '/home/lain/.config/matugen/templates/kvantum-colors.kvconfig'
+input_path = '@TEMPLATES@/kvantum-colors.kvconfig'
 output_path = '~/.config/Kvantum/matugen/matugen.kvconfig'
 
 [templates.kvantum_svg]
-input_path = '/home/lain/.config/matugen/templates/kvantum-colors.svg'
+input_path = '@TEMPLATES@/kvantum-colors.svg'
 output_path = '~/.config/Kvantum/matugen/matugen.svg'
 
 [templates.mako]
-input_path  = '/home/lain/.config/matugen/templates/mako.conf'
+input_path  = '@TEMPLATES@/mako.conf'
 output_path = '~/.config/mako/themes/matugen'
-post_hook   = '/home/lain/.local/share/katugen/template-apply.sh mako'
+post_hook   = '@HOME@/.local/share/katugen/template-apply.sh mako'
 
 [templates.qutebrowser]
-input_path = '/home/lain/.config/matugen/templates/qutebrowser/colors.py'
+input_path = '@TEMPLATES@/qutebrowser/colors.py'
 output_path = '~/.config/qutebrowser/matugen.py'
 
 [templates.mango]
-input_path = '/etc/nixos/home/matugen/templates/mango.conf'
-output_path = '/home/lain/.config/mango/matugen.conf'
+input_path = '@TEMPLATES@/mango.conf'
+output_path = '@HOME@/.config/mango/matugen.conf'
 post_hook = 'mmsg dispatch reload_config'
 
 [templates.mangobar]
-input_path = '/etc/nixos/home/matugen/templates/mangobar.css'
+input_path = '@TEMPLATES@/mangobar.css'
 output_path = '~/.config/mangobar/style.css'
 
 [templates.fastfetch]
-input_path = '/home/lain/.config/matugen/templates/fastfetch-colors.jsonc'
+input_path = '@TEMPLATES@/fastfetch-colors.jsonc'
 output_path = '~/.config/fastfetch/matugen-colors.jsonc'
 
 [templates.swaylock]
-input_path = '/etc/nixos/home/matugen/templates/swaylock.conf'
+input_path = '@TEMPLATES@/swaylock.conf'
 output_path = '~/.config/swaylock/matugen.conf'
 
 [templates.wlogout]
-input_path  = '/etc/nixos/home/matugen/templates/wlogout.css'
+input_path  = '@TEMPLATES@/wlogout.css'
 output_path = '~/.config/wlogout/style.css'
 
 [templates.wlogout-lock-icon]
-input_path = '/etc/nixos/home/matugen/templates/wlogout-icons/lock.svg'
+input_path = '@TEMPLATES@/wlogout-icons/lock.svg'
 output_path = '~/.config/wlogout/icons/lock.svg'
 
 [templates.wlogout-logout-icon]
-input_path = '/etc/nixos/home/matugen/templates/wlogout-icons/logout.svg'
+input_path = '@TEMPLATES@/wlogout-icons/logout.svg'
 output_path = '~/.config/wlogout/icons/logout.svg'
 
 [templates.wlogout-suspend-icon]
-input_path = '/etc/nixos/home/matugen/templates/wlogout-icons/suspend.svg'
+input_path = '@TEMPLATES@/wlogout-icons/suspend.svg'
 output_path = '~/.config/wlogout/icons/suspend.svg'
 
 [templates.wlogout-reboot-icon]
-input_path = '/etc/nixos/home/matugen/templates/wlogout-icons/reboot.svg'
+input_path = '@TEMPLATES@/wlogout-icons/reboot.svg'
 output_path = '~/.config/wlogout/icons/reboot.svg'
 
 [templates.wlogout-shutdown-icon]
-input_path = '/etc/nixos/home/matugen/templates/wlogout-icons/shutdown.svg'
+input_path = '@TEMPLATES@/wlogout-icons/shutdown.svg'
 output_path = '~/.config/wlogout/icons/shutdown.svg'
 
 [templates.waypaper]
-input_path = '/etc/nixos/home/matugen/templates/waypaper.css'
-output_path = '/home/lain/.config/waypaper/style.css'
+input_path = '@TEMPLATES@/waypaper.css'
+output_path = '@HOME@/.config/waypaper/style.css'
 
+
+[templates.zed]
+input_path = '@TEMPLATES@/zed.json'
+output_path = '@HOME@/.config/zed/themes/noctalia.json'

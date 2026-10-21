@@ -1,8 +1,24 @@
-{ ... }:
+{ config, pkgs, ... }:
 
+let
+  matugenTemplates = toString ./matugen/templates;
+
+  matugenConfigDir = pkgs.runCommand "matugen-config" {} ''
+    mkdir -p "$out"
+    cp -r ${./matugen}/. "$out/"
+    chmod -R u+w "$out"
+
+    substitute "$out/config.toml" "$out/config.toml.tmp" \
+      --replace-fail '@HOME@' '${config.home.homeDirectory}' \
+      --replace-fail '@TEMPLATES@' '${matugenTemplates}'
+
+    mv "$out/config.toml.tmp" "$out/config.toml"
+  '';
+in
 {
   xdg.configFile."matugen" = {
-    source = ./matugen;
+    source = matugenConfigDir;
+    recursive = true;
     force = true;
   };
 
@@ -24,34 +40,10 @@
     force = true;
   };
 
-  home.file.".local/bin/kde-wallpaper-matugen" = {
-    source = ./scripts/kde-wallpaper-matugen;
-    executable = true;
-    force = true;
-  };
-
   home.activation.prepareMangobarStyle = ''
     mkdir -p "$HOME/.config/mangobar"
     if [ -L "$HOME/.config/mangobar/style.css" ]; then
       rm "$HOME/.config/mangobar/style.css"
     fi
   '';
-
-  systemd.user.services.kde-wallpaper-matugen = {
-    Unit = {
-      Description = "Matugen wallpaper watcher";
-      After = [ "graphical-session.target" ];
-      PartOf = [ "graphical-session.target" ];
-    };
-
-    Service = {
-      ExecStart = "%h/.local/bin/kde-wallpaper-matugen";
-      Restart = "always";
-      RestartSec = 2;
-    };
-
-    Install = {
-      WantedBy = [ "graphical-session.target" ];
-    };
-  };
 }

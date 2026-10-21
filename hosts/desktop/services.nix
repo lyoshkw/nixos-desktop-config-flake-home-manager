@@ -5,9 +5,13 @@
 
   services.lact.enable = true;
 
+  services.tumbler.enable = true;
+
+  services.gvfs.enable = true;
+
   security.pam.services.swaylock = {};
 
-  
+
   programs.mango = {
     enable = true;
     addLoginEntry = true;

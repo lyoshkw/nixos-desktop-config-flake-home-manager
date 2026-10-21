@@ -55,23 +55,21 @@ in
       height = 30;
       "buffer-scale" = 1;
 
-      
-      
+
+
       "modules-left" = [ "workspaces" ];
-      
+
       "modules-center" = [];
 
       "modules-right" = [
             "custom/player"
-            "custom/clipboard"
             "custom/bluetooth"
             "network"
             "custom/kdeconnect"
+            "tray"
             "clock#date"
             "clock#time"
            ];
-
-
 
       workspaces = {
         "hide-empty" = false;
@@ -80,27 +78,19 @@ in
         "on-click-right" = "toggle";
       };
 
-network = {
-  format = "{icon}";
-  "format-wifi" = "{icon}";
-  "format-disconnected" = "{icon}";
- "on-click" = "env XDG_CONFIG_HOME=/home/lain/.config/gtk-matugen-apps GTK_THEME=Breeze-Dark-Matugen nm-connection-editor";
-};
+      network = {
+        format = "{icon}";
+        "format-wifi" = "{icon}";
+        "format-disconnected" = "{icon}";
+        "on-click" = "env XDG_CONFIG_HOME=/home/lain/.config/gtk-matugen-apps GTK_THEME=Breeze-Dark-Matugen nm-connection-editor";
+       };
 
-"custom/bluetooth" = {
-  exec = "bash -lc 'bluetoothctl show | grep -q \"Powered: yes\" && printf \"󰂯\" || printf \"󰂲\"'";
-  interval = 5;
-  format = "{}";
-  "on-click" = "env XDG_CONFIG_HOME=/home/lain/.config/gtk-matugen-apps GTK_THEME=Breeze-Dark-Matugen blueman-manager";
-};
-
-
-      # Luminosité
-      backlight = {
-        format = "{icon} {percent}%";
-        "on-scroll-up" = "brightnessctl set +5%";
-        "on-scroll-down" = "brightnessctl set 5%-";
-      };
+       "custom/bluetooth" = {
+         exec = "bash -lc 'bluetoothctl show | grep -q \"Powered: yes\" && printf \"󰂯\" || printf \"󰂲\"'";
+         interval = 5;
+         format = "{}";
+         "on-click" = "env XDG_CONFIG_HOME=/home/lain/.config/gtk-matugen-apps GTK_THEME=Breeze-Dark-Matugen blueman-manager";
+       };
 
       # Lecteur multimédia
       "custom/player" = {
@@ -120,12 +110,10 @@ network = {
         "on-click" = "kdeconnect-app";
       };
 
-      "custom/clipboard" = {
-        exec = "printf '󰅍'";
-        interval = 60;
-        format = "{}";
-        "on-click" = "bash -lc 'cliphist list | fuzzel --dmenu | cliphist decode | wl-copy'";
-      };
+      "tray" = {
+        icon-size = 16;
+        spacing = 5;
+          };
     };
   };
 

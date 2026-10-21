@@ -6,5 +6,7 @@
     fff
     ripgrep
     tldr
+    fzf 
+    fd
   ];
 }
