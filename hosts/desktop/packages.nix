@@ -13,7 +13,7 @@
     mpv # media player
     matugen # color
     volantes-cursors # cursors
-    zed-editor
+    pkgs.fetch # 3D fastfetch
 
     # --- KDE ---
     kdePackages.kdeconnect-kde # for phone

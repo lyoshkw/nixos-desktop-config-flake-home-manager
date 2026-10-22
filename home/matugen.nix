@@ -3,7 +3,7 @@
 let
   matugenTemplates = toString ./matugen/templates;
 
-  matugenConfigDir = pkgs.runCommand "matugen-config" {} ''
+  matugenConfigDir = pkgs.runCommand "matugen-config" { } ''
     mkdir -p "$out"
     cp -r ${./matugen}/. "$out/"
     chmod -R u+w "$out"

@@ -6,7 +6,17 @@
     fff
     ripgrep
     tldr
-    fzf 
+    fzf
     fd
+    nix-output-monitor
+    nixfmt
+    wlr-randr
+    statix
+    deadnix
+    restic
+    nix-tree 
+    iperf3
+    nmap
+    smartmontools
   ];
 }

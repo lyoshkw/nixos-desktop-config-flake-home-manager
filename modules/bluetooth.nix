@@ -1,6 +1,6 @@
 { config, pkgs, ... }:
 {
-     # Enable Bluetooth
+  # Enable Bluetooth
   hardware.bluetooth = {
     enable = true;
     powerOnBoot = true;
@@ -15,7 +15,7 @@
     };
   };
   hardware.uinput.enable = true;
-  hardware.xpadneo.enable = true; 
+  hardware.xpadneo.enable = true;
 
   boot = {
     extraModprobeConfig = ''

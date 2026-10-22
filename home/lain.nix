@@ -10,7 +10,7 @@
 
   imports = [
 
-     inputs.mangowm.hmModules.mango
+    inputs.mangowm.hmModules.mango
 
     # PROGRAMS
 
@@ -23,12 +23,10 @@
     ./programs/starship.nix
     ./programs/fastfetch.nix
     ./programs/fuzzel.nix
-    ./programs/qutebrowser.nix
     ./programs/btop.nix
     ./programs/zathura.nix
     ./programs/cava.nix
     ./programs/vesktop.nix
-    ./programs/vscode.nix
     ./programs/zed.nix
     ./programs/cli-tools.nix
     ./programs/mangobar.nix
@@ -37,6 +35,7 @@
     # DESKTOP
 
     ./desktop/mango.nix
+    ./desktop/session-services.nix
 
     # THEME
 
@@ -45,24 +44,25 @@
   ];
 
   home.packages = with pkgs; [
-  libnotify
-  firefoxpwa
-];
+    libnotify
+    firefoxpwa
+    patchelf
+  ];
 
-home.file.".local/bin/screenshot-area" = {
-  text = ''
-    #!/usr/bin/env bash
-    set -euo pipefail
+  home.file.".local/bin/screenshot-area" = {
+    text = ''
+      #!/usr/bin/env bash
+      set -euo pipefail
 
-    dir="$HOME/Images/Screenshots"
-    mkdir -p "$dir"
+      dir="$HOME/Images/Screenshots"
+      mkdir -p "$dir"
 
-    geometry="$(slurp)" || exit 0
-    [[ -n "$geometry" ]] || exit 0
+      geometry="$(slurp)" || exit 0
+      [[ -n "$geometry" ]] || exit 0
 
-    grim -g "$geometry" \
-      "$dir/$(date +%Y-%m-%d_%H-%M-%S).png"
-  '';
-  executable = true;
-};
+      grim -g "$geometry" \
+        "$dir/$(date +%Y-%m-%d_%H-%M-%S).png"
+    '';
+    executable = true;
+  };
 }

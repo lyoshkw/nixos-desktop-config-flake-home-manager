@@ -20,14 +20,15 @@
     };
   };
 
-  outputs = {
-    self,
-    nixpkgs,
-    home-manager,
-    mangowm,
-    mangobar,
-  
-  }@inputs:
+  outputs =
+    {
+      self,
+      nixpkgs,
+      home-manager,
+      mangowm,
+      mangobar,
+
+    }@inputs:
 
     let
       system = "x86_64-linux";
@@ -37,104 +38,100 @@
       # DESKTOP
       # ========================================
 
-      nixosConfigurations.desktop =
-        nixpkgs.lib.nixosSystem {
-          inherit system;
+      nixosConfigurations.desktop = nixpkgs.lib.nixosSystem {
+        inherit system;
 
-          modules = [
+        modules = [
 
-            
-            # FirefoxPWA 2.20.1 : compatibilité Firefox 158
-            ({ ... }: {
-              nixpkgs.overlays = [
-                (final: prev: {
-                  firefoxpwa-unwrapped =
-                    prev.firefoxpwa-unwrapped.overrideAttrs (old: {
-                      version = "2.20.1";
+          # FirefoxPWA 2.20.1 : compatibilité Firefox 158
+          ({ ... }: {
+            nixpkgs.overlays = [
+              (final: prev: {
+                firefoxpwa-unwrapped = prev.firefoxpwa-unwrapped.overrideAttrs (old: {
+                  version = "2.20.1";
 
-                      src = final.fetchFromGitHub {
-                        owner = "filips123";
-                        repo = "PWAsForFirefox";
-                        tag = "v2.20.1";
-                        hash = "sha256-kOtdGRW2DN0qQLrtvbsywBdGlM/1cboQGu2NM7cO8E8=";
-                      };
+                  src = final.fetchFromGitHub {
+                    owner = "filips123";
+                    repo = "PWAsForFirefox";
+                    tag = "v2.20.1";
+                    hash = "sha256-kOtdGRW2DN0qQLrtvbsywBdGlM/1cboQGu2NM7cO8E8=";
+                  };
 
-                      cargoHash =
-                        "sha256-Uxi/ujhtRK8TbRZTj7cQB9P7hD5Qao7K2rqeNXWLhXQ=";
+                  cargoHash = "sha256-Uxi/ujhtRK8TbRZTj7cQB9P7hD5Qao7K2rqeNXWLhXQ=";
 
-                      preConfigure = ''
-                        sed -i 's;version = "0.0.0";version = "2.20.1";' Cargo.toml
-                        sed -zi 's;name = "firefoxpwa"\nversion = "0.0.0";name = "firefoxpwa"\nversion = "2.20.1";' Cargo.lock
-                        sed -i $'s;DISTRIBUTION_VERSION = \'0.0.0\';DISTRIBUTION_VERSION = \'2.20.1\';' userchrome/profile/chrome/pwa/chrome.sys.mjs
-                      '';
-                    });
-                })
-              ];
-            })
+                  preConfigure = ''
+                    sed -i 's;version = "0.0.0";version = "2.20.1";' Cargo.toml
+                    sed -zi 's;name = "firefoxpwa"\nversion = "0.0.0";name = "firefoxpwa"\nversion = "2.20.1";' Cargo.lock
+                    sed -i $'s;DISTRIBUTION_VERSION = \'0.0.0\';DISTRIBUTION_VERSION = \'2.20.1\';' userchrome/profile/chrome/pwa/chrome.sys.mjs
+                  '';
+                });
+              })
+            ];
+          })
 
-            # ========================================
-            # CONFIGURATION COMMUNE
-            # ========================================
-               
-             mangowm.nixosModules.mango
+          # ========================================
+          # CONFIGURATION COMMUNE
+          # ========================================
 
-            ./configuration.nix
+          mangowm.nixosModules.mango
 
-            # ========================================
-            # CONFIGURATION MATÉRIELLE DESKTOP
-            # ========================================
+          ./configuration.nix
 
-            ./hosts/desktop/hardware-configuration.nix
+          # ========================================
+          # CONFIGURATION MATÉRIELLE DESKTOP
+          # ========================================
 
-            # ========================================
-            # MODULES SPÉCIFIQUES DESKTOP
-            # ========================================
+          ./hosts/desktop/hardware-configuration.nix
 
-            ./hosts/desktop/boot.nix
-            ./hosts/desktop/desktop.nix
-            ./hosts/desktop/gamemode.nix
-            ./hosts/desktop/hardware.nix
-            ./hosts/desktop/networking.nix
-            ./hosts/desktop/packages.nix
-            ./hosts/desktop/power.nix
-            ./hosts/desktop/nvidia.nix
-            ./hosts/desktop/gaming.nix
-            ./hosts/desktop/services.nix
-            ./hosts/desktop/extra-disks.nix
-            ./hosts/desktop/remote-access.nix
-            ./hosts/desktop/users.nix
+          # ========================================
+          # MODULES SPÉCIFIQUES DESKTOP
+          # ========================================
 
-            # ========================================
-            # MODULES COMMUNS
-            # ========================================
+          ./hosts/desktop/boot.nix
+          ./hosts/desktop/desktop.nix
+          ./hosts/desktop/gamemode.nix
+          ./hosts/desktop/hardware.nix
+          ./hosts/desktop/networking.nix
+          ./hosts/desktop/packages.nix
+          ./hosts/desktop/power.nix
+          ./hosts/desktop/nvidia.nix
+          ./hosts/desktop/gaming.nix
+          ./hosts/desktop/services.nix
+          ./hosts/desktop/extra-disks.nix
+          ./hosts/desktop/remote-access.nix
+          ./hosts/desktop/users.nix
 
-            ./modules/appimage.nix
-            ./modules/audio.nix
-            ./modules/bluetooth.nix
-            ./modules/fonts.nix
-            ./modules/firefoxpwa.nix
-            ./modules/locale.nix
-            ./modules/optimization.nix
-            ./modules/ly.nix
-            ./modules/neovim.nix
+          # ========================================
+          # MODULES COMMUNS
+          # ========================================
 
-            # ========================================
-            # HOME MANAGER
-            # ========================================
+          ./modules/appimage.nix
+          ./modules/audio.nix
+          ./modules/bluetooth.nix
+          ./modules/fonts.nix
+          ./modules/firefoxpwa.nix
+          ./modules/locale.nix
+          ./modules/optimization.nix
+          ./modules/ly.nix
+          ./modules/neovim.nix
 
-            home-manager.nixosModules.home-manager
+          # ========================================
+          # HOME MANAGER
+          # ========================================
 
-            {
-  home-manager.useGlobalPkgs = true;
-  home-manager.useUserPackages = true;
+          home-manager.nixosModules.home-manager
 
-  home-manager.extraSpecialArgs = {
-    inherit inputs;
-  };
+          {
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
 
-  home-manager.users.lain = import ./home/lain.nix;
-}
-          ];
-        };
+            home-manager.extraSpecialArgs = {
+              inherit inputs;
+            };
+
+            home-manager.users.lain = import ./home/lain.nix;
+          }
+        ];
+      };
     };
 }

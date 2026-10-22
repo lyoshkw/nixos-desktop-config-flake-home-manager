@@ -38,6 +38,7 @@ in
   home.packages = with pkgs; [
     cliphist
     wl-clipboard
+    wl-clip-persist
     bluez
     networkmanagerapplet
     blueman
@@ -45,7 +46,7 @@ in
     playerctl
   ];
 
-    services.mangobar = {
+  services.mangobar = {
     enable = true;
     package = mangobar-patched;
     systemdTarget = "mango-session.target";
@@ -55,21 +56,19 @@ in
       height = 30;
       "buffer-scale" = 1;
 
-
-
       "modules-left" = [ "workspaces" ];
 
-      "modules-center" = [];
+      "modules-center" = [ ];
 
       "modules-right" = [
-            "custom/player"
-            "custom/bluetooth"
-            "network"
-            "custom/kdeconnect"
-            "tray"
-            "clock#date"
-            "clock#time"
-           ];
+        "custom/player"
+        "custom/bluetooth"
+        "network"
+        "custom/kdeconnect"
+        "tray"
+        "clock#date"
+        "clock#time"
+      ];
 
       workspaces = {
         "hide-empty" = false;
@@ -82,15 +81,17 @@ in
         format = "{icon}";
         "format-wifi" = "{icon}";
         "format-disconnected" = "{icon}";
-        "on-click" = "env XDG_CONFIG_HOME=/home/lain/.config/gtk-matugen-apps GTK_THEME=Breeze-Dark-Matugen nm-connection-editor";
-       };
+        "on-click" =
+          "env XDG_CONFIG_HOME=/home/lain/.config/gtk-matugen-apps GTK_THEME=Breeze-Dark-Matugen nm-connection-editor";
+      };
 
-       "custom/bluetooth" = {
-         exec = "bash -lc 'bluetoothctl show | grep -q \"Powered: yes\" && printf \"󰂯\" || printf \"󰂲\"'";
-         interval = 5;
-         format = "{}";
-         "on-click" = "env XDG_CONFIG_HOME=/home/lain/.config/gtk-matugen-apps GTK_THEME=Breeze-Dark-Matugen blueman-manager";
-       };
+      "custom/bluetooth" = {
+        exec = "bash -lc 'bluetoothctl show | grep -q \"Powered: yes\" && printf \"󰂯\" || printf \"󰂲\"'";
+        interval = 5;
+        format = "{}";
+        "on-click" =
+          "env XDG_CONFIG_HOME=/home/lain/.config/gtk-matugen-apps GTK_THEME=Breeze-Dark-Matugen blueman-manager";
+      };
 
       # Lecteur multimédia
       "custom/player" = {
@@ -113,7 +114,7 @@ in
       "tray" = {
         icon-size = 16;
         spacing = 5;
-          };
+      };
     };
   };
 

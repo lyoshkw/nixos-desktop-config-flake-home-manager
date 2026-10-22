@@ -1,9 +1,9 @@
 { pkgs, ... }:
 
 {
-   home.packages = with pkgs; [
-  fuzzel
-];
+  home.packages = with pkgs; [
+    fuzzel
+  ];
 
   xdg.configFile."fuzzel/fuzzel.ini".text = ''
     include=~/.config/fuzzel/themes/matugen

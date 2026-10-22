@@ -1,29 +1,28 @@
- { config, pkgs, ... }:
+{ config, pkgs, ... }:
 {
-
 
   # --- Nix store & build ---
   nix.settings.auto-optimise-store = true;
   nixpkgs.config.allowUnfree = true;
 
   # --- SSD ---
-services.fstrim.enable = true;
+  services.fstrim.enable = true;
 
   # --- Swap compressé ---
-zramSwap = {
-  enable = true;
-  memoryPercent = 50;
-  algorithm = "zstd";
-};
+  zramSwap = {
+    enable = true;
+    memoryPercent = 50;
+    algorithm = "zstd";
+  };
 
- # --- Stabilité mémoire ---
-boot.kernel.sysctl = {
-  "vm.swappiness" = 10;
-  "vm.vfs_cache_pressure" = 50;
-};
+  # --- Stabilité mémoire ---
+  boot.kernel.sysctl = {
+    "vm.swappiness" = 10;
+    "vm.vfs_cache_pressure" = 50;
+  };
 
- systemd.oomd.enable = true;
- systemd.oomd.enableRootSlice = true;
+  systemd.oomd.enable = true;
+  systemd.oomd.enableRootSlice = true;
   # --- Logs ---
   services.journald.settings.Journal = {
     SystemMaxUse = "200M";
@@ -39,12 +38,12 @@ boot.kernel.sysctl = {
 
   # --- Firmware ---
   services.fwupd.enable = true;
-   
+
   # --- Modern command ---
   nix.settings.experimental-features = [
- "nix-command"
- "flakes"
+    "nix-command"
+    "flakes"
 
- ];
- 
+  ];
+
 }

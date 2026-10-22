@@ -1,10 +1,10 @@
-
 { config, pkgs, ... }:
 
 {
   home.packages = with pkgs; [
     grim
     slurp
+    satty
     swaybg
     wlsunset
     wlogout
@@ -13,12 +13,11 @@
     swayidle
   ];
 
-
   programs.swaylock = {
-  enable = true;
-  package = pkgs.swaylock-effects;
+    enable = true;
+    package = pkgs.swaylock-effects;
 
-  settings = {
+    settings = {
       color = "1e1e2e";
       inside-color = "313244";
       ring-color = "89b4fa";
@@ -36,44 +35,44 @@
   };
 
   home.file.".local/bin/swaylock-matugen" = {
-  executable = true;
+    executable = true;
 
-  text = ''
-    #!/usr/bin/env bash
-    set -euo pipefail
+    text = ''
+          #!/usr/bin/env bash
+          set -euo pipefail
 
-    THEME="$HOME/.config/swaylock/matugen.conf"
-    WAYPAPER="$HOME/.config/waypaper/config.ini"
+          THEME="$HOME/.config/swaylock/matugen.conf"
+          WAYPAPER="$HOME/.config/waypaper/config.ini"
 
-    WALLPAPER="$(${pkgs.python3}/bin/python3 - "$WAYPAPER" <<'PY'
-import configparser
-import os
-import sys
+          WALLPAPER="$(${pkgs.python3}/bin/python3 - "$WAYPAPER" <<'PY'
+      import configparser
+      import os
+      import sys
 
-config = configparser.ConfigParser()
-config.read(sys.argv[1])
+      config = configparser.ConfigParser()
+      config.read(sys.argv[1])
 
-wallpaper = config.get("Settings", "wallpaper", fallback="")
-print(os.path.expanduser(wallpaper) if wallpaper else "")
-PY
-    )"
+      wallpaper = config.get("Settings", "wallpaper", fallback="")
+      print(os.path.expanduser(wallpaper) if wallpaper else "")
+      PY
+          )"
 
-    if [[ ! -f "$THEME" ]]; then
-      echo "Thème Matugen introuvable : $THEME" >&2
-      exit 1
-    fi
+          if [[ ! -f "$THEME" ]]; then
+            echo "Thème Matugen introuvable : $THEME" >&2
+            exit 1
+          fi
 
-    if [[ ! -f "$WALLPAPER" ]]; then
-      echo "Fond Waypaper introuvable : $WALLPAPER" >&2
-      exit 1
-    fi
+          if [[ ! -f "$WALLPAPER" ]]; then
+            echo "Fond Waypaper introuvable : $WALLPAPER" >&2
+            exit 1
+          fi
 
-    exec ${pkgs.swaylock-effects}/bin/swaylock \
-      -f \
-      -C "$THEME" \
-      --image "$WALLPAPER"
-  '';
-};
+          exec ${pkgs.swaylock-effects}/bin/swaylock \
+            -f \
+            -C "$THEME" \
+            --image "$WALLPAPER"
+    '';
+  };
 
   services.swayidle = {
     enable = true;
@@ -82,7 +81,7 @@ PY
       {
         timeout = 3600;
         command = "/home/lain/.local/bin/swaylock-matugen";
-       }
+      }
       {
         timeout = 7200;
         command = "${pkgs.systemd}/bin/systemctl suspend";
@@ -90,10 +89,9 @@ PY
     ];
 
     events = {
-  before-sleep = "/home/lain/.local/bin/swaylock-matugen";
-};
+      before-sleep = "/home/lain/.local/bin/swaylock-matugen";
+    };
   };
-
 
   wayland.windowManager.mango = {
     enable = true;
@@ -103,12 +101,18 @@ PY
         "/home/lain/.config/mango/matugen.conf"
       ];
 
+      # Moniteurs
+      monitor_rule = [
+        "name:^DP-2$,width:1920,height:1080,refresh:143.981,x:0,y:0,scale:1,primary:1"
+        "name:^HDMI-A-1$,width:1920,height:1080,refresh:60,x:1920,y:0,scale:1"
+      ];
+
       # Layouts
       circle_layout = "dwindle,tile,monocle,scroller";
 
       # Dwindle par défaut sur tous les tags
       tag_rule = [
-       "id:*,layout_name:dwindle"
+        "id:*,layout_name:dwindle"
       ];
 
       # Fenêtres flottantes
@@ -130,9 +134,8 @@ PY
       blur_params_contrast = 0.9;
       blur_params_saturation = 1.2;
 
-      focused_opacity=1.0;
-      unfocused_opacity=1.0;
-
+      focused_opacity = 1.0;
+      unfocused_opacity = 1.0;
 
       # Animation Configuration (support type: zoom, slide)
       # tag_animation_direction: 1-horizontal, 0-vertical
@@ -167,13 +170,12 @@ PY
       animation_curve_opacity_fade_out = "0.5,0.5,0.5,0.5";
       animation_curve_opacity_fade_in = "0.46,1.0,0.29,1";
 
-
       bind = [
         # Applications
         "SUPER,t,spawn,foot"
         "SUPER,d,spawn,vesktop"
         "SUPER,w,spawn,librewolf"
-        "SUPER,a,spawn,qutebrowser"
+        "SUPER,a,spawn,lutris"
         "SUPER,z,spawn,steam"
         "SUPER,v,spawn,zeditor"
         "SUPER,e,spawn,env QT_QPA_PLATFORMTHEME=kde dolphin"
@@ -241,11 +243,9 @@ PY
         "NONE,XF86AudioPrev,spawn,playerctl previous"
       ];
 
-
       bindr = [
         "SUPER,Super_L,spawn,fuzzel"
       ];
-
 
       # Mouse Button Bindings
       mousebind = [
@@ -273,12 +273,12 @@ PY
       dwindle_preserve_split = 0;
 
       # Scroller Layout Setting
-      scroller_structs=10;
-      scroller_default_proportion=0.95;
-      scroller_focus_center=1;
-      scroller_prefer_center=1;
-      edge_scroller_pointer_focus=1;
-      scroller_default_proportion_single=1.0;
+      scroller_structs = 10;
+      scroller_default_proportion = 0.95;
+      scroller_focus_center = 1;
+      scroller_prefer_center = 1;
+      edge_scroller_pointer_focus = 1;
+      scroller_default_proportion_single = 1.0;
       scroller_proportion_preset = "0.5,0.8,1.0";
 
       # Layout Monocle
@@ -298,7 +298,7 @@ PY
 
       # mouse
       # need relogin to make it apply
-      mouse_natural_scrolling=0;
+      mouse_natural_scrolling = 0;
 
       # Divers
       no_border_when_single = 0;
@@ -319,9 +319,9 @@ PY
     };
 
     autostart_sh = ''
-  systemctl --user import-environment MANGO_INSTANCE_SIGNATURE
-  waypaper --restore &
-  mako &
-'';
+      systemctl --user import-environment MANGO_INSTANCE_SIGNATURE
+      waypaper --restore &
+      mako &
+    '';
   };
 }
