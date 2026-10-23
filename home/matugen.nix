@@ -16,6 +16,7 @@ let
   '';
 in
 {
+
   xdg.configFile."matugen" = {
     source = matugenConfigDir;
     recursive = true;
@@ -33,6 +34,9 @@ in
     executable = true;
     force = true;
   };
+
+  home.packages = [ pkgs.librsvg ];
+
 
   home.file.".local/bin/starship-matugen" = {
     source = ./scripts/starship-matugen;

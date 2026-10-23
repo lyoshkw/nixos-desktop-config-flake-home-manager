@@ -49,30 +49,30 @@ button:active {
     border-bottom-color: {{ colors.error.default.hex }};
 }
 
-/* Icônes minimalistes */
+/* Icônes */
 button {
     background-repeat: no-repeat;
     background-position: center 30%;
+    background-size: 48px 48px;
     padding-top: 64px;
 }
 
-/* Une icône par action */
 #lock {
-    background-image: url("icons/lock.svg");
+    background-image: url("icons/lock.png");
 }
 
 #logout {
-    background-image: url("icons/logout.svg");
+    background-image: url("icons/logout.png");
 }
 
 #suspend {
-    background-image: url("icons/suspend.svg");
+    background-image: url("icons/suspend.png");
 }
 
 #reboot {
-    background-image: url("icons/reboot.svg");
+    background-image: url("icons/reboot.png");
 }
 
 #shutdown {
-    background-image: url("icons/shutdown.svg");
+    background-image: url("icons/shutdown.png");
 }

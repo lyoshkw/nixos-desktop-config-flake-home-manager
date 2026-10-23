@@ -5,6 +5,9 @@
     grim
     slurp
     satty
+    wl-clip-persist
+    wl-clipboard
+    cliphist
     swaybg
     wlsunset
     wlogout
@@ -187,7 +190,8 @@
         "SUPER+SHIFT,a,spawn,waypaper"
 
         # Captures d'écran
-        "SUPER+SHIFT,s,spawn_shell,mkdir -p \"$HOME/Images/Screenshots\" && grim -g \"$(slurp)\" \"$HOME/Images/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png\""
+        "SUPER+SHIFT,s,spawn_shell,grim -g \"$(slurp)\" - | wl-copy"
+        "SUPER+SHIFT,x,spawn_shell,mkdir -p \"$HOME/Images/Screenshots\" && grim -g \"$(slurp)\" - | tee \"$HOME/Images/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png\" | wl-copy"
 
         # Fenêtres
         "SUPER,q,killclient"

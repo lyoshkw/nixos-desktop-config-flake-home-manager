@@ -71,6 +71,17 @@ PARALLEL="${KATUGEN_PARALLEL:-$(command -v nproc >/dev/null 2>&1 && nproc || ech
     --source-color-index 0 \
     "$WALLPAPER_PATH"
 
+      # Convertir les icônes wlogout après génération Matugen
+      WLOGOUT_ICONS="$HOME/.config/wlogout/icons"
+
+      for name in lock logout suspend reboot shutdown; do
+        if [[ -f "$WLOGOUT_ICONS/$name.svg" ]]; then
+          rsvg-convert -w 48 -h 48 \
+            -o "$WLOGOUT_ICONS/$name.png" \
+            "$WLOGOUT_ICONS/$name.svg"
+        fi
+      done
+
   systemctl --user try-restart mangobar.service || true
 
   # Flush the queued per-app applies in parallel. Each line is "<app>\t<mode>".

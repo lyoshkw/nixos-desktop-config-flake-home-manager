@@ -17,10 +17,7 @@
 
     # --- KDE ---
     kdePackages.kdeconnect-kde # for phone
-    pkgs.kdePackages.dolphin # file manager
     pkgs.kdePackages.plasma-integration
-    pkgs.kdePackages.kio-extras
-    pkgs.kdePackages.kio-fuse
 
     adwsteamgtk # steam theme
     lm_sensors # temp

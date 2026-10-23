@@ -36,9 +36,6 @@ in
   ];
 
   home.packages = with pkgs; [
-    cliphist
-    wl-clipboard
-    wl-clip-persist
     bluez
     networkmanagerapplet
     blueman
