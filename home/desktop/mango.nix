@@ -12,7 +12,6 @@
     wlsunset
     wlogout
     waypaper
-    wallutils
     swayidle
   ];
 
@@ -47,18 +46,28 @@
           THEME="$HOME/.config/swaylock/matugen.conf"
           WAYPAPER="$HOME/.config/waypaper/config.ini"
 
+
           WALLPAPER="$(${pkgs.python3}/bin/python3 - "$WAYPAPER" <<'PY'
-      import configparser
-      import os
-      import sys
+import configparser
+import os
+import sys
 
-      config = configparser.ConfigParser()
-      config.read(sys.argv[1])
+config = configparser.ConfigParser()
+config.read(sys.argv[1])
 
-      wallpaper = config.get("Settings", "wallpaper", fallback="")
-      print(os.path.expanduser(wallpaper) if wallpaper else "")
-      PY
+raw = config.get("Settings", "wallpaper", fallback="")
+
+for line in raw.splitlines():
+    wallpaper = os.path.expanduser(line.strip())
+    if wallpaper and os.path.isfile(wallpaper):
+        print(wallpaper)
+        break
+else:
+    print("Aucun fond d'écran valide dans Waypaper", file=sys.stderr)
+    sys.exit(1)
+PY
           )"
+
 
           if [[ ! -f "$THEME" ]]; then
             echo "Thème Matugen introuvable : $THEME" >&2

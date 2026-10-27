@@ -35,10 +35,13 @@ let
   };
 in
 {
-  environment.systemPackages = with pkgs; [
-    neovim
+  home.packages = [
+    pkgs.neovim
     treesitterGrammars
   ];
 
-  environment.variables.NVIM_TREESITTER_PARSER_DIR = "${treesitterGrammars}";
+
+home.sessionVariables.NVIM_TREESITTER_PARSER_DIR =
+  "${treesitterGrammars}";
+
 }

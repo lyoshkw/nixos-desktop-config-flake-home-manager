@@ -11,7 +11,6 @@
   boot.loader.timeout = 3;
 
   boot.consoleLogLevel = 3;
-  boot.initrd.verbose = false;
 
   boot.kernelParams = [
     "quiet"
@@ -23,6 +22,11 @@
   boot.plymouth.themePackages = [
     pkgs.nixos-bgrt-plymouth
   ];
+
+
+  services.displayManager.ly = {
+    enable = true;
+  };
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
 

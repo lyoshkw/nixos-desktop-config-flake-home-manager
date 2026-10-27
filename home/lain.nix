@@ -31,6 +31,7 @@
     ./programs/cli-tools.nix
     ./programs/mangobar.nix
     ./programs/wlogout.nix
+    ./programs/neovim.nix
 
     # DESKTOP
 

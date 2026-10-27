@@ -14,9 +14,11 @@
     statix
     deadnix
     restic
-    nix-tree 
+    nix-tree
     iperf3
     nmap
     smartmontools
+    pciutils
+    lm_sensors
   ];
 }

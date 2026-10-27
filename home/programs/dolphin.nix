@@ -34,6 +34,7 @@ in
     kimageformats
     qtsvg
     ark
+    plasma-integration
   ] ++ [ yamis ];
 
   home.activation.setYamisIconTheme =

@@ -32,14 +32,13 @@
     passwordFile = "/root/.config/restic/hdd500go-password";
     initialize = true;
 
-    # Sauvegarder la configuration NixOS et le contenu
-    # du dossier personnel situé sur le système principal.
+    # Sauvegarder la configuration NixOS
     paths = [
       "/etc/nixos"
       "/home/lain"
     ];
 
-    # Exclusions par défaut et données faciles à recréer.
+    # Exclusions par défaut
     exclude = [
       "/var/cache"
       "/home/*/.cache"
@@ -48,21 +47,18 @@
       "/home/lain/.local/share/Steam"
       "/home/lain/.steam"
 
-      # Autres volumes montés sous /home/lain.
+      # Autres volumes montés /home/lain.
       "/home/lain/HDD500Go"
       "/home/lain/SSDKING"
       "/home/lain/SSD230Go"
       "/home/lain/SSD1To"
     ];
 
-    # Ne jamais parcourir les autres systèmes de fichiers.
     extraBackupArgs = [
       "--one-file-system"
       "--exclude-caches"
     ];
 
-    # Vérifier le bon volume avant toute initialisation
-    # ou sauvegarde, puis créer le répertoire du dépôt.
     backupPrepareCommand = ''
       set -eu
 
@@ -82,7 +78,7 @@
         /home/lain/HDD500Go/Backups/Restic-Fsociety
     '';
 
-    # Sauvegarde quotidienne, même après un arrêt à l'heure prévue.
+    # Sauvegarde quotidienne
     timerConfig = {
       OnCalendar = "daily";
       Persistent = true;

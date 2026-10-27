@@ -112,8 +112,6 @@
           ./modules/firefoxpwa.nix
           ./modules/locale.nix
           ./modules/optimization.nix
-          ./modules/ly.nix
-          ./modules/neovim.nix
 
           # ========================================
           # HOME MANAGER

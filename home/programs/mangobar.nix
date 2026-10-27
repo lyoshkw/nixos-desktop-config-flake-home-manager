@@ -94,7 +94,7 @@ in
       "custom/player" = {
         exec = "playerctl metadata --format '{{artist}} - {{title}}' 2>/dev/null || printf 'Aucun média'";
         interval = 2;
-        format = "󰐊 {}";
+        format = "{}";
         "on-click" = "playerctl play-pause";
         "on-click-right" = "playerctl next";
         "on-click-middle" = "playerctl previous";
