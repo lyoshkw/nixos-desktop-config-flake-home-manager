@@ -1,11 +1,14 @@
 { config, pkgs, ... }:
 
 {
+
   programs.fish.enable = true;
 
   services.lact.enable = true;
 
   programs.mtr.enable = true;
+
+  hardware.i2c.enable = true;
 
   security.pam.services.swaylock = { };
 

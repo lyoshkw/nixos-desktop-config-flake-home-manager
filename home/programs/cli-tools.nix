@@ -16,7 +16,6 @@
     restic
     nix-tree
     iperf3
-    nmap
     smartmontools
     pciutils
     lm_sensors

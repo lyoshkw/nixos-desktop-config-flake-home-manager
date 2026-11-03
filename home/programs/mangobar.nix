@@ -59,6 +59,7 @@ in
 
       "modules-right" = [
         "custom/player"
+        "pulseaudio"
         "custom/bluetooth"
         "network"
         "custom/kdeconnect"
@@ -106,6 +107,15 @@ in
         interval = 60;
         format = "{}";
         "on-click" = "kdeconnect-app";
+      };
+
+      "pulseaudio" = {
+    format = "{icon} {volume}%";
+    format-muted = " {volume}%";
+    icons = ["" "" "" "" "" "" "" ""];
+    icon-bluetooth = "󰂯";
+    scroll-step = 5;
+    max-volume = 150;
       };
 
       "tray" = {

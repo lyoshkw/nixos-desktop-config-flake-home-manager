@@ -9,7 +9,6 @@
     wl-clipboard
     cliphist
     swaybg
-    wlsunset
     wlogout
     waypaper
     swayidle
@@ -190,8 +189,9 @@ PY
         "SUPER,a,spawn,lutris"
         "SUPER,z,spawn,steam"
         "SUPER,v,spawn,zeditor"
+        "SUPER,s,spawn,spotify"
         "SUPER,e,spawn,env QT_QPA_PLATFORMTHEME=kde dolphin"
-        "SUPER,s,spawn,/home/lain/Documents/app/YouTube-Music-3.12.0.appimage"
+        "SUPER,y,spawn,/home/lain/Documents/app/YouTube-Music-3.12.0.appimage"
         "SUPER,l,spawn,wlogout -b 5"
         "SUPER+CTRL,l,spawn,/home/lain/.local/bin/swaylock-matugen"
 
@@ -315,6 +315,11 @@ PY
 
       # Divers
       no_border_when_single = 0;
+      border_px = 3;
+      gap_inner_horizontal = 5;
+      gap_inner_vertical = 5;
+      gap_outer_horizontal = 10;
+      gap_outer_vertical = 10;
       axis_bind_apply_timeout = 100;
       focus_on_activate = 1;
       idle_inhibit_ignore_visible = 0;

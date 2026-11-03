@@ -26,14 +26,20 @@
     enable32Bit = true;
   };
 
-  hardware.nvidia = {
-    modesetting.enable = true;
-    open = true;
-    package = config.boot.kernelPackages.nvidiaPackages.bleeding_edge;
-    powerManagement.enable = false;
-    nvidiaPersistenced = true;
-    nvidiaSettings = true;
+hardware.nvidia = {
+  modesetting.enable = true;
+  open = true;
+  package = config.boot.kernelPackages.nvidiaPackages.bleeding_edge;
+  powerManagement.enable = false;
+  nvidiaPersistenced = true;
+  nvidiaSettings = true;
+
+  moduleParams = {
+    nvidia = {
+      NVreg_RegistryDwords = "RMUseSwI2c=0x01;RMI2cSpeed=100";
+    };
   };
+};
 
   environment.sessionVariables = {
     LIBVA_DRIVER_NAME = "nvidia";

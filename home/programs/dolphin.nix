@@ -22,6 +22,8 @@ let
   };
 in
 {
+  home.sessionVariables.EDITOR = "zeditor";
+
   home.packages = with pkgs.kdePackages; [
     dolphin
     dolphin-plugins

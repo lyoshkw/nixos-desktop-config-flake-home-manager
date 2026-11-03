@@ -44,10 +44,28 @@
 
   ];
 
+  # SPOTIFY / SPICETIFY
+
+  programs.spicetify = let
+    spicePkgs = inputs.spicetify.legacyPackages.${pkgs.system};
+  in {
+    enable = true;
+
+    enabledExtensions = with spicePkgs.extensions; [
+      adblockify
+      hidePodcasts
+      shuffle
+    ];
+
+    theme = spicePkgs.themes.default;
+  };
+
   home.packages = with pkgs; [
     libnotify
     firefoxpwa
     patchelf
+    # APPLICATIONS
+     inputs.drift.packages."x86_64-linux".default
   ];
 
   home.file.".local/bin/screenshot-area" = {

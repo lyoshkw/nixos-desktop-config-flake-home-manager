@@ -23,6 +23,9 @@
     pkgs.nixos-bgrt-plymouth
   ];
 
+  boot.kernelModules = [
+    "i2c-dev"
+  ];
 
   services.displayManager.ly = {
     enable = true;

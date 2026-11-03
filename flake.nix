@@ -18,6 +18,18 @@
       url = "github:mangowm/mangobar";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+        drift = {
+      url = "github:socatlolmeow/drift";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+
+        spicetify = {
+     url = "github:Gerg-L/spicetify-nix";
+     inputs.nixpkgs.follows = "nixpkgs";
+    };
+
   };
 
   outputs =
@@ -27,6 +39,8 @@
       home-manager,
       mangowm,
       mangobar,
+      drift,
+      spicetify,
 
     }@inputs:
 
@@ -122,6 +136,11 @@
           {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
+
+              home-manager.sharedModules = [
+              inputs.spicetify.homeManagerModules.spicetify
+             ];
+
 
             home-manager.extraSpecialArgs = {
               inherit inputs;
