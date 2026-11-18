@@ -257,7 +257,7 @@ PY
       ];
 
       bindr = [
-        "SUPER,Super_L,spawn,fuzzel"
+        "SUPER,Super_L,spawn,/home/lain/.local/bin/rofi-launcher"
       ];
 
       # Mouse Button Bindings
@@ -335,11 +335,11 @@ PY
       drag_tile_to_tile = 1;
       drag_tile_small = 1;
     };
-
-    autostart_sh = ''
-      systemctl --user import-environment MANGO_INSTANCE_SIGNATURE
-      waypaper --restore &
-      mako &
-    '';
+autostart_sh = ''
+  systemctl --user import-environment MANGO_INSTANCE_SIGNATURE
+  waypaper --restore &
+  mako &
+  tailscale systray &
+'';
   };
 }

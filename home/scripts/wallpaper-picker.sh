@@ -13,7 +13,7 @@ main() {
             \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' \) \
             -printf '%P\n' |
         sort |
-        fuzzel --dmenu --prompt "Fond d'écran > "
+        rofi -dmenu -config "$HOME/.config/rofi/dmenu.rasi" -i -p "Fond d'écran > "
     ) || return 0
 
     [[ -n "$selected" ]] || return 0

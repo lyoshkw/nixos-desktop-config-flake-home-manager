@@ -22,7 +22,7 @@
     ./programs/fish.nix
     ./programs/starship.nix
     ./programs/fastfetch.nix
-    ./programs/fuzzel.nix
+    ./programs/rofi.nix
     ./programs/btop.nix
     ./programs/zathura.nix
     ./programs/cava.nix
@@ -47,7 +47,7 @@
   # SPOTIFY / SPICETIFY
 
   programs.spicetify = let
-    spicePkgs = inputs.spicetify.legacyPackages.${pkgs.system};
+  spicePkgs = inputs.spicetify.legacyPackages.${pkgs.stdenv.hostPlatform.system};
   in {
     enable = true;
 

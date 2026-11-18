@@ -7,37 +7,29 @@
     dedicatedServer.openFirewall = false;
   };
 
-  environment.systemPackages = with pkgs; [
-    # ==============================
-    # Gaming
-    # ==============================
+  programs.steam.gamescopeSession.enable = true;
 
+  environment.systemPackages = with pkgs; [
+    # Gaming
     lutris
     mangohud
     protontricks
     gamescope
     protonplus
 
-    # ==============================
     # Émulation Nintendo
-    # ==============================
+    dolphin-emu
+    cemu
+    azahar
+    melonds
+    eden
 
-    dolphin-emu # GameCube / Wii
-    cemu # Wii U
-    azahar # Nintendo 3DS
-    melonds # Nintendo DS
-    eden # Nintedo Switch
-
-    # ==============================
-    # Game & other stuff
-    # ==============================
-
+    # Jeux
     prismlauncher
     osu-lazer
 
-    # --- Wine ---
+    # Wine
     wineWow64Packages.stable
     winetricks
-
   ];
 }

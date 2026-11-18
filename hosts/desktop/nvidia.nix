@@ -1,9 +1,4 @@
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}:
+{config,lib,pkgs,...}:
 
 {
   boot.blacklistedKernelModules = [ "nouveau" ];
@@ -19,7 +14,7 @@
     "nvidia_uvm"
   ];
 
-  services.xserver.videoDrivers = [ "nvidia" ];
+  services.xserver.videoDrivers = ["nvidia"];
 
   hardware.graphics = {
     enable = true;

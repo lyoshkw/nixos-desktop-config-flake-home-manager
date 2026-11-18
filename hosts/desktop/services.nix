@@ -10,6 +10,8 @@
 
   hardware.i2c.enable = true;
 
+  services.tailscale.enable = true; 
+
   security.pam.services.swaylock = { };
 
   programs.mango = {

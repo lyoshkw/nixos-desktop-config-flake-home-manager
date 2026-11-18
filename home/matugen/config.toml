@@ -143,7 +143,10 @@ output_path = '~/.config/wlogout/icons/shutdown.svg'
 input_path = '@TEMPLATES@/waypaper.css'
 output_path = '@HOME@/.config/waypaper/style.css'
 
-
 [templates.zed]
 input_path = '@TEMPLATES@/zed.json'
 output_path = '@HOME@/.config/zed/themes/noctalia.json'
+
+[templates.rofi]
+input_path = '@TEMPLATES@/rofi-colors.rasi'
+output_path = '~/.config/rofi/colors.rasi'

@@ -45,15 +45,16 @@
     }@inputs:
 
     let
-      system = "x86_64-linux";
+      hostPlatform = "x86_64-linux";
     in
+
     {
       # ========================================
       # DESKTOP
       # ========================================
 
-      nixosConfigurations.desktop = nixpkgs.lib.nixosSystem {
-        inherit system;
+       nixosConfigurations.desktop = nixpkgs.lib.nixosSystem {
+       system = hostPlatform;
 
         modules = [
 
@@ -89,6 +90,14 @@
 
           mangowm.nixosModules.mango
 
+          ({ pkgs, ... }: {
+          systemd.user.services.xdg-desktop-portal-wlr = {
+            path = with pkgs; [
+               slurp
+               rofi
+             ];
+           };
+         })
           ./configuration.nix
 
           # ========================================

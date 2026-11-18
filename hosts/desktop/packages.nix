@@ -22,8 +22,9 @@
     appimage-run # for appimage
     python3 # python3
     gcc # GNU compiler
+    nextcloud-client # server cloud drive
+    tailscale # server things
     # --- KDE ---
     kdePackages.kdeconnect-kde # for phone
-
   ];
 }
