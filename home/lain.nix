@@ -29,6 +29,7 @@
     ./programs/vesktop.nix
     ./programs/zed.nix
     ./programs/cli-tools.nix
+    ./programs/obs.nix
     ./programs/mangobar.nix
     ./programs/wlogout.nix
     ./programs/neovim.nix
@@ -64,9 +65,66 @@
     libnotify
     firefoxpwa
     patchelf
+
     # APPLICATIONS
-     inputs.drift.packages."x86_64-linux".default
+    inputs.drift.packages."x86_64-linux".default
   ];
+
+
+  home.file.".local/share/applications/blueman-matugen.desktop".text = ''
+    [Desktop Entry]
+    Name=Bluetooth Manager Matugen
+    Exec=/home/lain/.local/bin/blueman-manager-matugen
+    Icon=blueman
+    Type=Application
+    Terminal=false
+    Categories=System;
+  '';
+
+  home.file.".local/share/applications/network-editor-matugen.desktop".text = ''
+    [Desktop Entry]
+    Name=Network Connections Matugen
+    Exec=/home/lain/.local/bin/nm-connection-editor-matugen
+    Icon=preferences-system-network
+    Type=Application
+    Terminal=false
+    Categories=System;
+  '';
+
+  home.file.".local/share/applications/pavucontrol-matugen.desktop".text = ''
+    [Desktop Entry]
+    Name=Volume Control Matugen
+    Exec=/home/lain/.local/bin/pavucontrol-matugen
+    Icon=audio-volume-high
+    Type=Application
+    Terminal=false
+    Categories=AudioVideo;
+  '';
+
+
+home.file.".local/bin/blueman-manager-matugen" = {
+    source = ./scripts/blueman-manager-matugen;
+    executable = true;
+    force = true;
+  };
+
+  home.file.".local/bin/nm-connection-editor-matugen" = {
+    source = ./scripts/nm-connection-editor-matugen;
+    executable = true;
+    force = true;
+  };
+
+  home.file.".local/bin/pavucontrol-matugen" = {
+    source = ./scripts/pavucontrol-matugen;
+    executable = true;
+    force = true;
+  };
+
+  home.file.".local/bin/glass-opacity" = {
+    source = ./scripts/glass-opacity;
+    executable = true;
+    force = true;
+  };
 
   home.file.".local/bin/screenshot-area" = {
     text = ''

@@ -189,6 +189,7 @@ PY
         "SUPER,a,spawn,lutris"
         "SUPER,z,spawn,steam"
         "SUPER,v,spawn,zeditor"
+        "SUPER,o,spawn,obs"
         "SUPER,s,spawn,spotify"
         "SUPER,e,spawn,env QT_QPA_PLATFORMTHEME=kde dolphin"
         "SUPER,y,spawn,/home/lain/Documents/app/YouTube-Music-3.12.0.appimage"

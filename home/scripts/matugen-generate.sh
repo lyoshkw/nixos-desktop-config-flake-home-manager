@@ -71,6 +71,11 @@ PARALLEL="${KATUGEN_PARALLEL:-$(command -v nproc >/dev/null 2>&1 && nproc || ech
     --source-color-index 0 \
     "$WALLPAPER_PATH"
 
+  # Update Rofi wallpaper preview
+  ROFI_PREVIEW="$HOME/.cache/rofi-wallpaper-preview.png"
+  mkdir -p "$HOME/.cache"
+  magick "$WALLPAPER_PATH" -strip "$ROFI_PREVIEW"
+
       # Convertir les icônes wlogout après génération Matugen
       WLOGOUT_ICONS="$HOME/.config/wlogout/icons"
 

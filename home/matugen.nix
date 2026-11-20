@@ -35,7 +35,7 @@ in
     force = true;
   };
 
-  home.packages = [ pkgs.librsvg ];
+  home.packages = [ pkgs.librsvg pkgs.imagemagick ];
 
 
   home.file.".local/bin/starship-matugen" = {

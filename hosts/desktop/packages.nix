@@ -2,7 +2,7 @@
 
 {
   environment.systemPackages = with pkgs; [
-    spotify
+    spotify # music
     thunderbird # email
     unzip # zip
     unrar-free # for .rar

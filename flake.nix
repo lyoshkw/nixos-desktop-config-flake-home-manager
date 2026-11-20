@@ -24,7 +24,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-
         spicetify = {
      url = "github:Gerg-L/spicetify-nix";
      inputs.nixpkgs.follows = "nixpkgs";
@@ -62,6 +61,17 @@
           ({ ... }: {
             nixpkgs.overlays = [
               (final: prev: {
+                xdg-desktop-portal-wlr =
+                  prev.xdg-desktop-portal-wlr.overrideAttrs (old: {
+                    version = "0.9.0";
+                    src = final.fetchFromGitHub {
+                      owner = "emersion";
+                      repo = "xdg-desktop-portal-wlr";
+                      tag = "v0.9.0";
+                      hash = "sha256-ZfqItKmh/z1LK8XdfdQxxV4FsKdyGGFZb33iuCLogPE=";
+                    };
+                  });
+
                 firefoxpwa-unwrapped = prev.firefoxpwa-unwrapped.overrideAttrs (old: {
                   version = "2.20.1";
 
@@ -90,14 +100,6 @@
 
           mangowm.nixosModules.mango
 
-          ({ pkgs, ... }: {
-          systemd.user.services.xdg-desktop-portal-wlr = {
-            path = with pkgs; [
-               slurp
-               rofi
-             ];
-           };
-         })
           ./configuration.nix
 
           # ========================================
