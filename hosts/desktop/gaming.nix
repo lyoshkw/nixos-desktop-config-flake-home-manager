@@ -12,6 +12,7 @@
   environment.systemPackages = with pkgs; [
     # Gaming
     lutris
+    heroic
     mangohud
     protontricks
     gamescope
@@ -26,10 +27,10 @@
 
     # Jeux
     prismlauncher
-    osu-lazer
 
     # Wine
-    wineWow64Packages.stable
+
+    wineWow64Packages.full
     winetricks
   ];
 }
