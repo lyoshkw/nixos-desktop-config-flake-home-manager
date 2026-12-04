@@ -1,25 +1,5 @@
 {
   "nodes": {
-    "drift": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1795771958,
-        "narHash": "sha256-hMXOw808a8iOiCdp+/z8TNrphFrHXgvMtnS+iQdpPKs=",
-        "owner": "socatlolmeow",
-        "repo": "drift",
-        "rev": "f6871b180074583c1b9e53aff9c8e6208ed23477",
-        "type": "github"
-      },
-      "original": {
-        "owner": "socatlolmeow",
-        "repo": "drift",
-        "type": "github"
-      }
-    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": "nixpkgs-lib"
@@ -67,16 +47,34 @@
         ]
       },
       "locked": {
-        "lastModified": 1795748630,
-        "narHash": "sha256-J1iQ1QMnkFwZFXnlPt2t3Qx7TsGjw08/0L3QMqNt+Wg=",
+        "lastModified": 1796309565,
+        "narHash": "sha256-iWVYnOfaPAyAwOsmObU2mZxdvAm70yruQ+hnThl5syw=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "54f903fdaaf5d5720ed36706fe75332af69eb793",
+        "rev": "782454e2b534532bf0dfbd23227cd9c98a7a7f28",
         "type": "github"
       },
       "original": {
         "owner": "nix-community",
         "repo": "home-manager",
+        "type": "github"
+      }
+    },
+    "luciole": {
+      "inputs": {
+        "nixpkgs": "nixpkgs"
+      },
+      "locked": {
+        "lastModified": 1796349746,
+        "narHash": "sha256-8qRaWb6zlTNtE8VqUDfF4P7pDaUX28mzwXPzgXFaDt4=",
+        "owner": "noctalia-dev",
+        "repo": "luciole",
+        "rev": "0c276c85a07aad54c3bae41800bb303b201f97b0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "luciole",
         "type": "github"
       }
     },
@@ -87,11 +85,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795706047,
-        "narHash": "sha256-N2gLTBoNF2TKQn7IHWZCl86RYp6xFLCELm+oUxZ4IyU=",
+        "lastModified": 1796042596,
+        "narHash": "sha256-MgTnCz6o/UisbCjxxK2ReZk07VkqRlD4BI61ZuF7RKg=",
         "owner": "mangowm",
         "repo": "mangobar",
-        "rev": "9b815beb28f611ffe9797787738222e305dd7713",
+        "rev": "6d3e24d478669842d2ad468e67dba9a3f86d40ca",
         "type": "github"
       },
       "original": {
@@ -109,11 +107,11 @@
         "scenefx": "scenefx"
       },
       "locked": {
-        "lastModified": 1795778851,
-        "narHash": "sha256-l+IUeZQHQx0lx0ToU2YenXhmzOA5KPwoWHTgi6QdNdA=",
+        "lastModified": 1796041257,
+        "narHash": "sha256-jZge2vL8PjM2yv+UBilGE6uMK2elsognzPqNTUH73fQ=",
         "owner": "mangowm",
         "repo": "mango",
-        "rev": "dc2a61e25557cf439d48126b805cf5c2e2ae0e70",
+        "rev": "6c8a88dc760824855d63fbc6ade61771bbea2163",
         "type": "github"
       },
       "original": {
@@ -124,18 +122,15 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1795234589,
-        "narHash": "sha256-f/VVvxf5RsQgWVhUtefoca5ktVg0DA2bnkMOcmSnozo=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "2786a2a72088ecf32aea5b3ec52099e6a7cff78f",
-        "type": "github"
+        "lastModified": 1795761588,
+        "narHash": "sha256-ezVcMHqgm9JpcUJTp2LqhdBJ52vlvU2Xkl9SobPzJFk=",
+        "rev": "78cc855faf4382e44b781c23bf9f456b924ef0e2",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1131287.78cc855faf43/nixexprs.tar.zst"
       },
       "original": {
-        "owner": "NixOS",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
+        "type": "tarball",
+        "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
       }
     },
     "nixpkgs-lib": {
@@ -153,13 +148,29 @@
         "type": "github"
       }
     },
+    "nixpkgs_2": {
+      "locked": {
+        "lastModified": 1795911899,
+        "narHash": "sha256-OKvZpNQnLc24N/vuklyiHDYmFT4ZQRb5b3Rovh1/Hkg=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "e713fda5ec9fad59317d86214b1ee646a11896ea",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
-        "drift": "drift",
         "home-manager": "home-manager",
+        "luciole": "luciole",
         "mangobar": "mangobar",
         "mangowm": "mangowm",
-        "nixpkgs": "nixpkgs",
+        "nixpkgs": "nixpkgs_2",
         "spicetify": "spicetify"
       }
     },
@@ -194,11 +205,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1795350154,
-        "narHash": "sha256-ehnFBWuqh6wzu7CtBlKBZJt/qxWugEFLNSu2tNPjC3c=",
+        "lastModified": 1795957637,
+        "narHash": "sha256-2AroVpW5jNnBG9Skn4EkVDOzjWXpvCBQ1M9ViRSzabE=",
         "owner": "Gerg-L",
         "repo": "spicetify-nix",
-        "rev": "5bbd2930ff14300a9d90008003d37fe5baa4dd4d",
+        "rev": "3cb852d34b623d347406e221ea0ca22d34548495",
         "type": "github"
       },
       "original": {

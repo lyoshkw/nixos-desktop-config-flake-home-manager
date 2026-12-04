@@ -2,6 +2,7 @@
   description = "NixOS configuration - Lain";
 
   inputs = {
+    luciole.url = "github:noctalia-dev/luciole";
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     home-manager = {
@@ -19,11 +20,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-        drift = {
-      url = "github:socatlolmeow/drift";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
         spicetify = {
      url = "github:Gerg-L/spicetify-nix";
      inputs.nixpkgs.follows = "nixpkgs";
@@ -38,8 +34,8 @@
       home-manager,
       mangowm,
       mangobar,
-      drift,
       spicetify,
+      luciole,
 
     }@inputs:
 
@@ -102,6 +98,8 @@
 
           ./configuration.nix
 
+
+          ({ ... }: { services.gvfs.enable = true; })
           # ========================================
           # CONFIGURATION MATÉRIELLE DESKTOP
           # ========================================

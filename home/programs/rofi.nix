@@ -3,6 +3,8 @@
 {
   home.packages = with pkgs; [ rofi imagemagick ];
 
+  xdg.configFile."rofi/themes/waybar-style.rasi".force = true;
+
   # Configuration principale
   xdg.configFile."rofi/config.rasi".text = ''
     @theme "~/.config/rofi/themes/waybar-style.rasi"
@@ -28,7 +30,7 @@
       height: 54%;
       border: 1px;
       border-color: @selected;
-      border-radius: 30px;
+      border-radius: 0px;
       background-color: @background;
       transparency: "real";
     }

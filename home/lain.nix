@@ -5,16 +5,21 @@
   home.homeDirectory = "/home/lain";
 
   home.stateVersion = "26.05";
+  home.enableNixpkgsReleaseCheck = false;
 
   programs.home-manager.enable = true;
+
+  home.sessionVariables.EDITOR = "zeditor";
 
   imports = [
 
     inputs.mangowm.hmModules.mango
 
+
+    inputs.luciole.homeModules.default
     # PROGRAMS
 
-    ./programs/dolphin.nix
+    ./programs/icons.nix
     ./programs/librewolf.nix
     ./programs/mako.nix
     ./programs/git.nix
@@ -24,6 +29,7 @@
     ./programs/fastfetch.nix
     ./programs/rofi.nix
     ./programs/btop.nix
+    ./programs/luciole.nix
     ./programs/zathura.nix
     ./programs/cava.nix
     ./programs/vesktop.nix
@@ -67,7 +73,6 @@
     patchelf
 
     # APPLICATIONS
-    inputs.drift.packages."x86_64-linux".default
   ];
 
 

@@ -1,7 +1,12 @@
 { config, pkgs, ... }:
 
 {
+  # GSettings persistant pour les applications GTK (session MangoWC).
+  programs.dconf.enable = true;
+
   environment.systemPackages = with pkgs; [
+    glib # fournit la commande gsettings
+    gsettings-desktop-schemas # schémas org.gnome.desktop.interface
     spotify # music
     thunderbird # email
     unzip # zip
@@ -16,7 +21,7 @@
     volantes-cursors # cursors
     pkgs.fetch # 3D fastfetch
     adwsteamgtk # steam theme
-    nvtopPackages.nvidia # for gpu
+    nvtop # for gpu
     config.boot.kernelPackages.cpupower # for cpu
     localsend # send files to nearby devices
     appimage-run # for appimage
@@ -24,6 +29,7 @@
     gcc # GNU compiler
     nextcloud-client # server cloud drive
     tailscale # server things
+    scrcpy # android cast 
     # --- KDE ---
     kdePackages.kdeconnect-kde # for phone
   ];

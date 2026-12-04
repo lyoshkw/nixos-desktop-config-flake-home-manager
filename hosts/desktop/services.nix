@@ -8,9 +8,13 @@
 
   programs.mtr.enable = true;
 
+  services.gvfs.enable = true;
+
+  services.avahi.enable = true;
+
   hardware.i2c.enable = true;
 
-  services.tailscale.enable = true; 
+  services.tailscale.enable = true;
 
   security.pam.services.swaylock = { };
 

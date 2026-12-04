@@ -660,7 +660,7 @@ mango)
 
   # Trigger live reload
   if command -v mmsg >/dev/null 2>&1; then
-    mmsg -s -d reload_config
+    mmsg dispatch reload_config
   else
     echo "Warning: mmsg command not found, manual restart may be needed." >&2
   fi
@@ -723,7 +723,7 @@ starship)
 
   if [ ! -f "$PALETTE_FILE" ]; then
     echo "Error: Starship palette file not found at $PALETTE_FILE" >&2
-    return 1
+    exit 1
   fi
 
   MARKER_BEGIN='# >>> MATUGEN STARSHIP PALETTE >>>'
@@ -738,7 +738,7 @@ starship)
       cat "$PALETTE_FILE"
       printf '%s\n' "$MARKER_END"
     } >"$CONFIG_FILE"
-    return 0
+    exit 0
   fi
 
   # Follow symlinks so we edit the real file (safe for stow / dotfile managers)
@@ -781,31 +781,44 @@ gtk)
   # gtk-4.0/gtk.css. Handles read-only symlinks (NixOS) by converting them
   # to local files. Also sets gsettings color-scheme + GTK theme.
   GTK_IMPORT='@import url("matugen.css");'
-  CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}"
+  PRIMARY_CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}"
+  CUSTOM_CONFIG_DIR="$HOME/.config/gtk-matugen-apps"
+  CONFIG_DIRS=("$PRIMARY_CONFIG_DIR")
+  if [[ "$CUSTOM_CONFIG_DIR" != "$PRIMARY_CONFIG_DIR" ]]; then
+    CONFIG_DIRS+=("$CUSTOM_CONFIG_DIR")
+  fi
 
   for v in gtk-3.0 gtk-4.0; do
-    DIR="$CONFIG_DIR/$v"
-    COLORS="$DIR/matugen.css"
-    GTK_CSS="$DIR/gtk.css"
-    [ -f "$COLORS" ] || continue
-    mkdir -p "$DIR"
+    SOURCE_COLORS="$HOME/.config/$v/matugen.css"
+    for base in "${CONFIG_DIRS[@]}"; do
+      DIR="$base/$v"
+      COLORS="$DIR/matugen.css"
+      GTK_CSS="$DIR/gtk.css"
 
-    if [ -e "$GTK_CSS" ] || [ -L "$GTK_CSS" ]; then
-      # Already imported? Done.
-      if grep -Fq 'matugen.css' "$GTK_CSS" && grep -Fq '@import' "$GTK_CSS"; then
-        continue
+      if [[ "$base" == "$CUSTOM_CONFIG_DIR" ]]; then
+        [[ -f "$SOURCE_COLORS" ]] || continue
+        mkdir -p "$DIR"
+        cp --remove-destination "$SOURCE_COLORS" "$COLORS"
+      else
+        [[ -f "$COLORS" ]] || continue
+        mkdir -p "$DIR"
       fi
-      # Convert read-only symlinks to local files first.
-      if [ -L "$GTK_CSS" ] && [ ! -w "$GTK_CSS" ]; then
-        cp --remove-destination "$(readlink -f "$GTK_CSS")" "$GTK_CSS"
-        chmod +w "$GTK_CSS"
+
+      if [[ -L "$GTK_CSS" && ! -w "$GTK_CSS" ]]; then
+        target="$(readlink -f "$GTK_CSS" 2>/dev/null || true)"
+        if [[ -n "$target" && -f "$target" ]]; then
+          cp --remove-destination "$target" "$GTK_CSS"
+          chmod +w "$GTK_CSS"
+        else
+          rm -f "$GTK_CSS"
+        fi
       fi
-      # Append with a blank-line separator, ensuring trailing newline.
-      [ -s "$GTK_CSS" ] && [ -z "$(tail -c1 "$GTK_CSS")" ] || printf '\n' >>"$GTK_CSS"
-      printf '\n%s\n' "$GTK_IMPORT" >>"$GTK_CSS"
-    else
-      printf '%s\n' "$GTK_IMPORT" >"$GTK_CSS"
-    fi
+
+      if ! grep -Fq "$GTK_IMPORT" "$GTK_CSS" 2>/dev/null; then
+        [[ -e "$GTK_CSS" ]] || : > "$GTK_CSS"
+        printf '\n%s\n' "$GTK_IMPORT" >> "$GTK_CSS"
+      fi
+    done
   done
 
   # gsettings → dconf fallback for color-scheme + GTK theme.

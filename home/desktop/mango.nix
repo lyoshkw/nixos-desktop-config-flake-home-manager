@@ -8,7 +8,46 @@
     wl-clip-persist
     wl-clipboard
     cliphist
-    swaybg
+    (pkgs.writeShellScriptBin "swww" ''
+      exec ${pkgs.awww}/bin/awww "$@"
+    '')
+    (pkgs.writeShellScriptBin "swww-daemon" ''
+      set -eu
+
+      if ${pkgs.awww}/bin/awww query >/dev/null 2>&1; then
+        exit 0
+      fi
+
+      lock="''${XDG_RUNTIME_DIR:-/tmp}/awww-waypaper.lock"
+
+      ${pkgs.util-linux}/bin/flock -n "$lock" \
+        ${pkgs.awww}/bin/awww-daemon &
+
+      launcher=$!
+      attempt=0
+
+      while [ "$attempt" -lt 50 ]; do
+        if ${pkgs.awww}/bin/awww query >/dev/null 2>&1; then
+          exit 0
+        fi
+
+        if ! kill -0 "$launcher" 2>/dev/null; then
+          wait "$launcher" 2>/dev/null || true
+          launcher=""
+        fi
+
+        ${pkgs.coreutils}/bin/sleep 0.1
+        attempt=$((attempt + 1))
+      done
+
+      if ${pkgs.awww}/bin/awww query >/dev/null 2>&1; then
+        exit 0
+      fi
+
+      echo "Erreur : impossible de démarrer awww-daemon." >&2
+      exit 1
+    '')
+
     wlogout
     waypaper
     swayidle
@@ -51,18 +90,26 @@ import configparser
 import os
 import sys
 
-config = configparser.ConfigParser()
+config = configparser.ConfigParser(interpolation=None)
 config.read(sys.argv[1])
 
-raw = config.get("Settings", "wallpaper", fallback="")
+monitors = [
+    item.strip()
+    for item in config.get("Settings", "monitors", fallback="").splitlines()
+    if item.strip()
+]
+wallpapers = [
+    os.path.expanduser(item.strip())
+    for item in config.get("Settings", "wallpaper", fallback="").splitlines()
+    if item.strip()
+]
 
-for line in raw.splitlines():
-    wallpaper = os.path.expanduser(line.strip())
-    if wallpaper and os.path.isfile(wallpaper):
+for monitor, wallpaper in zip(monitors, wallpapers):
+    if monitor == "DP-2" and os.path.isfile(wallpaper):
         print(wallpaper)
         break
 else:
-    print("Aucun fond d'écran valide dans Waypaper", file=sys.stderr)
+    print("Aucun fond valide associé à DP-2 dans Waypaper", file=sys.stderr)
     sys.exit(1)
 PY
           )"
@@ -184,14 +231,14 @@ PY
       bind = [
         # Applications
         "SUPER,t,spawn,foot"
-        "SUPER,d,spawn,vesktop"
+        "SUPER,d,spawn,discord"
         "SUPER,w,spawn,librewolf"
-        "SUPER,a,spawn,lutris"
+        "SUPER,a,spawn,heroic"
         "SUPER,z,spawn,steam"
         "SUPER,v,spawn,zeditor"
         "SUPER,o,spawn,obs"
         "SUPER,s,spawn,spotify"
-        "SUPER,e,spawn,env QT_QPA_PLATFORMTHEME=kde dolphin"
+        "SUPER,e,spawn,luciole"
         "SUPER,y,spawn,/home/lain/Documents/app/YouTube-Music-3.12.0.appimage"
         "SUPER,l,spawn,wlogout -b 5"
         "SUPER+CTRL,l,spawn,/home/lain/.local/bin/swaylock-matugen"
@@ -338,7 +385,23 @@ PY
     };
 autostart_sh = ''
   systemctl --user import-environment MANGO_INSTANCE_SIGNATURE
-  waypaper --restore &
+
+  # Démarrage du daemon swww.
+  if ! awww query >/dev/null 2>&1; then
+    awww-daemon >> "$HOME/.cache/awww-daemon.log" 2>&1 &
+    for attempt in {1..30}; do
+      awww query >/dev/null 2>&1 && break
+      sleep 0.2
+    done
+  fi
+
+  # Restaurer les fonds uniquement si swww est disponible.
+  if awww query >/dev/null 2>&1; then
+    pkill -x swaybg 2>/dev/null || true
+    waypaper --restore &
+  else
+    echo "Erreur : daemon swww indisponible" >&2
+  fi
   mako &
   tailscale systray &
 '';

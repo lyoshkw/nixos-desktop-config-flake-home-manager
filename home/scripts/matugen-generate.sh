@@ -42,6 +42,10 @@ WALLPAPER_PATH="$(realpath -- "$IMAGE")"
 LOG="$HOME/.cache/matugen-generate.log"
 mkdir -p "$(dirname "$LOG")"
 
+# Une seule génération Matugen à la fois.
+exec 9>"$HOME/.cache/matugen-generate.lock"
+flock 9
+
 # Exported so per-template post_hooks (pywalfox, gtk4, …) can branch on mode.
 export KATUGEN_MODE="$MODE"
 export KATUGEN_GLASS_TINT="$GLASS_TINT"
@@ -56,9 +60,14 @@ trap 'rm -f "$KATUGEN_QUEUE" "${KATUGEN_QUEUE}.lock"' EXIT
 # Path to the helper that handles each app. Honour XDG_DATA_HOME.
 APPLY_DST="${XDG_DATA_HOME:-$HOME/.local/share}/katugen/template-apply.sh"
 
-# How many apply jobs to run concurrently. nproc is a reasonable default;
-# override with KATUGEN_PARALLEL=N for testing.
-PARALLEL="${KATUGEN_PARALLEL:-$(command -v nproc >/dev/null 2>&1 && nproc || echo 4)}"
+# Limiter les hooks parallèles : les appels D-Bus restent raisonnables.
+PARALLEL="${KATUGEN_PARALLEL:-4}"
+if ! [[ "$PARALLEL" =~ ^[1-9][0-9]*$ ]]; then
+  PARALLEL=4
+fi
+if (( PARALLEL > 4 )); then
+  PARALLEL=4
+fi
 
 {
   echo "==== $(date -Iseconds) | mode=$MODE | image=$WALLPAPER_PATH ===="
@@ -74,20 +83,24 @@ PARALLEL="${KATUGEN_PARALLEL:-$(command -v nproc >/dev/null 2>&1 && nproc || ech
   # Update Rofi wallpaper preview
   ROFI_PREVIEW="$HOME/.cache/rofi-wallpaper-preview.png"
   mkdir -p "$HOME/.cache"
-  magick "$WALLPAPER_PATH" -strip "$ROFI_PREVIEW"
+
+  magick "$WALLPAPER_PATH" \
+    -auto-orient \
+    -resize '1600x250^' \
+    -gravity center \
+    -extent 1600x250 \
+    -strip "$ROFI_PREVIEW"
 
       # Convertir les icônes wlogout après génération Matugen
       WLOGOUT_ICONS="$HOME/.config/wlogout/icons"
 
       for name in lock logout suspend reboot shutdown; do
-        if [[ -f "$WLOGOUT_ICONS/$name.svg" ]]; then
-          rsvg-convert -w 48 -h 48 \
-            -o "$WLOGOUT_ICONS/$name.png" \
-            "$WLOGOUT_ICONS/$name.svg"
+        svg="$WLOGOUT_ICONS/$name.svg"
+        png="$WLOGOUT_ICONS/$name.png"
+        if [[ -f "$svg" && ( ! -e "$png" || "$svg" -nt "$png" ) ]]; then
+          rsvg-convert -w 48 -h 48 -o "$png" "$svg"
         fi
       done
-
-  systemctl --user try-restart mangobar.service || true
 
   # Flush the queued per-app applies in parallel. Each line is "<app>\t<mode>".
   if [ -s "$KATUGEN_QUEUE" ] && [ -x "$APPLY_DST" ]; then
@@ -103,6 +116,9 @@ PARALLEL="${KATUGEN_PARALLEL:-$(command -v nproc >/dev/null 2>&1 && nproc || ech
     unset KATUGEN_QUEUE_FLUSHING
   fi
 
+  # Le CSS Mangobar est déjà généré ; un seul redémarrage après les hooks.
+  systemctl --user try-restart mangobar.service || true
+
   # KDE : appliquer le thème uniquement dans une session Plasma.
 if [[ "${XDG_CURRENT_DESKTOP:-}" == *KDE* ]] &&
   [[ -n "${KDE_FULL_SESSION:-}" ]] &&
@@ -112,13 +128,6 @@ if [[ "${XDG_CURRENT_DESKTOP:-}" == *KDE* ]] &&
   plasma-apply-colorscheme matugen || true
 fi
 
-  # GTK light/dark preference.
-  if command -v gsettings >/dev/null 2>&1; then
-    gsettings set org.gnome.desktop.interface color-scheme "prefer-$MODE" || true
-  fi
-
-  # Firefox via pywalfox — the pywalfox post_hook (queued above) already
-  # ran `pywalfox update && pywalfox $MODE`, so no need to repeat here.
 
   echo "Done."
 } >>"$LOG" 2>&1

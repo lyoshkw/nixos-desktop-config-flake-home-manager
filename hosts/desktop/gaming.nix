@@ -11,7 +11,6 @@
 
   environment.systemPackages = with pkgs; [
     # Gaming
-    lutris
     heroic
     mangohud
     protontricks

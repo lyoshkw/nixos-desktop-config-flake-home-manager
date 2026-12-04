@@ -3,15 +3,6 @@
 
 [config]
 
-[templates.kcolorscheme]
-input_path  = '@TEMPLATES@/kcolorscheme.colors'
-output_path = '~/.local/share/color-schemes/matugen.colors'
-
-[templates.kwin-glass]
-input_path  = '@TEMPLATES@/kwin-glass.conf'
-output_path = '~/.cache/matugen/kwin-glass.conf'
-post_hook   = '@HOME@/.local/share/katugen/template-apply.sh kwin-glass'
-
 [templates.gtk3]
 input_path  = '@TEMPLATES@/gtk3.css'
 output_path = '~/.config/gtk-3.0/matugen.css'
@@ -35,11 +26,6 @@ input_path  = '@TEMPLATES@/cava.ini'
 output_path = '~/.config/cava/themes/matugen'
 post_hook   = '@HOME@/.local/share/katugen/template-apply.sh cava'
 
-[templates.yazi]
-input_path  = '@TEMPLATES@/yazi.toml'
-output_path = '~/.config/yazi/flavors/matugen.yazi/flavor.toml'
-post_hook   = '@HOME@/.local/share/katugen/template-apply.sh yazi'
-
 [templates.zathura]
 input_path  = '@TEMPLATES@/zathurarc'
 output_path = '~/.config/zathura/matugenrc'
@@ -47,19 +33,15 @@ post_hook   = '@HOME@/.local/share/katugen/template-apply.sh zathura'
 
 [templates.discord-material-vesktop]
 input_path  = '@TEMPLATES@/discord-material.css'
-output_path = '~/.config/vesktop/themes/matugen-material.theme.css'
+output_path = '~/.config/Vencord/themes/matugen-material.theme.css'
 
 [templates.discord-midnight-vesktop]
 input_path  = '@TEMPLATES@/discord-midnight.css'
-output_path = '~/.config/vesktop/themes/matugen-midnight.theme.css'
+output_path = '~/.config/Vencord/themes/matugen-midnight.theme.css'
 
 [templates.steam]
 input_path  = '@TEMPLATES@/steam.css'
 output_path = '~/.steam/steam/steamui/skins/Material-Theme/css/main/colors/matugen.css'
-
-[templates.fuzzel]
-input_path = '@TEMPLATES@/fuzzel.conf'
-output_path = '~/.config/fuzzel/themes/matugen'
 
 [templates.starship]
 input_path  = '@TEMPLATES@/starship-palette.toml'
@@ -69,34 +51,17 @@ post_hook   = '@HOME@/.local/bin/starship-matugen'
 [templates.adwsteamgtk]
 input_path = '@TEMPLATES@/adwsteamgtk.css'
 output_path = '~/.config/AdwSteamGtk/custom.css'
-post_hook = 'adwaita-steam-gtk -i'
-
-[templates.vscode]
-input_path = '@TEMPLATES@/vscode.json'
-output_path = '@HOME@/.config/vscode/matugen.json'
-post_hook = '@HOME@/.local/share/katugen/template-apply.sh vscode'
+post_hook = "sh -c 'if pgrep -x steam >/dev/null 2>&1; then adwaita-steam-gtk -i; fi'" 
 
 [templates.nvim]
 input_path  = '@TEMPLATES@/nvim/hyprlain.lua'
 output_path = '~/.config/nvim/lua/themes/matugen-colors.lua'
 post_hook   = 'pkill -USR1 -x nvim || true'
 
-[templates.kvantum_kvconfig]
-input_path = '@TEMPLATES@/kvantum-colors.kvconfig'
-output_path = '~/.config/Kvantum/matugen/matugen.kvconfig'
-
-[templates.kvantum_svg]
-input_path = '@TEMPLATES@/kvantum-colors.svg'
-output_path = '~/.config/Kvantum/matugen/matugen.svg'
-
 [templates.mako]
 input_path  = '@TEMPLATES@/mako.conf'
 output_path = '~/.config/mako/themes/matugen'
 post_hook   = '@HOME@/.local/share/katugen/template-apply.sh mako'
-
-[templates.qutebrowser]
-input_path = '@TEMPLATES@/qutebrowser/colors.py'
-output_path = '~/.config/qutebrowser/matugen.py'
 
 [templates.mango]
 input_path = '@TEMPLATES@/mango.conf'
@@ -150,3 +115,7 @@ output_path = '@HOME@/.config/zed/themes/noctalia.json'
 [templates.rofi]
 input_path = '@TEMPLATES@/rofi-colors.rasi'
 output_path = '~/.config/rofi/colors.rasi'
+
+[templates.luciole]
+input_path = '@TEMPLATES@/luciole-colors.toml'
+output_path = '@HOME@/.config/luciole/colors.toml'

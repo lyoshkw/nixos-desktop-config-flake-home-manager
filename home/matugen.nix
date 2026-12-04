@@ -44,6 +44,12 @@ in
     force = true;
   };
 
+  home.file.".local/bin/waypaper-matugen" = {
+    source = ./scripts/waypaper-matugen.sh;
+    executable = true;
+    force = true;
+  };
+
   home.activation.prepareMangobarStyle = ''
     mkdir -p "$HOME/.config/mangobar"
     if [ -L "$HOME/.config/mangobar/style.css" ]; then
