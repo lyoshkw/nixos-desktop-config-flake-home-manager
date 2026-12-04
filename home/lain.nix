@@ -67,6 +67,41 @@
     theme = spicePkgs.themes.default;
   };
 
+  xdg.configFile."waypaper/config.ini" = {
+    force = true;
+    text = ''
+      [Settings]
+      language = fr
+      backend = swww
+      folder = ~/Images/wallpapers
+      monitors = HDMI-A-1
+        DP-2
+      wallpaper = ~/Images/wallpapers/lets-all-share-wallpapers-v0-5uoyjpt23awh1.png
+        ~/Images/wallpapers/reimu.jpg
+      show_path_in_tooltip = True
+      fill = fill
+      sort = name
+      color = #FFFFFF
+      subfolders = False
+      all_subfolders = False
+      show_hidden = False
+      show_gifs_only = False
+      zen_mode = False
+      post_command = read -d \\'\\' fixed <<< "$wallpaper"; /home/lain/.local/bin/waypaper-matugen "$monitor" "$fixed" >> /home/lain/.cache/waypaper-matugen.log 2>&1
+      number_of_columns = 3
+      swww_transition_type = any
+      swww_transition_step = 63
+      swww_transition_angle = 0
+      swww_transition_duration = 2
+      swww_transition_fps = 60
+      mpvpaper_sound = False
+      mpvpaper_options =
+      use_xdg_state = False
+      stylesheet = /home/lain/.config/waypaper/style.css
+      keybindings = ~/.config/waypaper/keybindings.ini
+    '';
+  };
+
   home.packages = with pkgs; [
     libnotify
     firefoxpwa

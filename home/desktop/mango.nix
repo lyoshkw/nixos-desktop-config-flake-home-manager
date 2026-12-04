@@ -386,19 +386,23 @@ PY
 autostart_sh = ''
   systemctl --user import-environment MANGO_INSTANCE_SIGNATURE
 
-  # Démarrage du daemon awww.
-  if ! awww query >/dev/null 2>&1; then
-    ${pkgs.awww}/bin/awww-daemon >> "$HOME/.cache/awww-daemon.log" 2>&1 &
+  AWWW="${pkgs.awww}/bin/awww"
+  AWWW_DAEMON="${pkgs.awww}/bin/awww-daemon"
+  WAYPAPER="${pkgs.waypaper}/bin/waypaper"
+
+  # Démarrage du daemon.
+  if ! "$AWWW" query >/dev/null 2>&1; then
+    "$AWWW_DAEMON" >> "$HOME/.cache/awww-daemon.log" 2>&1 &
     for attempt in {1..50}; do
-      awww query >/dev/null 2>&1 && break
+      "$AWWW" query >/dev/null 2>&1 && break
       sleep 0.2
     done
   fi
 
-  # Restauration des fonds d'écran.
-  if awww query >/dev/null 2>&1; then
+  # Restauration des fonds.
+  if "$AWWW" query >/dev/null 2>&1; then
     pkill -x swaybg 2>/dev/null || true
-    waypaper --restore >> "$HOME/.cache/waypaper-restore.log" 2>&1 &
+    "$WAYPAPER" --restore >> "$HOME/.cache/waypaper-restore.log" 2>&1 &
   else
     echo "Erreur : daemon awww indisponible" >&2
   fi
