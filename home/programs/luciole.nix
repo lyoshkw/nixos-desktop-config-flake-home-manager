@@ -1,10 +1,18 @@
+
 { inputs, ... }:
 {
   programs.luciole = {
     enable = true;
+
     settings.browser = {
       color_scheme = "auto";
       view_mode = "grid";
+
+      # Optimisations des performances
+      show_drives = false;
+      show_network = false;
+      show_recent = false;
+      calculate_folder_sizes = false;
     };
   };
 

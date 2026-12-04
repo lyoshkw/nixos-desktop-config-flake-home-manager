@@ -386,22 +386,23 @@ PY
 autostart_sh = ''
   systemctl --user import-environment MANGO_INSTANCE_SIGNATURE
 
-  # Démarrage du daemon swww.
+  # Démarrage du daemon awww.
   if ! awww query >/dev/null 2>&1; then
-    awww-daemon >> "$HOME/.cache/awww-daemon.log" 2>&1 &
-    for attempt in {1..30}; do
+    ${pkgs.awww}/bin/awww-daemon >> "$HOME/.cache/awww-daemon.log" 2>&1 &
+    for attempt in {1..50}; do
       awww query >/dev/null 2>&1 && break
       sleep 0.2
     done
   fi
 
-  # Restaurer les fonds uniquement si swww est disponible.
+  # Restauration des fonds d'écran.
   if awww query >/dev/null 2>&1; then
     pkill -x swaybg 2>/dev/null || true
-    waypaper --restore &
+    waypaper --restore >> "$HOME/.cache/waypaper-restore.log" 2>&1 &
   else
-    echo "Erreur : daemon swww indisponible" >&2
+    echo "Erreur : daemon awww indisponible" >&2
   fi
+
   mako &
   tailscale systray &
 '';
