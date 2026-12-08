@@ -29,8 +29,13 @@
     gcc # GNU compiler
     nextcloud-client # server cloud drive
     tailscale # server things
-    scrcpy # android cast 
+    scrcpy # android cast
+    opencode # code from terminal
+    gimp # Image Manipulation Program
+    krita # Free and open source painting application
     # --- KDE ---
     kdePackages.kdeconnect-kde # for phone
+    kdePackages.kdenlive # video editor
   ];
+
 }

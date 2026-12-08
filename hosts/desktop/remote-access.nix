@@ -1,4 +1,19 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+
+let
+  # On remplace le mot de passe par le placeholder sops ; le fichier TOML
+  # final est rendu à l'activation dans /run/secrets/rendered/.
+  rkvmSettings = config.services.rkvm.server.settings // {
+    password = config.sops.placeholder."rkvm-password";
+  };
+
+  rkvmConfig = (pkgs.formats.toml { }).generate "rkvm-server.toml" rkvmSettings;
+in
 {
   #--- rkvm : desktop = serveur (le ThinkPad est client) ---
   services.rkvm.server = {
@@ -11,9 +26,25 @@
       ];
       certificate = "/etc/rkvm/certificate.pem";
       key = "/etc/rkvm/key.pem";
-      password = "Ashww7722"; # TODO: migrer vers sops-nix/agenix (même remarque que côté ThinkPad)
+      # Valeur factice : remplacée à l'exécution par le secret sops.
+      password = "placeholder";
     };
   };
+
+  # Le mot de passe vient de secrets/rkvm.yaml (chiffré avec sops-nix).
+  sops.secrets."rkvm-password" = { };
+
+  sops.templates."rkvm-server.toml" = {
+    content = builtins.readFile rkvmConfig;
+    owner = "root";
+    mode = "0400";
+    restartUnits = [ "rkvm-server.service" ];
+  };
+
+  systemd.services.rkvm-server.serviceConfig.ExecStart =
+    lib.mkForce "${config.services.rkvm.package}/bin/rkvm-server ${
+      config.sops.templates."rkvm-server.toml".path
+    }";
 
   #--- sshfs : montage réciproque du /home du ThinkPad  ---
   programs.fuse.userAllowOther = true;

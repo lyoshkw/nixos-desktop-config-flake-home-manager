@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 
 {
   home.packages = with pkgs; [
@@ -78,57 +78,30 @@
     executable = true;
 
     text = ''
-          #!/usr/bin/env bash
-          set -euo pipefail
+                #!/usr/bin/env bash
+                set -euo pipefail
 
-          THEME="$HOME/.config/swaylock/matugen.conf"
-          WAYPAPER="$HOME/.config/waypaper/config.ini"
-
-
-          WALLPAPER="$(${pkgs.python3}/bin/python3 - "$WAYPAPER" <<'PY'
-import configparser
-import os
-import sys
-
-config = configparser.ConfigParser(interpolation=None)
-config.read(sys.argv[1])
-
-monitors = [
-    item.strip()
-    for item in config.get("Settings", "monitors", fallback="").splitlines()
-    if item.strip()
-]
-wallpapers = [
-    os.path.expanduser(item.strip())
-    for item in config.get("Settings", "wallpaper", fallback="").splitlines()
-    if item.strip()
-]
-
-for monitor, wallpaper in zip(monitors, wallpapers):
-    if monitor == "DP-2" and os.path.isfile(wallpaper):
-        print(wallpaper)
-        break
-else:
-    print("Aucun fond valide associé à DP-2 dans Waypaper", file=sys.stderr)
-    sys.exit(1)
-PY
-          )"
+                THEME="$HOME/.config/swaylock/matugen.conf"
+                WAYPAPER="$HOME/.config/waypaper/config.ini"
 
 
-          if [[ ! -f "$THEME" ]]; then
-            echo "Thème Matugen introuvable : $THEME" >&2
-            exit 1
-          fi
+                WALLPAPER="$(${pkgs.python3}/bin/python3 ${../scripts/waypaper-monitor.py} "$WAYPAPER")"
 
-          if [[ ! -f "$WALLPAPER" ]]; then
-            echo "Fond Waypaper introuvable : $WALLPAPER" >&2
-            exit 1
-          fi
 
-          exec ${pkgs.swaylock-effects}/bin/swaylock \
-            -f \
-            -C "$THEME" \
-            --image "$WALLPAPER"
+                if [[ ! -f "$THEME" ]]; then
+                  echo "Thème Matugen introuvable : $THEME" >&2
+                  exit 1
+                fi
+
+                if [[ ! -f "$WALLPAPER" ]]; then
+                  echo "Fond Waypaper introuvable : $WALLPAPER" >&2
+                  exit 1
+                fi
+
+                exec ${pkgs.swaylock-effects}/bin/swaylock \
+                  -f \
+                  -C "$THEME" \
+                  --image "$WALLPAPER"
     '';
   };
 
@@ -155,11 +128,12 @@ PY
     enable = true;
 
     settings = {
-      source = [
+      source_optional = [
         "/home/lain/.config/mango/matugen.conf"
       ];
 
-      # Moniteurs
+      # Moniteurs. Le nom du moniteur principal doit correspondre à
+      # ~/.config/katugen/monitor (utilisé par Matugen et swaylock).
       monitor_rule = [
         "name:^DP-2$,width:1920,height:1080,refresh:143.981,x:0,y:0,scale:1,primary:1"
         "name:^HDMI-A-1$,width:1920,height:1080,refresh:60,x:1920,y:0,scale:1"
@@ -381,34 +355,33 @@ PY
       snap_distance = 30;
       float_full_to_top = 0;
       drag_tile_to_tile = 1;
-      drag_tile_small = 1;
     };
-autostart_sh = ''
-  systemctl --user import-environment MANGO_INSTANCE_SIGNATURE
+    autostart_sh = ''
+      systemctl --user import-environment MANGO_INSTANCE_SIGNATURE
 
-  AWWW="${pkgs.awww}/bin/awww"
-  AWWW_DAEMON="${pkgs.awww}/bin/awww-daemon"
-  WAYPAPER="${pkgs.waypaper}/bin/waypaper"
+      AWWW="${pkgs.awww}/bin/awww"
+      AWWW_DAEMON="${pkgs.awww}/bin/awww-daemon"
+      WAYPAPER="${pkgs.waypaper}/bin/waypaper"
 
-  # Démarrage du daemon.
-  if ! "$AWWW" query >/dev/null 2>&1; then
-    "$AWWW_DAEMON" >> "$HOME/.cache/awww-daemon.log" 2>&1 &
-    for attempt in {1..50}; do
-      "$AWWW" query >/dev/null 2>&1 && break
-      sleep 0.2
-    done
-  fi
+      # Démarrage du daemon.
+      if ! "$AWWW" query >/dev/null 2>&1; then
+        "$AWWW_DAEMON" >> "$HOME/.cache/awww-daemon.log" 2>&1 &
+        for attempt in {1..50}; do
+          "$AWWW" query >/dev/null 2>&1 && break
+          sleep 0.2
+        done
+      fi
 
-  # Restauration des fonds.
-  if "$AWWW" query >/dev/null 2>&1; then
-    pkill -x swaybg 2>/dev/null || true
-    "$WAYPAPER" --restore >> "$HOME/.cache/waypaper-restore.log" 2>&1 &
-  else
-    echo "Erreur : daemon awww indisponible" >&2
-  fi
+      # Restauration des fonds.
+      if "$AWWW" query >/dev/null 2>&1; then
+        pkill -x swaybg 2>/dev/null || true
+        "$WAYPAPER" --restore >> "$HOME/.cache/waypaper-restore.log" 2>&1 &
+      else
+        echo "Erreur : daemon awww indisponible" >&2
+      fi
 
-  mako &
-  tailscale systray &
-'';
+      mako &
+      tailscale systray &
+    '';
   };
 }

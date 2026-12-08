@@ -1,36 +1,41 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 
 {
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
+  boot = {
+    loader = {
+      systemd-boot = {
+        enable = true;
+        configurationLimit = 5;
+        editor = false;
+        consoleMode = "max";
+      };
 
-  boot.loader.systemd-boot.configurationLimit = 5;
-  boot.loader.systemd-boot.editor = false;
-  boot.loader.systemd-boot.consoleMode = "max";
+      efi.canTouchEfiVariables = true;
 
-  boot.loader.timeout = 3;
+      timeout = 3;
+    };
 
-  boot.consoleLogLevel = 3;
+    consoleLogLevel = 3;
 
-  boot.kernelParams = [
-    "quiet"
-    "splash"
-  ];
+    kernelParams = [
+      "quiet"
+      "splash"
+    ];
 
-  boot.plymouth.enable = true;
-  boot.plymouth.theme = "nixos-bgrt";
-  boot.plymouth.themePackages = [
-    pkgs.nixos-bgrt-plymouth
-  ];
+    plymouth = {
+      enable = true;
+      theme = "nixos-bgrt";
+      themePackages = [
+        pkgs.nixos-bgrt-plymouth
+      ];
+    };
 
-  boot.kernelModules = [
-    "i2c-dev"
-  ];
+    kernelModules = [
+      "i2c-dev"
+    ];
 
-  services.displayManager.ly = {
-    enable = true;
+    kernelPackages = pkgs.linuxPackages_latest;
   };
 
-  boot.kernelPackages = pkgs.linuxPackages_latest;
-
+  services.displayManager.ly.enable = true;
 }

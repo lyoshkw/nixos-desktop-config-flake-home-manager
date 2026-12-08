@@ -1,12 +1,30 @@
-{ config, pkgs, ... }:
-{
+{ ... }:
 
+{
   # --- Nix store & build ---
-  nix.settings.auto-optimise-store = true;
+  nix.settings = {
+    auto-optimise-store = true;
+    experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
+  };
+
   nixpkgs.config.allowUnfree = true;
 
-  # --- SSD ---
-  services.fstrim.enable = true;
+  services = {
+    # --- SSD ---
+    fstrim.enable = true;
+
+    # --- Logs ---
+    journald.settings.Journal = {
+      SystemMaxUse = "200M";
+      SystemMaxFileSize = "50M";
+    };
+
+    # --- Firmware ---
+    fwupd.enable = true;
+  };
 
   # --- Swap compressé ---
   zramSwap = {
@@ -21,12 +39,9 @@
     "vm.vfs_cache_pressure" = 50;
   };
 
-  systemd.oomd.enable = true;
-  systemd.oomd.enableRootSlice = true;
-  # --- Logs ---
-  services.journald.settings.Journal = {
-    SystemMaxUse = "200M";
-    SystemMaxFileSize = "50M";
+  systemd.oomd = {
+    enable = true;
+    enableRootSlice = true;
   };
 
   # --- Documentation ---
@@ -35,15 +50,4 @@
 
   # --- Réseau ---
   networking.nftables.enable = true;
-
-  # --- Firmware ---
-  services.fwupd.enable = true;
-
-  # --- Modern command ---
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-
-  ];
-
 }

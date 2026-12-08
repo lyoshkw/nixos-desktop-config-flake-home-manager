@@ -1,34 +1,37 @@
-{ config, pkgs, ... }:
+{ ... }:
 
 {
-  networking.hostName = "Fsociety";
+  networking = {
+    hostName = "Fsociety";
 
-  networking.networkmanager.enable = true;
+    networkmanager = {
+      enable = true;
+      wifi.backend = "iwd";
+    };
 
-  networking.networkmanager.wifi.backend = "iwd";
+    firewall = {
+      allowedTCPPorts = [
+        22
+        5258
+        3389
+        53317
+      ];
+
+      allowedTCPPortRanges = [
+        {
+          from = 1714;
+          to = 1764;
+        }
+      ];
+
+      allowedUDPPortRanges = [
+        {
+          from = 1714;
+          to = 1764;
+        }
+      ];
+    };
+  };
 
   services.openssh.enable = true;
-
-  networking.firewall = {
-    allowedTCPPorts = [
-      22
-      5258
-      3389
-      53317
-    ];
-
-    allowedTCPPortRanges = [
-      {
-        from = 1714;
-        to = 1764;
-      }
-    ];
-
-    allowedUDPPortRanges = [
-      {
-        from = 1714;
-        to = 1764;
-      }
-    ];
-  };
 }

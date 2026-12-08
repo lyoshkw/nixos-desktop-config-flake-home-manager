@@ -2,9 +2,10 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (c) 2026 mugi (https://github.com/notmugi)
 #
-# Usage: matugen-generate.sh <light|dark> /path/to/image
-# Generates a Material You scheme from $image and applies it to KDE + GTK +
-# Firefox. Per-template post_hooks handle per-app integration.
+# Usage: matugen-generate.sh <light|dark> /path/to/image [--lightglass|--darkglass]
+# Génère un schéma Material You depuis l'image et l'applique aux templates
+# configurés (GTK, terminaux, barres, applications). Les post_hooks gèrent
+# l'intégration par application.
 
 set -euo pipefail
 
@@ -42,6 +43,12 @@ WALLPAPER_PATH="$(realpath -- "$IMAGE")"
 LOG="$HOME/.cache/matugen-generate.log"
 mkdir -p "$(dirname "$LOG")"
 
+# Évite un log qui grossit indéfiniment : garde les 2000 dernières lignes
+# au-delà d'1 Mio, pour ne pas noyer les erreurs récentes.
+if [[ -f "$LOG" ]] && (( $(stat -c %s "$LOG") > 1048576 )); then
+  tail -n 2000 "$LOG" >"$LOG.tmp" && mv "$LOG.tmp" "$LOG"
+fi
+
 # Une seule génération Matugen à la fois.
 exec 9>"$HOME/.cache/matugen-generate.lock"
 flock 9
@@ -72,35 +79,43 @@ fi
 {
   echo "==== $(date -Iseconds) | mode=$MODE | image=$WALLPAPER_PATH ===="
 
-  # Generate. --prefer saturation picks the most dominant color (by area)
-  # and is non-interactive (no "multiple source colors" prompt).
-   matugen image \
+  # Génère le schéma. --source-color-index 0 sélectionne la couleur la plus
+  # dominante (par surface) sans prompt. --continue-on-error évite qu'un
+  # template absent (Steam non lancé, hook en échec…) annule tout le reste.
+  matugen image \
+    --continue-on-error \
+    --fallback-color '#7f2831' \
     --mode "$MODE" \
     --type scheme-fidelity \
     --source-color-index 0 \
     "$WALLPAPER_PATH"
 
-  # Update Rofi wallpaper preview
+  # Update Rofi wallpaper preview (non bloquant : une image exotique ne doit
+  # pas empêcher l'application du thème).
   ROFI_PREVIEW="$HOME/.cache/rofi-wallpaper-preview.png"
   mkdir -p "$HOME/.cache"
 
-  magick "$WALLPAPER_PATH" \
+  if ! magick "$WALLPAPER_PATH" \
     -auto-orient \
     -resize '1600x250^' \
     -gravity center \
     -extent 1600x250 \
-    -strip "$ROFI_PREVIEW"
+    -strip "$ROFI_PREVIEW"; then
+    echo "Avertissement : impossible de générer l'aperçu Rofi" >&2
+  fi
 
-      # Convertir les icônes wlogout après génération Matugen
-      WLOGOUT_ICONS="$HOME/.config/wlogout/icons"
+  # Convertir les icônes wlogout après génération Matugen
+  WLOGOUT_ICONS="$HOME/.config/wlogout/icons"
 
-      for name in lock logout suspend reboot shutdown; do
-        svg="$WLOGOUT_ICONS/$name.svg"
-        png="$WLOGOUT_ICONS/$name.png"
-        if [[ -f "$svg" && ( ! -e "$png" || "$svg" -nt "$png" ) ]]; then
-          rsvg-convert -w 48 -h 48 -o "$png" "$svg"
-        fi
-      done
+  for name in lock logout suspend reboot shutdown; do
+    svg="$WLOGOUT_ICONS/$name.svg"
+    png="$WLOGOUT_ICONS/$name.png"
+    if [[ -f "$svg" && ( ! -e "$png" || "$svg" -nt "$png" ) ]]; then
+      if ! rsvg-convert -w 48 -h 48 -o "$png" "$svg"; then
+        echo "Avertissement : conversion impossible pour $svg" >&2
+      fi
+    fi
+  done
 
   # Flush the queued per-app applies in parallel. Each line is "<app>\t<mode>".
   if [ -s "$KATUGEN_QUEUE" ] && [ -x "$APPLY_DST" ]; then

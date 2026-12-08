@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ ... }:
 
 {
   programs.gamemode = {
@@ -19,6 +19,7 @@
   environment.etc."gamemode-performance" = {
     mode = "0755";
     text = ''
+      #!/bin/sh
       for policy in /sys/devices/system/cpu/cpufreq/policy*; do
         echo performance > "$policy/energy_performance_preference"
       done
@@ -28,6 +29,7 @@
   environment.etc."gamemode-balance" = {
     mode = "0755";
     text = ''
+      #!/bin/sh
       for policy in /sys/devices/system/cpu/cpufreq/policy*; do
         echo balance_performance > "$policy/energy_performance_preference"
       done

@@ -20,23 +20,23 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-        spicetify = {
-     url = "github:Gerg-L/spicetify-nix";
-     inputs.nixpkgs.follows = "nixpkgs";
+    spicetify = {
+      url = "github:Gerg-L/spicetify-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
     {
-      self,
       nixpkgs,
       home-manager,
       mangowm,
-      mangobar,
-      spicetify,
-      luciole,
-
+      ...
     }@inputs:
 
     let
@@ -48,27 +48,26 @@
       # DESKTOP
       # ========================================
 
-       nixosConfigurations.desktop = nixpkgs.lib.nixosSystem {
-       system = hostPlatform;
+      nixosConfigurations.desktop = nixpkgs.lib.nixosSystem {
+        system = hostPlatform;
 
         modules = [
-
           # FirefoxPWA 2.20.1 : compatibilité Firefox 158
           ({ ... }: {
             nixpkgs.overlays = [
               (final: prev: {
-                xdg-desktop-portal-wlr =
-                  prev.xdg-desktop-portal-wlr.overrideAttrs (old: {
-                    version = "0.9.0";
-                    src = final.fetchFromGitHub {
-                      owner = "emersion";
-                      repo = "xdg-desktop-portal-wlr";
-                      tag = "v0.9.0";
-                      hash = "sha256-ZfqItKmh/z1LK8XdfdQxxV4FsKdyGGFZb33iuCLogPE=";
-                    };
-                  });
+                xdg-desktop-portal-wlr = prev.xdg-desktop-portal-wlr.overrideAttrs (_old: {
+                  version = "0.9.0";
 
-                firefoxpwa-unwrapped = prev.firefoxpwa-unwrapped.overrideAttrs (old: {
+                  src = final.fetchFromGitHub {
+                    owner = "emersion";
+                    repo = "xdg-desktop-portal-wlr";
+                    tag = "v0.9.0";
+                    hash = "sha256-ZfqItKmh/z1LK8XdfdQxxV4FsKdyGGFZb33iuCLogPE=";
+                  };
+                });
+
+                firefoxpwa-unwrapped = prev.firefoxpwa-unwrapped.overrideAttrs (_old: {
                   version = "2.20.1";
 
                   src = final.fetchFromGitHub {
@@ -98,8 +97,8 @@
 
           ./configuration.nix
 
-
           ({ ... }: { services.gvfs.enable = true; })
+
           # ========================================
           # CONFIGURATION MATÉRIELLE DESKTOP
           # ========================================
@@ -135,6 +134,9 @@
           ./modules/firefoxpwa.nix
           ./modules/locale.nix
           ./modules/optimization.nix
+          ./modules/sops.nix
+
+          inputs.sops-nix.nixosModules.sops
 
           # ========================================
           # HOME MANAGER
@@ -143,19 +145,20 @@
           home-manager.nixosModules.home-manager
 
           {
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
+            home-manager = {
+              useGlobalPkgs = true;
+              useUserPackages = true;
 
-              home-manager.sharedModules = [
-              inputs.spicetify.homeManagerModules.spicetify
-             ];
+              sharedModules = [
+                inputs.spicetify.homeManagerModules.spicetify
+              ];
 
+              extraSpecialArgs = {
+                inherit inputs;
+              };
 
-            home-manager.extraSpecialArgs = {
-              inherit inputs;
+              users.lain = import ./home/lain.nix;
             };
-
-            home-manager.users.lain = import ./home/lain.nix;
           }
         ];
       };
