@@ -135,6 +135,7 @@
           ./modules/locale.nix
           ./modules/optimization.nix
           ./modules/sops.nix
+          ./modules/tailscale.nix
 
           inputs.sops-nix.nixosModules.sops
 

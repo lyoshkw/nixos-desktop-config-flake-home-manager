@@ -380,8 +380,13 @@
         echo "Erreur : daemon awww indisponible" >&2
       fi
 
-      mako &
-      tailscale systray &
+      pgrep -x mako >/dev/null || mako &
+
+      # Systray Tailscale (icône + menu natif). On évite les doublons.
+      if command -v tailscale >/dev/null 2>&1; then
+        pkill -x tailscale-systray >/dev/null 2>&1 || true
+        tailscale systray >/dev/null 2>&1 &
+      fi
     '';
   };
 }

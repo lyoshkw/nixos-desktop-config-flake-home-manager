@@ -28,7 +28,6 @@
     python3 # python3
     gcc # GNU compiler
     nextcloud-client # server cloud drive
-    tailscale # server things
     scrcpy # android cast
     opencode # code from terminal
     gimp # Image Manipulation Program

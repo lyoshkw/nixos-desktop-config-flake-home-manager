@@ -23,6 +23,7 @@
     azahar
     melonds
     eden
+    dusklight
 
     # Jeux
     prismlauncher
