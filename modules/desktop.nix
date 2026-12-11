@@ -14,7 +14,9 @@
     flatpak.enable = true;
   };
 
-  xdg.portal.config.mango."org.freedesktop.impl.portal.Inhibit" = lib.mkForce [ "none" ];
+  # `xdg-desktop-portal-gtk` implémente Inhibit (le backend wlr non) ;
+  # `"none"` n'est pas un backend valide et casse la résolution du portail.
+  xdg.portal.config.mango."org.freedesktop.impl.portal.Inhibit" = lib.mkForce [ "gtk" ];
 
   systemd.user.services.xdg-desktop-portal-wlr = {
     path = with pkgs; [

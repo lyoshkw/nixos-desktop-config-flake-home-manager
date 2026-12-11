@@ -15,19 +15,8 @@
     };
   };
 
-  xdg.mimeApps.defaultApplications = {
-    "inode/directory" = "luciole-file-manager.desktop";
-  };
-
-  home.file.".local/share/applications/luciole-file-manager.desktop".text = ''
-    [Desktop Entry]
-    Name=Luciole
-    Comment=File Manager
-    Exec=luciole %U
-    Icon=luciole
-    Type=Application
-    Terminal=false
-    Categories=System;FileTools;
-    MimeType=inode/directory;
-  '';
+  # Les associations MIME sont gérées à la main dans ~/.config/mimeapps.list
+  # (`xdg.mimeApps.enable` est désactivé, donc déclarer defaultApplications
+  # ici n'aurait aucun effet). Le paquet fournit déjà
+  # `dev.noctalia.luciole.desktop`, inutile de dupliquer un fichier .desktop.
 }

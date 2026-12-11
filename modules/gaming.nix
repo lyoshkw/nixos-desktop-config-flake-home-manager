@@ -1,6 +1,11 @@
 { pkgs, ... }:
 
 {
+  # Règles udev/permissions Valve (Steam Controller, accessoires Steam Link).
+  # Les manettes Xbox passent par xpadneo, mais cela évite des soucis avec
+  # les autres périphériques Steam.
+  hardware.steam-hardware.enable = true;
+
   programs.steam = {
     enable = true;
     remotePlay.openFirewall = true;

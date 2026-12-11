@@ -53,25 +53,12 @@
     swayidle
   ];
 
+  # Le thème réellement utilisé est `~/.config/swaylock/matugen.conf`
+  # (généré par Matugen et passé via `swaylock -C`) : on n'active donc pas
+  # `programs.swaylock.settings`, qui ne serait jamais lu.
   programs.swaylock = {
     enable = true;
     package = pkgs.swaylock-effects;
-
-    settings = {
-      color = "1e1e2e";
-      inside-color = "313244";
-      ring-color = "89b4fa";
-      key-hl-color = "a6e3a1";
-      line-color = "313244";
-      separator-color = "45475a";
-      text-color = "cdd6f4";
-      inside-clear-color = "f9e2af";
-      inside-ver-color = "89b4fa";
-      inside-wrong-color = "f38ba8";
-      show-failed-attempts = true;
-      indicator-radius = 100;
-      indicator-thickness = 10;
-    };
   };
 
   home.file.".local/bin/swaylock-matugen" = {
