@@ -1,8 +1,6 @@
 { ... }:
 
 {
-  imports = [ ../../modules/networking.nix ];
-
   networking = {
     hostName = "LainPad";
 

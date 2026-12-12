@@ -71,7 +71,8 @@ in
         if has rofi; then
           printf '%s\n' "$@" | rofi -dmenu -i -p "$prompt" -theme ~/.config/rofi/dmenu.rasi
         else
-          printf '%s\n' "$@" | ${wofi}/bin/wofi --dmenu -p "$prompt"
+          notify "rofi introuvable"
+          return 1
         fi
       }
 
@@ -224,12 +225,21 @@ in
       };
 
       "pulseaudio" = {
-    format = "{icon} {volume}%";
-    format-muted = " {volume}%";
-    icons = ["" "" "" "" "" "" "" ""];
-    icon-bluetooth = "󰂯";
-    scroll-step = 5;
-    max-volume = 150;
+        format = "{icon} {volume}%";
+        format-muted = " {volume}%";
+        icons = [
+          ""
+          ""
+          ""
+          ""
+          ""
+          ""
+          ""
+          ""
+        ];
+        icon-bluetooth = "󰂯";
+        scroll-step = 5;
+        max-volume = 150;
       };
 
       "tray" = {

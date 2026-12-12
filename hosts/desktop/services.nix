@@ -1,8 +1,6 @@
 { pkgs, ... }:
 
 {
-  imports = [ ../../modules/services.nix ];
-
   services.restic.backups.hdd = {
     user = "root";
 

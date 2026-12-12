@@ -1,4 +1,10 @@
-{ pkgs, inputs, ... }:
+{
+  pkgs,
+  inputs,
+  lib,
+  hostAttr ? "desktop",
+  ...
+}:
 
 {
   imports = [
@@ -24,7 +30,6 @@
     ./programs/vesktop.nix
     ./programs/zed.nix
     ./programs/cli-tools.nix
-    ./programs/obs.nix
     ./programs/mangobar.nix
     ./programs/wlogout.nix
     ./programs/neovim.nix
@@ -37,7 +42,9 @@
     # THEME
 
     ./matugen.nix
-  ];
+  ]
+  # OBS est une application de bureau (streaming) : inutile sur le ThinkPad.
+  ++ lib.optionals (hostAttr == "desktop") [ ./programs/obs.nix ];
 
   home = {
     username = "lain";
@@ -105,28 +112,6 @@
         force = true;
       };
 
-      ".local/bin/glass-opacity" = {
-        source = ./scripts/glass-opacity;
-        executable = true;
-        force = true;
-      };
-
-      ".local/bin/screenshot-area" = {
-        text = ''
-          #!/usr/bin/env bash
-          set -euo pipefail
-
-          dir="$HOME/Images/Screenshots"
-          mkdir -p "$dir"
-
-          geometry="$(slurp)" || exit 0
-          [[ -n "$geometry" ]] || exit 0
-
-          grim -g "$geometry" \
-            "$dir/$(date +%Y-%m-%d_%H-%M-%S).png"
-        '';
-        executable = true;
-      };
     };
   };
 

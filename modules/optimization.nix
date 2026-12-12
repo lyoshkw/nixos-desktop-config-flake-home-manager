@@ -35,7 +35,9 @@
 
   # --- Stabilité mémoire ---
   boot.kernel.sysctl = {
-    "vm.swappiness" = 10;
+    # zram est prioritaire sur le swap disque : on veut que le noyau
+    # l'utilise volontiers (recommandation usuelle pour zram = 100).
+    "vm.swappiness" = 100;
     "vm.vfs_cache_pressure" = 50;
   };
 
@@ -46,7 +48,6 @@
 
   # --- Documentation ---
   documentation.nixos.enable = false;
-  documentation.man.enable = true;
 
   # --- Réseau ---
   networking.nftables.enable = true;

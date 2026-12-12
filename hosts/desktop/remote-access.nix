@@ -31,9 +31,7 @@ in
     };
   };
 
-  # Le mot de passe vient de secrets/rkvm.yaml (chiffré avec sops-nix).
-  sops.secrets."rkvm-password" = { };
-
+  # Le secret est déclaré une seule fois dans modules/sops.nix.
   sops.templates."rkvm-server.toml" = {
     content = builtins.readFile rkvmConfig;
     owner = "root";

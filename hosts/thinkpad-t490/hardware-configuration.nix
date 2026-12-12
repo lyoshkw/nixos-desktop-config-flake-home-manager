@@ -1,7 +1,4 @@
-# Généré sur le ThinkPad T490 avec `nixos-generate-config`.
-# À remplacer par le fichier réellement généré sur cette machine :
-#   sudo nixos-generate-config --root /mnt
-# puis copier /mnt/etc/nixos/hardware-configuration.nix ici.
+# Généré sur le ThinkPad T490 (LainPad) avec `nixos-generate-config`.
 {
   config,
   lib,
@@ -25,14 +22,13 @@
   boot.kernelModules = [ "kvm-intel" ];
   boot.extraModulePackages = [ ];
 
-  # TODO (ThinkPad T490) : remplacer par les UUID réels (nixos-generate-config).
   fileSystems."/" = {
-    device = "/dev/disk/by-uuid/REPLACE-ME-ROOT";
+    device = "/dev/disk/by-uuid/fc4deff5-b8de-4b02-a179-f5c774f799a7";
     fsType = "ext4";
   };
 
   fileSystems."/boot" = {
-    device = "/dev/disk/by-uuid/REPLACE-ME-BOOT";
+    device = "/dev/disk/by-uuid/446D-022D";
     fsType = "vfat";
     options = [
       "fmask=0077"
@@ -40,7 +36,9 @@
     ];
   };
 
-  swapDevices = [ ];
+  swapDevices = [
+    { device = "/dev/disk/by-uuid/d75d9d83-3d4f-417c-913a-82304bbd9bde"; }
+  ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;

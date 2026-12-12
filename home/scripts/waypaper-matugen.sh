@@ -10,7 +10,11 @@ TARGET_MONITOR="$(cat "$MONITOR_FILE" 2>/dev/null || printf 'DP-2')"
 
 # Waypaper exécute post_command pour chaque sortie lors de --restore.
 # Les autres écrans gardent leur fond indépendant sans relancer Matugen.
-[[ "$MONITOR" == "$TARGET_MONITOR" ]] || exit 0
+# « All » désigne toutes les sorties : on applique alors le thème du moniteur
+# cible (cas d'un portable à écran unique, où waypaper n'expose que « All »).
+if [[ "$MONITOR" != "$TARGET_MONITOR" && "$MONITOR" != "All" ]]; then
+  exit 0
+fi
 
 if [[ -z "$WALLPAPER" || ! -f "$WALLPAPER" ]]; then
   printf 'Waypaper/Matugen : image absente pour %s : %s\n' \

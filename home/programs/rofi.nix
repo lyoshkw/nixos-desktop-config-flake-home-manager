@@ -3,7 +3,6 @@
 {
   home.packages = with pkgs; [
     rofi
-    imagemagick
   ];
 
   # Lanceur Rofi minimal

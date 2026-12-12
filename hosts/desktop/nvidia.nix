@@ -27,7 +27,12 @@
       open = true;
       package = config.boot.kernelPackages.nvidiaPackages.bleeding_edge;
       powerManagement.enable = false;
-      nvidiaPersistenced = true;
+
+      # Désactivé : sur ce système le daemon échoue au boot (« Failed to
+      # query NVIDIA devices ») car /dev/nvidia* n'est pas encore exposé.
+      # Sans CUDA persistant à maintenir en veille, il n'apporte rien.
+      nvidiaPersistenced = false;
+
       nvidiaSettings = true;
 
       moduleParams = {

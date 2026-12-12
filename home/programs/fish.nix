@@ -1,31 +1,12 @@
-{ ... }:
+{
+  lib,
+  hostAttr ? "desktop",
+  ...
+}:
 
 {
   programs.fish = {
     enable = true;
-
-    functions."nvidia-smi" = ''
-      set -l patched (readlink -f /run/current-system/sw/bin/nvidia-smi)
-
-      if not test -x "$patched"
-        echo "nvidia-smi introuvable" >&2
-        return 127
-      end
-
-      set -l package (dirname (dirname "$patched"))
-      set -l original "$package/origBin/nvidia-smi"
-
-      if not test -x "$original"
-        echo "Binaire NVIDIA original introuvable" >&2
-        return 127
-      end
-
-      set -l loader (patchelf --print-interpreter "$patched")
-      set -l rpath (patchelf --print-rpath "$patched")
-
-      env -u LD_LIBRARY_PATH -u LD_PRELOAD \
-        "$loader" --library-path "$rpath" "$original" $argv
-    '';
 
     interactiveShellInit = ''
       fastfetch
@@ -42,6 +23,28 @@
     '';
 
     functions = {
+      "nvidia-smi" = ''
+        set -l patched (readlink -f /run/current-system/sw/bin/nvidia-smi)
+
+        if not test -x "$patched"
+          echo "nvidia-smi introuvable" >&2
+          return 127
+        end
+
+        set -l package (dirname (dirname "$patched"))
+        set -l original "$package/origBin/nvidia-smi"
+
+        if not test -x "$original"
+          echo "Binaire NVIDIA original introuvable" >&2
+          return 127
+        end
+
+        set -l loader (patchelf --print-interpreter "$patched")
+        set -l rpath (patchelf --print-rpath "$patched")
+
+        env -u LD_LIBRARY_PATH -u LD_PRELOAD \
+          "$loader" --library-path "$rpath" "$original" $argv
+      '';
 
       fastfetch = {
         description = "Fastfetch avec les couleurs Matugen";
@@ -75,14 +78,14 @@
         '';
       };
 
-nrs = {
+      nrs = {
         description = "Rebuild NixOS";
-        body = "nh os switch /etc/nixos#desktop";
+        body = "nh os switch path:/etc/nixos#${hostAttr}";
       };
 
       "nrs-update" = {
         description = "Update flake et rebuild NixOS";
-        body = "nh os switch --update /etc/nixos#desktop";
+        body = "nh os switch --update path:/etc/nixos#${hostAttr}";
       };
 
       "nrs-clean" = {
@@ -92,14 +95,16 @@ nrs = {
 
       "nrs-test" = {
         description = "Tester NixOS";
-        body = "nh os test /etc/nixos#desktop";
+        body = "nh os test path:/etc/nixos#${hostAttr}";
       };
 
       "nrs-boot" = {
         description = "Préparer la prochaine génération NixOS";
-        body = "nh os boot /etc/nixos#desktop";
+        body = "nh os boot path:/etc/nixos#${hostAttr}";
       };
-
+    }
+    # Commandes propres au ThinkPad (client rkvm, portable).
+    // lib.optionalAttrs (hostAttr == "thinkpad-t490") {
       "rkvm-start" = {
         description = "launch rkvm";
         body = "sudo systemctl start rkvm-client.service";
