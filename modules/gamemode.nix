@@ -1,6 +1,9 @@
 { ... }:
 
 {
+  # Le groupe n'existe que si GameMode est activé (desktop uniquement).
+  users.users.lain.extraGroups = [ "gamemode" ];
+
   programs.gamemode = {
     enable = true;
 

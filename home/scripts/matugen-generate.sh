@@ -2,31 +2,18 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (c) 2026 mugi (https://github.com/notmugi)
 #
-# Usage: matugen-generate.sh <light|dark> /path/to/image [--lightglass|--darkglass]
+# Usage: matugen-generate.sh <light|dark> /path/to/image
 # Génère un schéma Material You depuis l'image et l'applique aux templates
 # configurés (GTK, terminaux, barres, applications). Les post_hooks gèrent
 # l'intégration par application.
 
 set -euo pipefail
 
-GLASS_TINT=""
-
-# Parse args: pull out --lightglass / --darkglass before positional args.
-ARGS=()
-for arg in "$@"; do
-  case "$arg" in
-  --lightglass) GLASS_TINT=light ;;
-  --darkglass) GLASS_TINT=dark ;;
-  *) ARGS+=("$arg") ;;
-  esac
-done
-set -- "${ARGS[@]}"
-
 MODE="${1:-}"
 IMAGE="${2:-}"
 
 if [[ -z "$MODE" || -z "$IMAGE" ]]; then
-  echo "Usage: $0 <light|dark> /path/to/image [--lightglass|--darkglass]" >&2
+  echo "Usage: $0 <light|dark> /path/to/image" >&2
   exit 1
 fi
 if [[ "$MODE" != "light" && "$MODE" != "dark" ]]; then
@@ -53,9 +40,8 @@ fi
 exec 9>"$HOME/.cache/matugen-generate.lock"
 flock 9
 
-# Exported so per-template post_hooks (pywalfox, gtk4, …) can branch on mode.
+# Exported so per-template post_hooks (gtk, …) can branch on mode.
 export KATUGEN_MODE="$MODE"
-export KATUGEN_GLASS_TINT="$GLASS_TINT"
 
 # Apply-queue: per-template post_hooks just append to this file instead of
 # running inline. We flush them in parallel below, so the ~30 hooks finish
@@ -133,16 +119,6 @@ fi
 
   # Le CSS Mangobar est déjà généré ; un seul redémarrage après les hooks.
   systemctl --user try-restart mangobar.service || true
-
-  # KDE : appliquer le thème uniquement dans une session Plasma.
-if [[ "${XDG_CURRENT_DESKTOP:-}" == *KDE* ]] &&
-  [[ -n "${KDE_FULL_SESSION:-}" ]] &&
-  command -v plasma-apply-colorscheme >/dev/null 2>&1 &&
-  command -v kwriteconfig6 >/dev/null 2>&1; then
-  kwriteconfig6 --file kdeglobals --group General --key ColorScheme ""
-  plasma-apply-colorscheme matugen || true
-fi
-
 
   echo "Done."
 } >>"$LOG" 2>&1

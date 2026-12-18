@@ -1,4 +1,10 @@
-{ inputs, pkgs, ... }:
+{
+  inputs,
+  lib,
+  pkgs,
+  hostAttr,
+  ...
+}:
 
 let
   mangobar-patched = pkgs.stdenv.mkDerivation {
@@ -41,6 +47,7 @@ in
     blueman
     pavucontrol
     playerctl
+    brightnessctl
     (writeShellScriptBin "tailscale-menu" ''
       set -euo pipefail
 
@@ -71,7 +78,8 @@ in
         if has rofi; then
           printf '%s\n' "$@" | rofi -dmenu -i -p "$prompt" -theme ~/.config/rofi/dmenu.rasi
         else
-          printf '%s\n' "$@" | ${wofi}/bin/wofi --dmenu -p "$prompt"
+          notify "rofi introuvable"
+          return 1
         fi
       }
 
@@ -151,17 +159,23 @@ in
 
       "modules-center" = [ ];
 
-      "modules-right" = [
-        "custom/player"
-        "pulseaudio"
-        "custom/bluetooth"
-        "network"
-        "custom/tailscale"
-        "custom/kdeconnect"
-        "tray"
-        "clock#date"
-        "clock#time"
-      ];
+      # Les blocs backlight/battery eux-mêmes sont définis dans
+      # home/thinkpad/default.nix (portable) ; ici on ne gère que l'ordre.
+      "modules-right" =
+        [
+          "custom/player"
+          "pulseaudio"
+        ]
+        ++ lib.optionals (hostAttr == "thinkpad-t490") [ "backlight" "battery" ]
+        ++ [
+          "custom/bluetooth"
+          "network"
+          "custom/tailscale"
+          "custom/kdeconnect"
+          "tray"
+          "clock#date"
+          "clock#time"
+        ];
 
       workspaces = {
         "hide-empty" = false;
@@ -224,12 +238,21 @@ in
       };
 
       "pulseaudio" = {
-    format = "{icon} {volume}%";
-    format-muted = " {volume}%";
-    icons = ["" "" "" "" "" "" "" ""];
-    icon-bluetooth = "󰂯";
-    scroll-step = 5;
-    max-volume = 150;
+        format = "{icon} {volume}%";
+        format-muted = " {volume}%";
+        icons = [
+          ""
+          ""
+          ""
+          ""
+          ""
+          ""
+          ""
+          ""
+        ];
+        icon-bluetooth = "󰂯";
+        scroll-step = 5;
+        max-volume = 150;
       };
 
       "tray" = {

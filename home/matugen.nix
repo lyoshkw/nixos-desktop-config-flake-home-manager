@@ -1,17 +1,25 @@
-{ config, pkgs, ... }:
+{
+  config,
+  osConfig,
+  pkgs,
+  ...
+}:
 
 let
   # `gsettings` lit un cache compilé (gschemas.compiled) ; le paquet
   # gsettings-desktop-schemas ne le fournit pas. On le génère pour que
   # template-apply.sh puisse réellement appliquer le thème GTK.
-  gsettingsSchemas = pkgs.runCommand "matugen-gsettings-schemas" {
-    nativeBuildInputs = [ pkgs.glib.dev ];
-  } ''
-    mkdir -p "$out"
-    cp -r ${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}/glib-2.0 "$out/"
-    chmod -R u+w "$out"
-    glib-compile-schemas "$out/glib-2.0/schemas"
-  '';
+  gsettingsSchemas =
+    pkgs.runCommand "matugen-gsettings-schemas"
+      {
+        nativeBuildInputs = [ pkgs.glib.dev ];
+      }
+      ''
+        mkdir -p "$out"
+        cp -r ${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}/glib-2.0 "$out/"
+        chmod -R u+w "$out"
+        glib-compile-schemas "$out/glib-2.0/schemas"
+      '';
 
   matugenConfigDir = pkgs.runCommand "matugen-config" { } ''
     mkdir -p "$out"
@@ -35,7 +43,7 @@ in
 
   # Moniteur dont le fond pilote le thème (waypaper-matugen.sh et
   # swaylock-matugen). Un seul endroit à modifier si le nom change.
-  xdg.configFile."katugen/monitor".text = "DP-2\n";
+  xdg.configFile."katugen/monitor".text = "${osConfig.my.primaryMonitor}\n";
 
   home = {
     file = {
@@ -68,7 +76,6 @@ in
       adw-gtk3
       gsettings-desktop-schemas
       imagemagick
-      libnotify
       librsvg
       matugen
     ];

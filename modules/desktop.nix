@@ -1,12 +1,19 @@
-{ lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   services = {
+    displayManager.ly.enable = true;
+
     xserver = {
       enable = true;
 
       xkb = {
-        layout = "us";
+        layout = config.my.keyboard.layout;
         variant = "";
       };
     };
@@ -26,5 +33,5 @@
     environment.XDPW_PERSIST_MODE = "transient";
   };
 
-  console.keyMap = "us";
+  console.keyMap = config.my.keyboard.consoleKeyMap;
 }

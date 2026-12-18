@@ -17,7 +17,6 @@
     bitwarden-desktop # password manager
     nomacs # images
     mpv # media player
-    matugen # color
     volantes-cursors # cursors
     pkgs.fetch # 3D fastfetch
     adwsteamgtk # steam theme
@@ -30,11 +29,8 @@
     nextcloud-client # server cloud drive
     scrcpy # android cast
     opencode # code from terminal
-    gimp # Image Manipulation Program
-    krita # Free and open source painting application
     # --- KDE ---
     kdePackages.kdeconnect-kde # for phone
-    kdePackages.kdenlive # video editor
   ];
 
 }

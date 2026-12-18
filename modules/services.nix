@@ -2,8 +2,6 @@
 
 {
   programs = {
-    fish.enable = true;
-
     mtr.enable = true;
 
     mango = {

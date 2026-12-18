@@ -9,9 +9,8 @@
 
     firewall = {
       allowedTCPPorts = [
-        22
-        3389
-        53317
+        22 # SSH
+        53317 # LocalSend
       ];
 
       allowedTCPPortRanges = [

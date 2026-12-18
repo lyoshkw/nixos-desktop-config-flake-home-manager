@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, osConfig, pkgs, ... }:
 
 {
   home.packages = with pkgs; [
@@ -65,30 +65,30 @@
     executable = true;
 
     text = ''
-                #!/usr/bin/env bash
-                set -euo pipefail
+      #!/usr/bin/env bash
+      set -euo pipefail
 
-                THEME="$HOME/.config/swaylock/matugen.conf"
-                WAYPAPER="$HOME/.config/waypaper/config.ini"
-
-
-                WALLPAPER="$(${pkgs.python3}/bin/python3 ${../scripts/waypaper-monitor.py} "$WAYPAPER")"
+      THEME="$HOME/.config/swaylock/matugen.conf"
+      WAYPAPER="$HOME/.config/waypaper/config.ini"
 
 
-                if [[ ! -f "$THEME" ]]; then
-                  echo "Thème Matugen introuvable : $THEME" >&2
-                  exit 1
-                fi
+      WALLPAPER="$(${pkgs.python3}/bin/python3 ${../scripts/waypaper-monitor.py} "$WAYPAPER")"
 
-                if [[ ! -f "$WALLPAPER" ]]; then
-                  echo "Fond Waypaper introuvable : $WALLPAPER" >&2
-                  exit 1
-                fi
 
-                exec ${pkgs.swaylock-effects}/bin/swaylock \
-                  -f \
-                  -C "$THEME" \
-                  --image "$WALLPAPER"
+      if [[ ! -f "$THEME" ]]; then
+        echo "Thème Matugen introuvable : $THEME" >&2
+        exit 1
+      fi
+
+      if [[ ! -f "$WALLPAPER" ]]; then
+        echo "Fond Waypaper introuvable : $WALLPAPER" >&2
+        exit 1
+      fi
+
+      exec ${pkgs.swaylock-effects}/bin/swaylock \
+        -f \
+        -C "$THEME" \
+        --image "$WALLPAPER"
     '';
   };
 
@@ -121,10 +121,9 @@
 
       # Moniteurs. Le nom du moniteur principal doit correspondre à
       # ~/.config/katugen/monitor (utilisé par Matugen et swaylock).
-      monitor_rule = [
-        "name:^DP-2$,width:1920,height:1080,refresh:143.981,x:0,y:0,scale:1,primary:1"
-        "name:^HDMI-A-1$,width:1920,height:1080,refresh:60,x:1920,y:0,scale:1"
-      ];
+      # Les règles viennent de `my.mangoMonitorRules` (modules/display.nix)
+      # pour que le ThinkPad utilise son écran interne.
+      monitor_rule = osConfig.my.mangoMonitorRules;
 
       # Layouts
       circle_layout = "dwindle,tile,monocle,scroller";
@@ -197,7 +196,6 @@
         "SUPER,a,spawn,heroic"
         "SUPER,z,spawn,steam"
         "SUPER,v,spawn,zeditor"
-        "SUPER,o,spawn,obs"
         "SUPER,s,spawn,spotify"
         "SUPER,e,spawn,luciole"
         "SUPER,y,spawn,/home/lain/Documents/app/YouTube-Music-3.12.0.appimage"
@@ -342,6 +340,12 @@
       snap_distance = 30;
       float_full_to_top = 0;
       drag_tile_to_tile = 1;
+    }
+    # Disposition clavier de la session Wayland, par hôte : « us » est le
+    # défaut (desktop QWERTY) et n'est donc pas écrit ; le ThinkPad AZERTY
+    # ajoute « fr » via my.keyboard (hosts/thinkpad-t490/graphical.nix).
+    // lib.optionalAttrs (osConfig.my.keyboard.layout != "us") {
+      xkb_rules_layout = osConfig.my.keyboard.layout;
     };
     autostart_sh = ''
       systemctl --user import-environment MANGO_INSTANCE_SIGNATURE

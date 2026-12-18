@@ -1,5 +1,7 @@
 { pkgs, ... }:
 {
+  programs.fish.enable = true;
+
   users.users."lain" = {
     isNormalUser = true;
     description = "Lain";
@@ -7,7 +9,6 @@
       "networkmanager"
       "wheel"
       "uinput"
-      "gamemode"
     ];
     shell = pkgs.fish;
 
