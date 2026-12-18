@@ -2,7 +2,7 @@
   pkgs,
   inputs,
   lib,
-  hostAttr ? "desktop",
+  hostAttr, # "desktop" ou "thinkpad-t490", fourni par extraSpecialArgs
   ...
 }:
 
@@ -34,17 +34,19 @@
     ./programs/wlogout.nix
     ./programs/neovim.nix
 
-    # DESKTOP
+    # SESSION (commun)
 
-    ./desktop/mango.nix
-    ./desktop/session-services.nix
+    ./common/mango.nix
+    ./common/session-services.nix
 
     # THEME
 
     ./matugen.nix
   ]
-  # OBS est une application de bureau (streaming) : inutile sur le ThinkPad.
-  ++ lib.optionals (hostAttr == "desktop") [ ./programs/obs.nix ];
+  # Spécifique desktop : OBS (streaming) et binds Fsociety.
+  ++ lib.optionals (hostAttr == "desktop") [ ./programs/obs.nix ./desktop ]
+  # Spécifique ThinkPad : batterie, luminosité, profil d'alimentation…
+  ++ lib.optionals (hostAttr == "thinkpad-t490") [ ./thinkpad ];
 
   home = {
     username = "lain";

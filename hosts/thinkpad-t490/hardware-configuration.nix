@@ -1,4 +1,4 @@
-# Généré sur le ThinkPad T490 (LainPad) avec `nixos-generate-config`.
+# Généré sur le ThinkPad T490 (Copland-OS) avec `nixos-generate-config`.
 {
   config,
   lib,

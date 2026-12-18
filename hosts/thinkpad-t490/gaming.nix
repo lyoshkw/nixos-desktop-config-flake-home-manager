@@ -5,7 +5,6 @@
   # par Steam natif : ni émulateurs ni Wine/Winetricks sur le ThinkPad.
   my.gaming = {
     emulators.enable = false;
-    wine.enable = true;
+    wine.enable = false;
   };
 }
-

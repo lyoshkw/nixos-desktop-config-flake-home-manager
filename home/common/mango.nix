@@ -243,7 +243,6 @@ in
         "SUPER,a,spawn,heroic"
         "SUPER,z,spawn,steam"
         "SUPER,v,spawn,zeditor"
-        "SUPER,o,spawn,obs"
         "SUPER,s,spawn,spotify"
         "SUPER,e,spawn,luciole"
         "SUPER,y,spawn,/home/lain/Documents/app/YouTube-Music-3.12.0.appimage"
@@ -394,8 +393,8 @@ in
       drag_tile_to_tile = 1;
     }
     # Disposition clavier de la session Wayland, par hôte : « us » est le
-    # défaut (desktop QWERTY) et n'est donc pas écrit, seul le ThinkPad
-    # AZERTY ajoute l'option.
+    # Défaut (desktop QWERTY) non écrit ; le ThinkPad AZERTY
+    # ajoute « fr » via my.keyboard (hosts/thinkpad-t490/graphical.nix).
     // lib.optionalAttrs (osConfig.my.keyboard.layout != "us") {
       xkb_rules_layout = osConfig.my.keyboard.layout;
     };

@@ -50,6 +50,9 @@ in
     restartUnits = [ "rkvm-client.service" ];
   };
 
+  # rkvm-client quitte avec une erreur si le serveur du desktop est
+  # injoignable : la boucle de relance garde l'unité active, donc `nrs`
+  # n'échoue plus à l'activation quand le desktop est éteint.
   systemd.services.rkvm-client.serviceConfig.ExecStart = lib.mkForce "${rkvm-client-retry}";
 
   #--- sshfs : montage du /home du desktop sur /mnt/desktop ---

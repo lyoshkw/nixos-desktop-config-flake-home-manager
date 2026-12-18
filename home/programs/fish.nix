@@ -1,6 +1,6 @@
 {
   lib,
-  hostAttr ? "desktop",
+  hostAttr,
   ...
 }:
 
@@ -49,10 +49,10 @@
       fastfetch = {
         description = "Fastfetch avec les couleurs Matugen";
         body = ''
-                    set -l colors_file "$HOME/.config/fastfetch/matugen-colors.jsonc"
+          set -l colors_file "$HOME/.config/fastfetch/matugen-colors.jsonc"
 
-                    if test -f "$colors_file"
-                      set -l colors (python3 -c '
+          if test -f "$colors_file"
+            set -l colors (python3 -c '
           import json, sys
           try:
               with open(sys.argv[1], encoding="utf-8") as f:
@@ -63,18 +63,31 @@
               sys.exit(1)
           ' "$colors_file")
 
-                      if test $status -eq 0; and test (count $colors) -eq 4
-                        command fastfetch \
-                          --color-keys "$colors[1]" \
-                          --color-title "$colors[2]" \
-                          --color-output "$colors[3]" \
-                          --color-separator "$colors[4]" \
-                          $argv
-                        return
-                      end
-                    end
+            if test $status -eq 0; and test (count $colors) -eq 4
+              command fastfetch \
+                --color-keys "$colors[1]" \
+                --color-title "$colors[2]" \
+                --color-output "$colors[3]" \
+                --color-separator "$colors[4]" \
+                $argv
+              return
+            end
+          end
 
-                    command fastfetch $argv
+          command fastfetch $argv
+        '';
+      };
+
+      # Emplacement unique de la configuration flake : le dépôt vit dans
+      # /etc/nixos sur toutes les machines.
+      __nixos_ref = {
+        description = "Référence flake de l'hôte courant";
+        body = ''
+          if not test -f /etc/nixos/flake.nix
+            echo "flake introuvable : /etc/nixos" >&2
+            return 1
+          end
+          echo "path:/etc/nixos#${hostAttr}"
         '';
       };
 
@@ -92,7 +105,9 @@
             end
           end
 
-          nh os $sub $argv path:/etc/nixos#${hostAttr}
+          set -l ref (__nixos_ref); or return 1
+          echo "nrs $sub → $ref" >&2
+          nh os $sub $argv $ref
         '';
       };
 

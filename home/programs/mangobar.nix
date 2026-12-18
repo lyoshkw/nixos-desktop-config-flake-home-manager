@@ -1,4 +1,10 @@
-{ inputs, pkgs, ... }:
+{
+  inputs,
+  lib,
+  pkgs,
+  hostAttr,
+  ...
+}:
 
 let
   mangobar-patched = pkgs.stdenv.mkDerivation {
@@ -41,6 +47,7 @@ in
     blueman
     pavucontrol
     playerctl
+    brightnessctl
     (writeShellScriptBin "tailscale-menu" ''
       set -euo pipefail
 
@@ -152,19 +159,23 @@ in
 
       "modules-center" = [ ];
 
-      "modules-right" = [
-        "custom/player"
-        "pulseaudio"
-        "backlight"
-        "battery"
-        "custom/bluetooth"
-        "network"
-        "custom/tailscale"
-        "custom/kdeconnect"
-        "tray"
-        "clock#date"
-        "clock#time"
-      ];
+      # Les blocs backlight/battery eux-mêmes sont définis dans
+      # home/thinkpad/default.nix (portable) ; ici on ne gère que l'ordre.
+      "modules-right" =
+        [
+          "custom/player"
+          "pulseaudio"
+        ]
+        ++ lib.optionals (hostAttr == "thinkpad-t490") [ "backlight" "battery" ]
+        ++ [
+          "custom/bluetooth"
+          "network"
+          "custom/tailscale"
+          "custom/kdeconnect"
+          "tray"
+          "clock#date"
+          "clock#time"
+        ];
 
       workspaces = {
         "hide-empty" = false;
@@ -242,41 +253,6 @@ in
         icon-bluetooth = "󰂯";
         scroll-step = 5;
         max-volume = 150;
-      };
-
-      "backlight" = {
-        format = "{icon} {percent}%";
-        icons = [
-          "󰃚"
-          "󰃛"
-          "󰃜"
-          "󰃝"
-          "󰃞"
-          "󰃟"
-        ];
-        on-click = "${pkgs.brightnessctl}/bin/brightnessctl set 50%";
-        on-scroll-up = "${pkgs.brightnessctl}/bin/brightnessctl set +5%";
-        on-scroll-down = "${pkgs.brightnessctl}/bin/brightnessctl set 5%-";
-      };
-
-      "battery" = {
-        format = "{icon} {percent}% {ac}";
-        icon-ac = "";
-        icon-charging = "󰂄";
-        icon-full = "󰁹";
-        icons = [
-          "󰂎"
-          "󰁺"
-          "󰁻"
-          "󰁼"
-          "󰁽"
-          "󰁾"
-          "󰁿"
-          "󰂀"
-          "󰂁"
-          "󰂂"
-          "󰁹"
-        ];
       };
 
       "tray" = {

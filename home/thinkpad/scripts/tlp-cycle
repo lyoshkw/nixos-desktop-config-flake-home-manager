@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Cycle entre les profils d'alimentation et notifie via Mako.
+# Note : TLP n'est plus utilisé sur ce ThinkPad, c'est power-profiles-daemon
+# (powerprofilesctl) qui gère les profils. Le nom du script est conservé.
+set -euo pipefail
+
+PPD="$(command -v powerprofilesctl || true)"
+if [ -z "$PPD" ]; then
+  notify-send -a "Profil d'alimentation" -u critical \
+    "powerprofilesctl introuvable" "power-profiles-daemon n'est pas installé" || true
+  exit 1
+fi
+
+notify() {
+  local profile="$1" label urgency
+  case "$profile" in
+    performance) label="Performance";        urgency="normal" ;;
+    balanced)    label="Équilibré";          urgency="low" ;;
+    power-saver) label="Économie d'énergie"; urgency="low" ;;
+    *)           label="$profile";          urgency="low" ;;
+  esac
+
+  notify-send -a "Profil d'alimentation" -u "$urgency" \
+    -h string:x-canonical-private-synchronous:power-profile \
+    "Profil d'alimentation : $label" "$profile" || true
+}
+
+current="$("$PPD" get)"
+case "$current" in
+  performance) next="balanced" ;;
+  balanced)    next="power-saver" ;;
+  power-saver) next="performance" ;;
+  *)           next="balanced" ;;
+esac
+
+"$PPD" set "$next"
+
+# Si le service de notifications tourne, il se charge déjà du message
+# (il couvre aussi les changements automatiques liés au secteur/batterie).
+if ! systemctl --user is-active --quiet power-profile-notify.service 2>/dev/null; then
+  notify "$next"
+fi

@@ -183,7 +183,7 @@
       };
 
       # ========================================
-      # THINKPAD T490 (LainPad)
+      # THINKPAD T490 (Copland-OS)
       # Pile complète comme le desktop (MangoWC, Home Manager, apps, jeu),
       # avec matériel spécifique (GPU Intel, écran interne) et autologin.
       # Garde rkvm client + /mnt/desktop.
