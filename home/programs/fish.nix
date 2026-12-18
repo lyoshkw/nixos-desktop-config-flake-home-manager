@@ -78,42 +78,76 @@
         '';
       };
 
-      # Emplacement unique de la configuration flake : le dépôt vit dans
-      # /etc/nixos sur toutes les machines.
+      # Sélection de la configuration flake d'après le nom d'hôte :
+      # Fsociety = desktop, Copland-OS = ThinkPad (LainPad = ancien nom).
+      # La casse est ignorée.
+      __nixos_attr = {
+        description = "Attribut flake de l'hôte courant";
+        body = ''
+          switch (string lower -- (hostname -s))
+            case fsociety
+              echo desktop
+            case copland-os lainpad
+              echo thinkpad-t490
+            case '*'
+              echo "Hôte inconnu : "(hostname -s) >&2
+              return 1
+          end
+        '';
+      };
+
+      # Une seule copie du dépôt par hôte : les deux checkouts divergent, on ne
+      # veut pas reconstruire celui de l'autre machine.
+      __nixos_flake = {
+        description = "Dossier de la config flake de l'hôte courant";
+        body = ''
+          switch (__nixos_attr)
+            case desktop
+              echo /etc/nixos
+            case thinkpad-t490
+              if test -f $HOME/nixos-thinkpad/flake.nix
+                echo $HOME/nixos-thinkpad
+              else
+                echo /etc/nixos
+              end
+            case '*'
+              return 1
+          end
+        '';
+      };
+
+      # Référence complète « path:<dossier>#<attribut> », validée avant usage.
       __nixos_ref = {
         description = "Référence flake de l'hôte courant";
         body = ''
-          if not test -f /etc/nixos/flake.nix
-            echo "flake introuvable : /etc/nixos" >&2
+          set -l attr (__nixos_attr)
+          test -n "$attr"; or return 1
+          set -l flake (__nixos_flake)
+          test -n "$flake"; or return 1
+          if not test -f $flake/flake.nix
+            echo "flake introuvable : $flake" >&2
             return 1
           end
-          echo "path:/etc/nixos#${hostAttr}"
+          echo "path:$flake#$attr"
         '';
       };
 
       nrs = {
-        description = "Rebuild NixOS (switch par défaut, sous-commande optionnelle)";
+        description = "Rebuild NixOS";
         body = ''
-          # nrs [switch|boot|test|build|dry-activate] [options nh...]
-          set -l sub switch
-
-          if test (count $argv) -gt 0
-            switch $argv[1]
-              case switch boot test build dry-activate
-                set sub $argv[1]
-                set argv $argv[2..-1]
-            end
-          end
-
           set -l ref (__nixos_ref); or return 1
-          echo "nrs $sub → $ref" >&2
-          nh os $sub $argv $ref
+          echo "nrs → $ref" >&2
+          nh os switch $ref
         '';
       };
 
       "nrs-update" = {
         description = "Update flake et rebuild NixOS";
-        body = "nrs --update";
+        body = ''
+          set -l ref (__nixos_ref); or return 1
+          echo "nrs-update → $ref" >&2
+          nh os switch --update $ref
+        '';
       };
 
       "nrs-clean" = {
@@ -123,12 +157,20 @@
 
       "nrs-test" = {
         description = "Tester NixOS";
-        body = "nrs test";
+        body = ''
+          set -l ref (__nixos_ref); or return 1
+          echo "nrs-test → $ref" >&2
+          nh os test $ref
+        '';
       };
 
       "nrs-boot" = {
         description = "Préparer la prochaine génération NixOS";
-        body = "nrs boot";
+        body = ''
+          set -l ref (__nixos_ref); or return 1
+          echo "nrs-boot → $ref" >&2
+          nh os boot $ref
+        '';
       };
     }
     # Commandes propres au ThinkPad (client rkvm, portable).

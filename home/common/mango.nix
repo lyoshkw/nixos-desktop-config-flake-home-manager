@@ -1,21 +1,7 @@
-{
-  config,
-  lib,
-  osConfig,
-  pkgs,
-  ...
-}:
-
-let
-  waypaperPostCommand =
-    "${config.home.homeDirectory}/.local/bin/waypaper-matugen "
-    + ''"$monitor" "$wallpaper" ''
-    + ">> ${config.home.homeDirectory}/.cache/waypaper-matugen.log 2>&1";
-in
+{ lib, osConfig, pkgs, ... }:
 
 {
   home.packages = with pkgs; [
-    awww
     grim
     slurp
     satty
@@ -124,39 +110,6 @@ in
       before-sleep = "/home/lain/.local/bin/swaylock-matugen";
     };
   };
-
-  # Waypaper réécrit son config.ini à chaque sauvegarde (GUI ou --restore).
-  # On garantit donc à chaque activation que la commande post-application
-  # (Matugen) est présente, sans écraser les autres réglages de l'utilisateur.
-  home.activation.waypaperPostCommand = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    cfg="$HOME/.config/waypaper/config.ini"
-    post=${lib.escapeShellArg "post_command = ${waypaperPostCommand}"}
-
-    ${pkgs.coreutils}/bin/mkdir -p "$(${pkgs.coreutils}/bin/dirname "$cfg")"
-
-    if [ ! -f "$cfg" ]; then
-      printf '[Settings]\n%s\n' "$post" > "$cfg"
-    elif ! ${pkgs.gnugrep}/bin/grep -q '^post_command[[:space:]]*=[[:space:]]*[^[:space:]]' "$cfg"; then
-      tmp="$cfg.hm-tmp"
-
-      if ${pkgs.gnugrep}/bin/grep -q '^post_command[[:space:]]*=' "$cfg"; then
-        ${pkgs.gawk}/bin/awk -v line="$post" '
-          /^post_command[[:space:]]*=/ {
-            if (!done) { print line; done = 1 }
-            next
-          }
-          { print }
-        ' "$cfg" > "$tmp"
-      else
-        ${pkgs.gawk}/bin/awk -v line="$post" '
-          { print }
-          /^\[Settings\]/ && !done { print line; done = 1 }
-        ' "$cfg" > "$tmp"
-      fi
-
-      ${pkgs.coreutils}/bin/mv "$tmp" "$cfg"
-    fi
-  '';
 
   wayland.windowManager.mango = {
     enable = true;
@@ -304,10 +257,6 @@ in
         "NONE,XF86AudioLowerVolume,spawn,wpctl set-volume @DEFAULT_SINK@ 5%-"
         "NONE,XF86AudioMute,spawn,wpctl set-mute @DEFAULT_SINK@ toggle"
 
-        # Luminosité
-        "NONE,XF86MonBrightnessUp,spawn,${pkgs.brightnessctl}/bin/brightnessctl set +5%"
-        "NONE,XF86MonBrightnessDown,spawn,${pkgs.brightnessctl}/bin/brightnessctl set 5%-"
-
         # Multimédia
         "NONE,XF86AudioPlay,spawn,playerctl play-pause"
         "NONE,XF86AudioNext,spawn,playerctl next"
@@ -393,7 +342,7 @@ in
       drag_tile_to_tile = 1;
     }
     # Disposition clavier de la session Wayland, par hôte : « us » est le
-    # Défaut (desktop QWERTY) non écrit ; le ThinkPad AZERTY
+    # défaut (desktop QWERTY) et n'est donc pas écrit ; le ThinkPad AZERTY
     # ajoute « fr » via my.keyboard (hosts/thinkpad-t490/graphical.nix).
     // lib.optionalAttrs (osConfig.my.keyboard.layout != "us") {
       xkb_rules_layout = osConfig.my.keyboard.layout;

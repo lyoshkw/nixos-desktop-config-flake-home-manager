@@ -198,7 +198,6 @@
           "graphical.nix"
           "gaming.nix"
           "services.nix"
-          "extra-disks.nix"
           "remote-access.nix"
         ];
         extraModules = [

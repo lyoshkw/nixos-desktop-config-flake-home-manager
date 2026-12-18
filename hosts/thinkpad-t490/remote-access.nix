@@ -13,19 +13,6 @@ let
   };
 
   rkvmConfig = (pkgs.formats.toml { }).generate "rkvm-client.toml" rkvmSettings;
-
-  # Boucle de relance : si le desktop (serveur rkvm) est éteint, le client
-  # échoue au démarrage. Sans ça, l'unité en échec fait échouer toute
-  # l'activation (`nixos-rebuild switch` sort en status 4) et la nouvelle
-  # génération n'est pas ajoutée au bootloader.
-  rkvm-client-retry = pkgs.writeShellScript "rkvm-client-retry" ''
-    while true; do
-      ${config.services.rkvm.package}/bin/rkvm-client ${
-        config.sops.templates."rkvm-client.toml".path
-      } || true
-      sleep 5
-    done
-  '';
 in
 {
   # rkvm-client crée des périphériques d'entrée virtuels via /dev/uinput.
@@ -51,9 +38,17 @@ in
   };
 
   # rkvm-client quitte avec une erreur si le serveur du desktop est
-  # injoignable : la boucle de relance garde l'unité active, donc `nrs`
-  # n'échoue plus à l'activation quand le desktop est éteint.
-  systemd.services.rkvm-client.serviceConfig.ExecStart = lib.mkForce "${rkvm-client-retry}";
+  # injoignable. On le relance dans une boucle : l'unité reste active, donc
+  # `nrs` n'échoue plus à l'activation quand le desktop est éteint.
+  systemd.services.rkvm-client.serviceConfig.ExecStart =
+    lib.mkForce (pkgs.writeShellScript "rkvm-client-loop" ''
+      while true; do
+        ${config.services.rkvm.package}/bin/rkvm-client ${
+          config.sops.templates."rkvm-client.toml".path
+        } || true
+        sleep 30
+      done
+    '');
 
   #--- sshfs : montage du /home du desktop sur /mnt/desktop ---
   # `noauto` + automount : le montage n'est tenté qu'à l'accès et ne bloque
