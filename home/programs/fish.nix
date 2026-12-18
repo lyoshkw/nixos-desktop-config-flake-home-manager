@@ -79,13 +79,26 @@
       };
 
       nrs = {
-        description = "Rebuild NixOS";
-        body = "nh os switch path:/etc/nixos#${hostAttr}";
+        description = "Rebuild NixOS (switch par défaut, sous-commande optionnelle)";
+        body = ''
+          # nrs [switch|boot|test|build|dry-activate] [options nh...]
+          set -l sub switch
+
+          if test (count $argv) -gt 0
+            switch $argv[1]
+              case switch boot test build dry-activate
+                set sub $argv[1]
+                set argv $argv[2..-1]
+            end
+          end
+
+          nh os $sub $argv path:/etc/nixos#${hostAttr}
+        '';
       };
 
       "nrs-update" = {
         description = "Update flake et rebuild NixOS";
-        body = "nh os switch --update path:/etc/nixos#${hostAttr}";
+        body = "nrs --update";
       };
 
       "nrs-clean" = {
@@ -95,12 +108,12 @@
 
       "nrs-test" = {
         description = "Tester NixOS";
-        body = "nh os test path:/etc/nixos#${hostAttr}";
+        body = "nrs test";
       };
 
       "nrs-boot" = {
         description = "Préparer la prochaine génération NixOS";
-        body = "nh os boot path:/etc/nixos#${hostAttr}";
+        body = "nrs boot";
       };
     }
     # Commandes propres au ThinkPad (client rkvm, portable).

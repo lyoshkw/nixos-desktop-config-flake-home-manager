@@ -9,6 +9,7 @@
       "networkmanager"
       "wheel"
       "uinput"
+      "video"
     ];
     shell = pkgs.fish;
 

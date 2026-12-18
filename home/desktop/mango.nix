@@ -305,6 +305,10 @@ in
         "NONE,XF86AudioLowerVolume,spawn,wpctl set-volume @DEFAULT_SINK@ 5%-"
         "NONE,XF86AudioMute,spawn,wpctl set-mute @DEFAULT_SINK@ toggle"
 
+        # Luminosité
+        "NONE,XF86MonBrightnessUp,spawn,${pkgs.brightnessctl}/bin/brightnessctl set +5%"
+        "NONE,XF86MonBrightnessDown,spawn,${pkgs.brightnessctl}/bin/brightnessctl set 5%-"
+
         # Multimédia
         "NONE,XF86AudioPlay,spawn,playerctl play-pause"
         "NONE,XF86AudioNext,spawn,playerctl next"

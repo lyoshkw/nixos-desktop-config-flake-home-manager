@@ -155,6 +155,8 @@ in
       "modules-right" = [
         "custom/player"
         "pulseaudio"
+        "backlight"
+        "battery"
         "custom/bluetooth"
         "network"
         "custom/tailscale"
@@ -240,6 +242,41 @@ in
         icon-bluetooth = "󰂯";
         scroll-step = 5;
         max-volume = 150;
+      };
+
+      "backlight" = {
+        format = "{icon} {percent}%";
+        icons = [
+          "󰃚"
+          "󰃛"
+          "󰃜"
+          "󰃝"
+          "󰃞"
+          "󰃟"
+        ];
+        on-click = "${pkgs.brightnessctl}/bin/brightnessctl set 50%";
+        on-scroll-up = "${pkgs.brightnessctl}/bin/brightnessctl set +5%";
+        on-scroll-down = "${pkgs.brightnessctl}/bin/brightnessctl set 5%-";
+      };
+
+      "battery" = {
+        format = "{icon} {percent}% {ac}";
+        icon-ac = "";
+        icon-charging = "󰂄";
+        icon-full = "󰁹";
+        icons = [
+          "󰂎"
+          "󰁺"
+          "󰁻"
+          "󰁼"
+          "󰁽"
+          "󰁾"
+          "󰁿"
+          "󰂀"
+          "󰂁"
+          "󰂂"
+          "󰁹"
+        ];
       };
 
       "tray" = {
